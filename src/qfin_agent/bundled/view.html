@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>QFin analyst view</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1618);--ink:light-dark(#14161a,#ecf0f0);--soft:light-dark(#54605f,#a5b2b1);
+--rule:light-dark(#d8dedd,#2b3739);--wash:light-dark(#eef5f4,#172224);--teal:light-dark(#0b5d63,#6cc5c9);--on:light-dark(#fff,#0f1618);
+--up:light-dark(#257de0,#338ced);--down:light-dark(#ec4647,#eb6263);--total:light-dark(#54605f,#a5b2b1);--warn:light-dark(#fff3d6,#3a2f12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.big{font-family:Charter,"Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15;text-wrap:balance}
+header{padding:20px max(4vw,16px);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
+header p{margin:0;color:var(--soft)}header strong{font-size:18px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{padding:20px 16px 40px max(4vw,16px);border-right:1px solid var(--rule)}
+nav h2{font-family:inherit;font-weight:600;font-size:14px;line-height:1.4;margin:22px 0 6px;color:var(--soft)}nav h2:first-child{margin-top:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 12px;border-radius:6px;cursor:pointer}
+nav button:hover{background:var(--wash)}nav button[aria-current=true]{background:var(--teal);color:var(--on)}
+main{padding:28px max(4vw,16px) 64px 32px}
+h1{font-size:clamp(26px,3.4vw,40px);margin:4px 0 8px;max-width:24em}h2{font-size:22px;margin:0 0 10px}
+section{border-top:1px solid var(--rule);padding:24px 0}
+.lede{font-size:18px;color:var(--soft);margin:0 0 20px;max-width:46em}.soft{color:var(--soft)}.q{margin:0;color:var(--soft)}
+.pair{display:flex;flex-wrap:wrap;gap:16px 56px;margin:0 0 24px}.pair div{padding-right:8px}.big{font-size:clamp(34px,5vw,56px);display:block;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;font-size:14px;color:var(--soft)}
+td.n,th.n{text-align:right}tr.changed td{background:var(--wash);font-weight:600}
+button.link{border:0;background:none;color:var(--teal);font:inherit;padding:8px 0;margin:-8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:inherit}
+code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.bridge{display:grid;gap:12px;margin:14px 0}.row{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:16px;align-items:center}
+.track{position:relative;height:30px;background:linear-gradient(var(--rule),var(--rule)) var(--zero) 0/1px 100% no-repeat}
+.bar{position:absolute;top:5px;height:20px}.bar.pos{background:var(--up);border-radius:0 4px 4px 0}.bar.neg{background:var(--down);border-radius:4px 0 0 4px}.bar.sum{background:var(--total)}
+.val{position:absolute;top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+blockquote{margin:14px 0;padding:0 0 0 16px;border-left:2px solid var(--rule);max-width:46em}blockquote p{margin:0 0 4px}
+.tag{display:inline-block;background:var(--wash);border-radius:4px;padding:1px 8px;font-size:14px}
+fieldset{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 20px}legend{float:left;margin-right:16px;padding:10px 0;font-weight:600}
+label.opt{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}input[type=radio]{width:20px;height:20px;accent-color:var(--teal)}
+select{font:inherit;padding:10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:inherit;max-width:100%}
+.note{background:var(--warn);padding:12px 16px;border-radius:6px;margin:0 0 20px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+dialog{border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:inherit;max-width:min(760px,92vw);max-height:86vh;padding:24px;overflow:auto}dialog::backdrop{background:#0008}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0 0 16px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.close{font:inherit;padding:10px 18px;border:1px solid var(--rule);border-radius:6px;background:var(--wash);color:inherit;cursor:pointer}
+@media(max-width:760px){.shell{display:block}nav{border:0;border-bottom:1px solid var(--rule);padding:12px 16px}nav button{display:inline-block;width:auto}main{padding:20px 16px 48px}.row{grid-template-columns:1fr;gap:2px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><strong>QFin analyst view</strong><p>Stored runs only. Nothing here can place an order.</p></header>
+<div class="shell"><nav aria-label="Runs" id="nav"></nav><main id="main" tabindex="-1" aria-live="polite"></main></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script type="application/json" id="data">__RUN_DATA__</script>
+<script>
+"use strict";
+{
+const {entries, runs} = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const present = list => list.flat(Infinity).filter(k => k !== null && k !== undefined);
+// Every value reaches the page through textContent or a fixed attribute list.
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "on") for (const [e, f] of Object.entries(v)) el.addEventListener(e, f);
+    else if (k === "style") for (const [n, x] of Object.entries(v)) el.style.setProperty(n, x);
+    else if (v !== undefined && v !== false) el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...present(kids));
+  return el;
+}
+const pct = (x, d = 2) => (Number(x) * 100).toFixed(d) + "%";
+const weight = x => x === null ? "None" : pct(x, 0);
+const bps = x => (Number(x) >= 0 ? "+" : "\u2212") + Math.abs(Number(x)).toFixed(2);
+const words = s => s.replaceAll("_", " ");
+const title = s => words(s).replace(/^./, c => c.toUpperCase());
+const span = m => m === 3 ? "quarter" : m === 12 ? "full year" : m + " months";
+const ny = new Intl.DateTimeFormat("en-GB", {timeZone: "America/New_York", dateStyle: "medium", timeStyle: "medium"});
+const when = (t, utc) => t ? `${ny.format(new Date(t))} New York${utc ? ` (${t})` : ""}` : "Not recorded";
+const table = (heads, rows) => h("div", {class: "scroll"}, h("table", {}, h("thead", {}, h("tr", {}, heads.map(([t, n]) => h("th", {scope: "col", class: n ? "n" : undefined}, t)))), h("tbody", {}, rows)));
+const cell = (x, n) => h("td", {class: n ? "n" : undefined}, x);
+const section = (title, ...kids) => h("section", {}, h("h2", {}, title), ...kids);
+
+function openEvidence(run, docId, fact) {
+  const doc = run.evidence.find(d => d.doc_id === docId), d = $("dialog");
+  const links = doc.source_urls.filter(u => u.startsWith("https://")).map(u => h("dd", {}, h("a", {href: u, rel: "noreferrer noopener", target: "_blank"}, u)));
+  d.replaceChildren(...present([
+    h("h2", {id: "dialog-title"}, doc.title),
+    fact ? h("p", {}, h("strong", {}, `${title(fact.concept)}: ${Number(fact.value).toLocaleString("en-US")}`), ` (${fact.currency}, scale ${fact.scale.toLocaleString("en-US")}). ${fact.locator}. Scope: ${fact.scope}.`) : null,
+    h("dl", {}, h("dt", {}, "Form"), h("dd", {}, doc.form), h("dt", {}, "Accession"), h("dd", {}, doc.accession || "None"),
+      h("dt", {}, "Revision"), h("dd", {}, doc.revision + (doc.corrects ? `, corrects ${doc.corrects}` : "")),
+      h("dt", {}, "Published"), h("dd", {}, when(doc.published_at, true)), h("dt", {}, "First usable"), h("dd", {}, when(doc.available_at, true)),
+      h("dt", {}, "How we know"), h("dd", {}, `${title(doc.availability_basis)}. ${doc.availability_note}`),
+      h("dt", {}, "Copy retrieved"), h("dd", {}, when(doc.retrieved_at, true)), h("dt", {}, "Numbers"), h("dd", {}, title(doc.extraction)),
+      h("dt", {}, "Content hash"), h("dd", {}, h("code", {}, doc.content_sha256)), links.length ? h("dt", {}, "Original") : null, links.slice(0, 1), links.slice(1).flatMap(l => [h("dt", {}, ""), l])),
+    run.narrative ? run.narrative.passages.filter(p => p.doc_id === docId).map(quote) : null,
+    h("button", {class: "close", type: "button", on: {click: () => d.close()}}, "Close")]));
+  d.showModal();
+}
+const quote = p => h("blockquote", {}, h("p", {}, p.text), h("p", {class: "soft"}, h("span", {class: "tag"}, "Scope: " + p.scope), " ", p.title));
+const evidenceLink = (run, id, fact, label) => h("button", {class: "link", type: "button", on: {click: () => openEvidence(run, id, fact)}}, label);
+
+function bridge(run) {
+  const steps = [...run.bridge.steps.map(s => [s.label, Number(s.contribution_bps)]), ["Operating margin", Number(run.bridge.total_bps)]];
+  let level = 0; const spans = steps.map(([label, v], i) => { const from = i === steps.length - 1 ? 0 : level; level = from + v; return [label, v, from, from + v]; });
+  const lo = Math.min(0, ...spans.flatMap(s => [s[2], s[3]])), hi = Math.max(0, ...spans.flatMap(s => [s[2], s[3]])), size = (hi - lo) / 0.8 || 1;
+  const at = x => ((x - lo) / size * 100 + 2) + "%";
+  return h("div", {class: "bridge", role: "img", "aria-label": steps.map(([l, v]) => `${l}: ${bps(v)} basis points`).join(". ")},
+    spans.map(([label, v, a, b], i) => h("div", {class: "row", title: `${label}: ${bps(v)} bps`}, h("span", {}, label),
+      h("div", {class: "track", style: {"--zero": at(0)}},
+        h("div", {class: "bar " + (i === spans.length - 1 ? "sum" : v >= 0 ? "pos" : "neg"), style: {left: at(Math.min(a, b)), width: Math.max(Math.abs(v) / size * 100, .3) + "%"}}),
+        h("span", {class: "val", style: {left: `calc(${at(Math.max(a, b))} + 8px)`}}, bps(v))))));
+}
+function calculation(run) {
+  const c = run.comparison, by = Object.fromEntries(c.operands.map(o => [o.role, o]));
+  const line = (label, n, s, r) => h("tr", {}, cell(label), ...[n, s].map(o => h("td", {class: "n"}, evidenceLink(run, by[o].doc_id, by[o], Number(by[o].value).toLocaleString("en-US")))), cell(pct(r, 4), 1));
+  const o = by.current_numerator;
+  return section("Calculation", h("p", {class: "soft"}, `Select a number to open its source. ${o.currency}, scale ${o.scale.toLocaleString("en-US")}, ${c.scope}.`),
+    table([["Period"], [title(o.concept), 1], ["Net sales", 1], [title(c.metric), 1]], [line(`${c.months} months ended ${c.period_end}`, "current_numerator", "current_net_sales", c.current_ratio), line(`${c.months} months ended ${c.prior_period_end}`, "prior_numerator", "prior_net_sales", c.prior_ratio)]),
+    h("p", {}, h("code", {}, `${c.formula} = ${bps(c.change_bps)} bps`)));
+}
+function exposure(run) {
+  const root = run.parent_run_id || run.run_id, family = Object.values(runs).filter(r => r.run_id === root || r.parent_run_id === root), p = run.policy;
+  const changed = new Set(run.changed_rules.map(c => ({max_position_weight: "POSITION_CAP", max_gross_exposure: "GROSS_CAP", max_drawdown_pct: "DRAWDOWN_LIMIT"})[c.field]));
+  const verdict = {approve: "Within policy", block: "Blocked by policy", review: "Needs review", no_trade: "No trade"}[p.decision];
+  return section("Exposure: " + verdict,
+    family.length > 1 ? h("fieldset", {}, h("legend", {}, "Position cap"), family.map(r => h("label", {class: "opt"}, h("input", {type: "radio", name: "cap", id: "cap-" + r.run_id, value: r.run_id, checked: r.run_id === run.run_id, on: {change: () => show(r.run_id, "cap-" + r.run_id)}}), weight(r.request.policy.max_position_weight) + (r.parent_run_id ? " (scenario)" : " (recorded)")))) : null,
+    table([["Current", 1], ["Proposed", 1], ["Approved", 1], ["Gross after", 1], ["Orders", 1]], [h("tr", {}, cell(weight(p.current_weight), 1), cell(weight(p.proposed_weight), 1), cell(weight(p.approved_weight), 1), cell(weight(p.projected_gross), 1), cell("None", 1))]),
+    h("p", {}, p.decision === "block" ? "The holding stays at its current shares." : p.decision === "approve" ? "The target is permitted. No order was placed." : ""),
+    table([["Rule"], ["Result"], ["Detail"]], p.checks.map(c => h("tr", {class: changed.has(c.rule_id) ? "changed" : undefined}, cell(title(c.rule_id.toLowerCase())), cell({pass: "Pass", fail: "Fail", review: "Review", info: "Note"}[c.status]), cell(c.message)))),
+    run.changed_rules.map(c => h("p", {}, `Changed from the recorded run: ${words(c.field)}, ${weight(c.before)} to ${weight(c.after)}. Evidence, calculation and forecast are the same.`)),
+    h("p", {class: "soft"}, "Policy ", h("code", {}, p.policy_version)));
+}
+function forecast(run) {
+  const f = run.forecast, ok = f.status === "available";
+  return section("Five-session volatility", h("p", {}, h("strong", {}, ok ? f.annualized_volatility_pct.toFixed(1) + "% annualized. " : "Unavailable. "), f.reason),
+    f.illustration.length ? [h("p", {class: "soft"}, "Hypothetical account holding only this stock and cash. This is not the portfolio in the exposure check."), table([["Weight in stock", 1], ["Account volatility", 1]], f.illustration.map(i => h("tr", {}, cell(weight(i.stock_weight), 1), cell(i.annualized_volatility_pct.toFixed(1) + "%", 1))))] : null,
+    f.caveat ? h("p", {class: "soft"}, f.caveat) : null);
+}
+function compare(run) {
+  const others = entries.filter(e => runs[e.run_id].request.question === run.request.question && e.run_id !== run.run_id && runs[e.run_id].request.proposed_weight === null && runs[e.run_id].request.commentary === "template");
+  if (others.length < 1 || run.request.proposed_weight !== null || run.request.commentary !== "template") return null;
+  const out = h("div", {}), pick = h("select", {id: "compare", on: {change: () => draw(pick.value)}}, h("option", {value: ""}, "Choose a time"), others.map(e => h("option", {value: e.run_id}, e.label)));
+  const label = Object.fromEntries(entries.map(e => [e.run_id, e.label]));
+  const values = r => { const c = r.comparison, get = role => c ? c.operands.find(o => o.role === role) : null, show = o => o ? `${Number(o.value)} (${o.doc_id})` : "Not available"; return [["Answer", r.answer.headline], ["Operating income", show(get("current_numerator"))], ["Net sales", show(get("current_net_sales"))], ["Margin", c ? pct(c.current_ratio) : "Not available"], ["Change", c ? bps(c.change_bps) + " bps" : "Not available"]]; };
+  function draw(id) { out.replaceChildren(); if (!id) return; const a = values(run), b = values(runs[id]); out.append(table([["Value"], [label[run.run_id]], [label[id]]], a.map(([k, v], i) => h("tr", {class: v !== b[i][1] ? "changed" : undefined}, cell(k), cell(v), cell(b[i][1]))))); }
+  return section("Compare revisions", h("label", {for: "compare"}, "Compare this run with "), pick, out);
+}
+function show(id, focus) {
+  const run = runs[id], a = run.answer, root = run.parent_run_id || id, c = run.comparison, all = c ? [c, ...run.competing] : [];
+  for (const b of $("nav").querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.run === root);
+  $("main").replaceChildren(...present([
+    h("p", {class: "q"}, `“${run.request.question}” As of ${when(run.request.as_of)}`), h("h1", {}, a.headline), h("p", {class: "lede"}, a.detail),
+    run.interpretation.issuer?.fictional ? h("p", {}, h("span", {class: "tag"}, "Fictional issuer, filing and prices")) : null,
+    ...run.warnings.map(w => h("p", {class: "note"}, w)),
+    run.commentary && run.commentary.status !== "ok" ? h("p", {class: "note", role: "status"}, h("strong", {}, run.commentary.status === "provider_failed" ? "The model did not respond. " : "The model's text was rejected. "), run.commentary.call ? `${run.commentary.call.model}: ${run.commentary.call.failure || "unsupported output"}${run.commentary.call.error_type ? ` (${run.commentary.call.error_type})` : ""} after ${run.commentary.call.attempts} attempts. ` : "", "The numbers below don't depend on it.") : null,
+    a.options.length ? h("ul", {}, a.options.map(o => h("li", {}, o))) : null,
+    all.length ? h("div", {class: "pair"}, all.map(x => h("div", {}, h("span", {class: "big"}, bps(x.change_bps)), h("span", {class: "soft"}, `basis points, ${span(x.months)}`)))) : null,
+    c ? calculation(run) : null,
+    run.bridge ? section("Where the change came from", h("p", {class: "soft"}, "Basis points of net sales. Arithmetic only, not management's explanation."), bridge(run)) : null,
+    run.narrative ? section("What management said", h("p", {}, run.narrative.summary), run.narrative.passages.map(quote)) : null,
+    run.evidence.length ? section("What was available", table([["Document"], ["Published"], ["First usable"]], run.evidence.map(d => h("tr", {}, h("td", {}, evidenceLink(run, d.doc_id, null, d.title)), cell(when(d.published_at)), cell(when(d.available_at)))))) : null,
+    compare(run), run.policy ? exposure(run) : null, forecast(run),
+    section("Run", h("dl", {}, h("dt", {}, "Run"), h("dd", {}, h("code", {}, run.run_id)), run.parent_run_id ? [h("dt", {}, "Child of"), h("dd", {}, h("code", {}, run.parent_run_id))] : null, h("dt", {}, "Evidence set"), h("dd", {}, h("code", {}, run.versions.corpus_sha256 || "None")), h("dt", {}, "Volatility model"), h("dd", {}, run.versions.volatility_model || "None"), h("dt", {}, "Language model"), h("dd", {}, run.versions.language_model || "None"), h("dt", {}, "Code"), h("dd", {}, run.versions.code)))]));
+  if (focus) $(focus)?.focus(); else window.scrollTo(0, 0);
+}
+let group = null;
+for (const e of entries) {
+  if (e.group !== group) $("nav").append(h("h2", {}, group = e.group));
+  $("nav").append(h("button", {type: "button", "data-run": e.run_id, on: {click: () => show(e.run_id)}}, e.label));
+}
+if (entries.length) show(entries[0].run_id); else $("main").append(h("h1", {}, "No runs yet"), h("p", {}, "Run qfin-agent demo or qfin-agent ask, then refresh this page."));
+}
+</script>
+</body>
+</html>

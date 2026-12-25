@@ -155,13 +155,17 @@ class AnalystService:
     def _narrative(self, view: EvidenceView, comparison: MarginComparison) -> Narrative:
         retriever = self._retriever(view, comparison.period_end)
         metric = comparison.metric.replace("_", " ")
-        hits = retriever.retrieve(f"{metric} percentage change {_span(comparison.months)} primarily due to", top_k=3)
+        lines = (
+            "gross margin percentage operating expenses" if comparison.metric == "operating_margin" else "percentage"
+        )
+        hits = retriever.retrieve(f"{metric} {lines} change {_span(comparison.months)} due to", top_k=4)
         cited = [
             CitedPassage(score=round(score, 6), **p.model_dump(include=set(CitedPassage.model_fields) - {"score"}))
             for p, score in hits
         ]
         cause = next((p for p in cited if _states_cause(p, metric)), None)
         if cause:
+            cited.sort(key=lambda p: p is not cause)  # Lead with the passage that answers the question.
             summary = f"Management states a cause for the change in consolidated {metric}."
         elif cited:
             scopes = ", ".join(sorted({p.scope for p in cited}))
@@ -267,17 +271,17 @@ def _span(months: int) -> str:
 
 
 def _asked_for(question: Interpretation) -> str:
-    year = f" fiscal {question.fiscal_year}" if question.fiscal_year else ""
+    year = f" of fiscal {question.fiscal_year}" if question.fiscal_year else ""
     if question.fiscal_quarter:
         return f"Q{question.fiscal_quarter}{year}"
     if question.year_to_date:
-        return f"year to date{year}"
-    return f"{_span(question.months)}{year}" if question.months else f"requested period{year}"
+        return f"the year to date{year}"
+    return f"the {_span(question.months)}{year}" if question.months else f"the requested period{year}"
 
 
 def _resolve_period(view: EvidenceView, question: Interpretation) -> tuple[int, date]:
     """Choose one period, or raise with the reason. Two period lengths are never guessed between."""
-    missing = MarginError("period_not_available", f"No eligible evidence covers the {_asked_for(question)}.")
+    missing = MarginError("period_not_available", f"No eligible evidence covers {_asked_for(question)}.")
     periods = view.periods()
     if question.fiscal_year or question.fiscal_quarter:
         ends = {

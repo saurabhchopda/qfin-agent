@@ -8,3 +8,10 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local output
+qfin-output/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env

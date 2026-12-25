@@ -4,14 +4,19 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import sys
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
 from qfin_agent.config import configure_logging, get_settings
-from qfin_agent.policy import PortfolioSnapshot
+from qfin_agent.policy import PolicyConfig, PortfolioSnapshot
+from qfin_agent.report import to_markdown
+from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
 
-COMMANDS = ("research",)
+COMMANDS = ("demo", "ask", "scenario", "show", "view", "research")
+WORKSPACE = Path("qfin-output")
 
 
 def _add_research(subparsers: argparse._SubParsersAction) -> None:
@@ -36,8 +41,6 @@ def _add_research(subparsers: argparse._SubParsersAction) -> None:
 
 
 def _research(args: argparse.Namespace) -> int:
-    import json
-
     from qfin_agent import live
     from qfin_agent.backtest import RollingConfig
 
@@ -71,9 +74,109 @@ def _research(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_workspace(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--workspace", type=Path, default=WORKSPACE, help="Folder for evidence and runs.")
+
+
+def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
+    demo = subparsers.add_parser("demo", help="Run the offline demonstration and write the analyst page")
+    _add_workspace(demo)
+    demo.set_defaults(handler=_demo)
+
+    ask = subparsers.add_parser("ask", help="Ask one margin question against stored evidence")
+    ask.add_argument("question")
+    ask.add_argument("--as-of", help="ISO time with a zone, such as 2023-08-04T10:00:00-04:00. Default: now.")
+    ask.add_argument("--issuer")
+    ask.add_argument("--portfolio", type=Path, help="JSON file with cash_weight, positions and current_drawdown.")
+    ask.add_argument("--portfolio-as-of", help="When the portfolio was observed. Default: the as-of time.")
+    ask.add_argument("--propose-weight", type=float, help="Total issuer weight to check against policy.")
+    ask.add_argument("--max-position-weight", type=float, default=PolicyConfig().max_position_weight)
+    ask.add_argument("--json", action="store_true", help="Print the full record.")
+    _add_workspace(ask)
+    ask.set_defaults(handler=_ask)
+
+    scenario = subparsers.add_parser("scenario", help="Re-judge a stored run under another position cap")
+    scenario.add_argument("run_id")
+    scenario.add_argument("--max-position-weight", type=float, required=True)
+    scenario.add_argument("--json", action="store_true")
+    _add_workspace(scenario)
+    scenario.set_defaults(handler=_scenario)
+
+    show = subparsers.add_parser("show", help="Print a stored run without recomputing it")
+    show.add_argument("run_id")
+    show.add_argument("--json", action="store_true")
+    _add_workspace(show)
+    show.set_defaults(handler=_show)
+
+    view = subparsers.add_parser("view", help="Write an analyst page for every stored run")
+    _add_workspace(view)
+    view.set_defaults(handler=_view)
+
+
+def _print_run(source: str, record: RunRecord, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps({"source": source, "record": record.model_dump(mode="json")}, indent=2))
+    else:
+        print(f"Source: {source.replace('_', ' ')}\n\n{to_markdown(record)}")
+
+
+def _demo(args: argparse.Namespace) -> int:
+    from qfin_agent.demo import Demo
+
+    print(Demo(args.workspace).run())
+    return 0
+
+
+def _ask(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import open_service
+
+    as_of = args.as_of or datetime.now(UTC).isoformat()
+    portfolio = PortfolioSnapshot.model_validate_json(args.portfolio.read_text()) if args.portfolio else None
+    request = AnalysisRequest.model_validate(
+        {
+            "question": args.question,
+            "as_of": as_of,
+            "issuer": args.issuer,
+            "portfolio": portfolio,
+            "portfolio_as_of": (args.portfolio_as_of or as_of) if portfolio else None,
+            "proposed_weight": args.propose_weight,
+            "policy": {"max_position_weight": args.max_position_weight},
+        }
+    )
+    record, timing = asyncio.run(open_service(args.workspace).analyze(request))
+    RunStore(args.workspace / "runs").save(record, timing)
+    _print_run("fresh_run", record, args.json)
+    return 0
+
+
+def _scenario(args: argparse.Namespace) -> int:
+    from qfin_agent.service import counterfactual
+
+    runs = RunStore(args.workspace / "runs")
+    parent = runs.load(args.run_id)
+    policy = PolicyConfig(**{**parent.request.policy.model_dump(), "max_position_weight": args.max_position_weight})
+    child = counterfactual(parent, policy)
+    runs.save(child)
+    _print_run("fresh_run", child, args.json)
+    return 0
+
+
+def _show(args: argparse.Namespace) -> int:
+    _print_run("stored_output", RunStore(args.workspace / "runs").load(args.run_id), args.json)
+    return 0
+
+
+def _view(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import write_view
+
+    print(write_view(args.workspace))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="qfin-agent", description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
+    _add_analyst(subparsers)
     _add_research(subparsers)
     return parser
 
@@ -86,6 +189,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parsed = build_parser().parse_args(args)
     try:
         return parsed.handler(parsed)
+    except KeyError as exc:
+        print(f"error: no stored run {exc}", file=sys.stderr)
+        return 2
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
