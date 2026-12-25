@@ -2,7 +2,8 @@
 
     uv sync --extra dense
     uv run python scripts/run_eval_models.py --models DIR tune     # development questions only
-    uv run python scripts/run_eval_models.py --models DIR record   # writes evals/recorded and latency.json
+    uv run python scripts/run_eval_models.py --models DIR record   # writes evals/recorded
+    uv run python scripts/run_eval_models.py --models DIR latency  # run on an idle machine
 
 Both models are open weights (Apache-2.0), pinned by revision and hash, and run on the CPU.
 """
@@ -127,30 +128,29 @@ def record(folder: Path) -> None:
     texts = list(dict.fromkeys([*texts, *(q.question for q in data.questions)]))
     (ROOT / "recorded").mkdir(exist_ok=True)
     vectors = ROOT / "recorded" / "embeddings.npz"
-    started = time.perf_counter()
     RecordedEmbedder.save(vectors, embedder.model_id, texts, embedder.embed(texts))
-    index_seconds = time.perf_counter() - started
     # Replaying from the saved float16 vectors keeps this run and later replays identical.
     experiment = Experiment(data, settings, RecordedEmbedder(vectors), reader)
     for split in ("dev", "test"):
         for period_filter in (False, True):
             experiment.observe(split, period_filter=period_filter)
     reader.save(ROOT / "recorded" / "reader_scores.npz")
-    (ROOT / "latency.json").write_text(
-        json.dumps(latency(data, settings, embedder, OnnxReader(folder / "reader", "reader"), index_seconds), indent=2)
-        + "\n",
-        "utf-8",
-    )
 
 
-def latency(data: Dataset, settings: Settings, embedder: OnnxEmbedder, reader: OnnxReader, index_s: float) -> dict:
+def latency(folder: Path) -> None:
     """Time live retrieval and reading per held-out question, with passage vectors already indexed."""
+    embedder, _ = load(folder)
+    reader = OnnxReader(folder / "reader", "reader")
+    data = Dataset(ROOT)
+    settings = Settings(**json.loads((ROOT / "settings.json").read_text("utf-8"))["settings"])
     experiment = Experiment(data, settings, embedder, reader)
     questions = [q for q in data.questions if q.split == "test"]
     pools = {q.id: data.eligible(data.route(q.question), q.as_of) for q in questions}
+    started = time.perf_counter()
     for q in questions:  # Build every index first so only query work is timed.
         for method in METHODS:
             experiment.retrieve(q.question, pools[q.id], method)
+    index_seconds = time.perf_counter() - started
     timings: dict[str, list[float]] = {}
     for q in questions:
         for method in METHODS:
@@ -161,25 +161,26 @@ def latency(data: Dataset, settings: Settings, embedder: OnnxEmbedder, reader: O
             start = time.perf_counter()
             experiment.answer(q.question, passages, answerer)
             timings.setdefault(f"answer_{answerer}", []).append(time.perf_counter() - start)
-    return {
+    body = {
         "note": "Milliseconds per held-out question, one at a time, models on the CPU. API cost: none.",
         "questions": len(questions),
         "environment": f"{platform.machine()}, {os.cpu_count()} CPUs, Python {platform.python_version()}",
-        "embed_corpus_seconds": round(index_s, 1),
+        "index_seconds": round(index_seconds, 1),
         "ms": {
             k: {"median": round(statistics.median(v) * 1e3, 2), "p95": round(sorted(v)[int(0.95 * len(v))] * 1e3, 2)}
             for k, v in timings.items()
         },
     }
+    (ROOT / "latency.json").write_text(json.dumps(body, indent=2) + "\n", "utf-8")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", type=Path, required=True)
-    parser.add_argument("command", choices=("tune", "record"))
+    parser.add_argument("command", choices=("tune", "record", "latency"))
     args = parser.parse_args()
     fetch(args.models)
-    {"tune": tune, "record": record}[args.command](args.models)
+    {"tune": tune, "record": record, "latency": latency}[args.command](args.models)
 
 
 if __name__ == "__main__":

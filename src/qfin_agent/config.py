@@ -70,5 +70,6 @@ def configure_logging(level: int = logging.INFO) -> None:
             structlog.processors.add_log_level,
             structlog.processors.JSONRenderer(),
         ],
-        logger_factory=structlog.PrintLoggerFactory(file=sys.stderr),
+        # Look up stderr on each call: a stream captured here may be replaced or closed later.
+        logger_factory=lambda *_: structlog.PrintLogger(sys.stderr),
     )

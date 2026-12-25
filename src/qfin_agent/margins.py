@@ -91,9 +91,9 @@ def _change_pct(current: Fact, prior: Fact) -> Decimal | None:
     return (current.amount / prior.amount - 1) * 100 if prior.amount > 0 else None
 
 
-def _prior_end(view: EvidenceView, months: int, period_end: date) -> date:
+def _prior_end(view: EvidenceView, concept: Concept, months: int, period_end: date) -> date:
     shortest, longest = COMPARABLE_DAYS
-    matches = [end for end, m in view.periods() if m == months and shortest <= period_end - end <= longest]
+    matches = [end for end, m in view.periods(concept) if m == months and shortest <= period_end - end <= longest]
     if not matches:
         raise MarginError("no_comparable", f"No comparable {months}-month period from the prior year is available.")
     return matches[0]
@@ -116,7 +116,7 @@ def compare_margin(view: EvidenceView, metric: Metric, months: int, period_end: 
     concept = NUMERATOR[metric]
     numerator = _pick(view, concept, months, period_end)
     sales = _pick(view, "net_sales", months, period_end)
-    prior_end = _prior_end(view, months, period_end)
+    prior_end = _prior_end(view, concept, months, period_end)
     prior_numerator = _pick(view, concept, months, prior_end, numerator.doc_id)
     prior_sales = _pick(view, "net_sales", months, prior_end, sales.doc_id)
     if sales.currency != prior_sales.currency:

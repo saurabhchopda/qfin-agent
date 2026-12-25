@@ -15,12 +15,12 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from qfin_agent import __version__
 from qfin_agent.agents.fundamental import strip_fence
-from qfin_agent.evidence.models import DocumentCard
+from qfin_agent.evidence.models import Concept, DocumentCard
 from qfin_agent.evidence.store import EvidenceStore, EvidenceView
 from qfin_agent.forecast.contracts import VolatilityEstimate
 from qfin_agent.grounding import split_supported
 from qfin_agent.llm import ChatProvider, call_bounded
-from qfin_agent.margins import MarginComparison, MarginError, compare_margin, operating_bridge
+from qfin_agent.margins import NUMERATOR, MarginComparison, MarginError, compare_margin, operating_bridge
 from qfin_agent.models.schemas import Claim, OHLCVBar
 from qfin_agent.policy import PolicyConfig, PolicyResult, ProposedTarget, TargetAction, evaluate_policy
 from qfin_agent.questions import Interpretation, interpret
@@ -107,7 +107,7 @@ class AnalystService:
                 months, period_end = _resolve_period(view, interpretation)
                 comparison = compare_margin(view, interpretation.metric or "operating_margin", months, period_end)
             except MarginError as exc:
-                answer = _unanswered(exc, view)
+                answer = _unanswered(exc, view, interpretation)
             else:
                 answer = _answer(comparison)
                 if request.as_of - _midnight(period_end) > STALE_AFTER and interpretation.fiscal_year is None:
@@ -282,10 +282,14 @@ def _asked_for(question: Interpretation) -> str:
     return f"the {_span(question.months)}{year}" if question.months else f"the requested period{year}"
 
 
+def _numerator(question: Interpretation) -> Concept:
+    return NUMERATOR[question.metric or "operating_margin"]
+
+
 def _resolve_period(view: EvidenceView, question: Interpretation) -> tuple[int, date]:
     """Choose one period, or raise with the reason. Two period lengths are never guessed between."""
     missing = MarginError("period_not_available", f"No eligible evidence covers {_asked_for(question)}.")
-    periods = view.periods()
+    periods = view.periods(_numerator(question))
     if question.fiscal_year or question.fiscal_quarter:
         ends = {
             d.period_end
@@ -306,11 +310,11 @@ def _resolve_period(view: EvidenceView, question: Interpretation) -> tuple[int, 
     return spans[0], newest
 
 
-def _unanswered(error: MarginError, view: EvidenceView) -> Answer:
+def _unanswered(error: MarginError, view: EvidenceView, question: Interpretation) -> Answer:
     if error.code != "ambiguous_period":
         return Answer(status=AnswerStatus.ABSTAIN, code=error.code, headline="I can't answer yet.", detail=error.reason)
-    newest = view.periods()[0][0]
-    options = [f"{_span(m)} ended {end}" for end, m in view.periods() if end == newest]
+    periods = view.periods(_numerator(question))
+    options = [f"{_span(m)} ended {end}" for end, m in periods if end == periods[0][0]]
     return Answer(
         status=AnswerStatus.CLARIFY,
         code=error.code,
@@ -342,7 +346,7 @@ def _answer(c: MarginComparison) -> Answer:
 def _competing(view: EvidenceView, chosen: MarginComparison) -> list[MarginComparison]:
     """Return the same margin over the other period lengths in the same filing."""
     out = []
-    for end, months in view.periods():
+    for end, months in view.periods(NUMERATOR[chosen.metric]):
         if end != chosen.period_end or months == chosen.months:
             continue
         try:

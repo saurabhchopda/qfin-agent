@@ -15,3 +15,4 @@ qfin-output/
 .ruff_cache/
 .mypy_cache/
 .env
+/data/

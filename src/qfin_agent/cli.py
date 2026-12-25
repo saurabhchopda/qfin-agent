@@ -15,7 +15,7 @@ from qfin_agent.policy import PolicyConfig, PortfolioSnapshot
 from qfin_agent.report import to_markdown
 from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
 
-COMMANDS = ("demo", "ask", "scenario", "show", "view", "research")
+COMMANDS = ("demo", "ask", "scenario", "show", "view", "evaluate", "research")
 WORKSPACE = Path("qfin-output")
 
 
@@ -113,6 +113,31 @@ def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
     view.set_defaults(handler=_view)
 
 
+def _add_evaluate(subparsers: argparse._SubParsersAction) -> None:
+    parser = subparsers.add_parser("evaluate", help="Replay the retrieval experiment from recorded model outputs")
+    parser.add_argument("--data", type=Path, default=Path("evals"), help="Folder with the frozen evaluation files.")
+    parser.add_argument("--split", choices=["dev", "test"], default="test")
+    parser.add_argument("--output", type=Path, help="Folder for summary.json and cases.jsonl.")
+    parser.add_argument("--check", action="store_true", help="Fail if the published held-out results do not reproduce.")
+    parser.set_defaults(handler=_evaluate)
+
+
+def _evaluate(args: argparse.Namespace) -> int:
+    from qfin_agent.evals.experiment import differences, evaluate, load_recorded, table, write_results
+
+    if args.check and args.split != "test":
+        raise ValueError("--check compares held-out results, so it needs --split test")
+    result = evaluate(load_recorded(args.data), args.split)
+    print(table(result["summary"]))
+    if args.output:
+        write_results(result, args.output)
+    if args.check:
+        changed = differences(result, args.data / "results")
+        print("Published results reproduced." if not changed else f"Results differ: {', '.join(changed)}")
+        return 1 if changed else 0
+    return 0
+
+
 def _print_run(source: str, record: RunRecord, as_json: bool) -> None:
     if as_json:
         print(json.dumps({"source": source, "record": record.model_dump(mode="json")}, indent=2))
@@ -177,6 +202,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="qfin-agent", description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_analyst(subparsers)
+    _add_evaluate(subparsers)
     _add_research(subparsers)
     return parser
 

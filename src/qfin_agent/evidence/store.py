@@ -79,13 +79,13 @@ class EvidenceView(BaseModel):
         ranked = sorted(newest.values(), key=lambda pair: (pair[0].available_at, pair[0].doc_id), reverse=True)
         return [fact for _, fact in ranked]
 
-    def periods(self, scope: str = "consolidated") -> list[tuple[date, int]]:
-        """Return (period_end, months) pairs with operating income, newest first."""
+    def periods(self, concept: Concept, scope: str = "consolidated") -> list[tuple[date, int]]:
+        """Return (period_end, months) pairs that report `concept`, newest first."""
         found = {
             (f.period_end, f.months)
             for d in self.documents
             for f in d.facts
-            if f.concept == "operating_income" and f.scope == scope
+            if f.concept == concept and f.scope == scope
         }
         return sorted(found, key=lambda p: (p[0], -p[1]), reverse=True)
 

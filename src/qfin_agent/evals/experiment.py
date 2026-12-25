@@ -273,9 +273,44 @@ def evaluate(experiment: Experiment, split: Split) -> dict[str, Any]:
     return {"summary": summary, "cases": rows, "structured": structured, "robustness": robustness}
 
 
-def write_results(result: dict[str, Any], folder: Path) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "summary.json").write_text(json.dumps(result["summary"], indent=2) + "\n", "utf-8")
+def rendered(result: dict[str, Any]) -> dict[str, str]:
+    """File name to content for the published results. Nothing in them varies between identical runs."""
     rows = [*result["cases"], *result["structured"], *result["robustness"]]
     lines = (json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
-    (folder / "cases.jsonl").write_text("\n".join(lines) + "\n", "utf-8")
+    summary = json.dumps(result["summary"], indent=2)
+    return {"summary.json": summary + "\n", "cases.jsonl": "\n".join(lines) + "\n"}
+
+
+def write_results(result: dict[str, Any], folder: Path) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, body in rendered(result).items():
+        (folder / name).write_text(body, "utf-8")
+
+
+def differences(result: dict[str, Any], folder: Path) -> list[str]:
+    """Names of published files that this run does not reproduce exactly."""
+    return [name for name, body in rendered(result).items() if (folder / name).read_text("utf-8") != body]
+
+
+def table(summary: dict[str, Any]) -> str:
+    """Plain-text table for a terminal."""
+    lines = [
+        f"Split: {summary['split']}. Counts over text questions, except abstentions over unanswerable ones.",
+        f"{'method':<9}{'answerer':<10}{'years':<10}{'supported':>10}{'evidence@5':>12}{'unsupported':>13}"
+        f"{'abstained ok':>14}",
+    ]
+    for s in summary["systems"]:
+        years = "filtered" if s["period_filter"] else "all"
+        unsupported = f"{s['unsupported_quotations']}/{s['quotations']}"
+        lines.append(
+            f"{s['method']:<9}{s['answerer']:<10}{years:<10}{s['fully_supported']:>10}"
+            f"{s['evidence_complete_at_5']:>12}{unsupported:>13}{s['correct_abstentions']:>14}"
+        )
+    for name, c in summary["comparisons"].items():
+        lines.append(
+            f"{name}: only first {c['only_first']}, only second {c['only_second']}, exact p = {c['p_value']:.3f}"
+        )
+    lines.append(f"structured arithmetic: {summary['structured_arithmetic']}")
+    lines.append(f"awkward evidence: {summary['awkward_evidence']}")
+    lines.append(f"language model comparison: {summary['language_model_comparison']['status']}")
+    return "\n".join(lines)
