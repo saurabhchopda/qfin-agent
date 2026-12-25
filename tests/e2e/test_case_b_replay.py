@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from qfin_agent.evidence import EvidenceStore
-from qfin_agent.evidence.bundle import bundled_documents, load_bundle
+from qfin_agent.evidence.bundle import bundled_documents, bundled_issuers, load_bundle
 from qfin_agent.evidence.store import EvidenceConflict
 from qfin_agent.runs import AnalysisRequest, digest
 from qfin_agent.service import AnalystService
@@ -149,3 +149,18 @@ def test_reconstructed_and_fictional_times_are_labelled(ask) -> None:
     assert "No system observed the arrival" in card.availability_note
     assert json.loads(card.model_dump_json())["extraction"] == "bundled_normalized"
     assert ask(QUESTION, at("16:08")).evidence[0].availability_basis == "fictional"
+
+
+def test_an_interrupted_load_leaves_nothing_behind() -> None:
+    store = EvidenceStore()
+
+    def load() -> None:
+        with store.transaction():
+            for issuer in bundled_issuers():
+                store.add_issuer(issuer)
+            raise RuntimeError("interrupted")
+
+    with pytest.raises(RuntimeError):
+        load()
+    assert store.issuers() == []
+    assert len(load_bundle(store).issuers()) == 2

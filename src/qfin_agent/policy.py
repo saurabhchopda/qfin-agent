@@ -47,7 +47,7 @@ class PortfolioSnapshot(_Strict):
     """Weights at one instant. Gross exposure is derived so it cannot disagree with the positions."""
 
     cash_weight: float = Field(ge=0, le=1)
-    positions: list[Position] = Field(default_factory=list)
+    positions: list[Position] = Field(default_factory=list, max_length=500)
     current_drawdown: float | None = Field(default=None, ge=0, le=1)
     max_drawdown: float | None = Field(default=None, ge=0, le=1)
 

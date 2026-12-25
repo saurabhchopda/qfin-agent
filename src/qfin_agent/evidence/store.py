@@ -9,7 +9,8 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Iterator, Sequence
+from contextlib import contextmanager
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -127,6 +128,16 @@ class EvidenceStore:
     def close(self) -> None:
         self._db.close()
 
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        """Commit every insert inside at once, or none of them."""
+        if self._db.in_transaction:
+            yield
+            return
+        with self._db:
+            self._db.execute("BEGIN")
+            yield
+
     def add_issuer(self, issuer: Issuer) -> bool:
         return self._insert("issuers", {"issuer_id": issuer.issuer_id}, {"body": issuer.model_dump_json()})
 
@@ -154,14 +165,15 @@ class EvidenceStore:
         revision: int = 1,
     ) -> int:
         """Insert (bar, published_at, available_at) rows and return how many were new."""
-        return sum(
-            self._insert(
-                "bars",
-                {"issuer": issuer, "session": str(bar.timestamp.date()), "revision": revision},
-                {"published_at": _utc(published), "available_at": _utc(available), "body": bar.model_dump_json()},
+        with self.transaction():
+            return sum(
+                self._insert(
+                    "bars",
+                    {"issuer": issuer, "session": str(bar.timestamp.date()), "revision": revision},
+                    {"published_at": _utc(published), "available_at": _utc(available), "body": bar.model_dump_json()},
+                )
+                for bar, published, available in bars
             )
-            for bar, published, available in bars
-        )
 
     def _insert(self, table: str, key: dict[str, object], values: dict[str, object]) -> bool:
         row = {**key, **values}
@@ -176,7 +188,7 @@ class EvidenceStore:
                 return False
             raise EvidenceConflict(f"{table} {tuple(key.values())} already exists with different content")
         marks = ", ".join("?" for _ in row)
-        with self._db:
+        with self.transaction():
             self._db.execute(
                 f"INSERT INTO {table} ({', '.join(row)}) VALUES ({marks})",  # noqa: S608
                 tuple(row.values()),
@@ -186,6 +198,11 @@ class EvidenceStore:
     def issuers(self) -> list[Issuer]:
         rows = self._db.execute("SELECT body FROM issuers ORDER BY issuer_id")
         return [Issuer.model_validate_json(body) for (body,) in rows]
+
+    def document(self, doc_id: str) -> DocumentVersion | None:
+        """Return one stored version whatever its dates. For maintenance only: analysis goes through `view`."""
+        row = self._db.execute("SELECT body FROM documents WHERE doc_id = ?", (doc_id,)).fetchone()
+        return DocumentVersion.model_validate_json(row[0]) if row else None
 
     def view(self, issuer: Issuer, as_of: datetime) -> EvidenceView:
         """Return documents both published and available by `as_of`. Unknown times are never eligible."""

@@ -10,6 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from qfin_agent.config import Settings
 from qfin_agent.evidence.bundle import bundled_documents
 from qfin_agent.sec import SecClient, SecError, first_usable, refresh_filing
 
@@ -100,3 +101,34 @@ def test_after_hours_release_rule(accepted: str, usable: str) -> None:
 def test_values_are_exact(tmp_path: Path) -> None:
     doc = refresh_filing(client(tmp_path, Server()), "AAPL", "320193", ACCESSION)
     assert all(f.value == Decimal(int(f.value)) for f in doc.facts)
+
+
+def test_refresh_command_checks_a_stored_filing_against_sec(tmp_path: Path, monkeypatch, capsys) -> None:
+    from qfin_agent import cli, sec
+
+    altered = json.loads(json.dumps(FIXTURE["facts"]))
+    row = next(r for r in altered["facts"]["us-gaap"]["OperatingIncomeLoss"]["units"]["USD"] if r["accn"] == ACCESSION)
+    row["val"] += 1_000_000
+    command = ["refresh", "AAPL", "--accession", ACCESSION, "--workspace"]
+    build = httpx.Client
+    monkeypatch.setattr(cli, "get_settings", lambda: Settings(SEC_USER_AGENT="Example contact@example.com"))
+    for name, facts, status, said in (("same", FIXTURE["facts"], 0, "16 of 16"), ("off", altered, 1, "15 of 16")):
+        server = Server()
+        fixture = {**FIXTURE, "facts": facts}
+
+        def respond(request: httpx.Request, server=server, fixture=fixture) -> httpx.Response:
+            server(request)
+            return httpx.Response(200, json=fixture["facts" if "companyfacts" in request.url.path else "submissions"])
+
+        real = build(transport=httpx.MockTransport(respond))
+        monkeypatch.setattr(sec.httpx, "Client", lambda real=real, **_: real)
+        assert cli.main([*command, str(tmp_path / name)]) == status
+        assert said in capsys.readouterr().out
+
+
+def test_refresh_command_needs_a_declared_client(tmp_path: Path, monkeypatch, capsys) -> None:
+    from qfin_agent import cli
+
+    monkeypatch.setattr(cli, "get_settings", lambda: Settings(SEC_USER_AGENT=None))
+    assert cli.main(["refresh", "AAPL", "--accession", ACCESSION, "--workspace", str(tmp_path)]) == 2
+    assert "SEC_USER_AGENT" in capsys.readouterr().err

@@ -23,7 +23,7 @@ observed output. Tests live in `tests/regression/`.
 | D16 | Limits accepted -300% and NaN | Accepted | Rejected at load and again in policy | `test_policy_contract.py::test_d16_*` | None |
 | D17 | Bad sessions flowed into returns | NaN total return, duplicates accepted | Rejected with the date | `test_rolling_and_sessions.py` | See note 2 |
 | D18 | "Walk-forward" fitted nothing | 180 observations over 120 dates, 3 resets | One ledger, labelled diagnostic windows | `test_rolling_and_sessions.py` | See note 3 |
-| D19 | The notebook could not run | `SyntaxError` | Rebuilt and executed in CI | `.github/workflows/ci.yml` | None |
+| D19 | The notebook could not run | `SyntaxError` | Rebuilt from the current code. The CI workflow executes it | `.github/workflows/ci.yml` | None |
 
 1. A portfolio that has exited fully to cash cannot recover its drawdown, so new buying stays
    blocked until a person resets the peak. That is deliberate and has its own test.

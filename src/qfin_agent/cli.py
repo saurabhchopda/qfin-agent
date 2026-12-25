@@ -11,11 +11,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from qfin_agent.config import configure_logging, get_settings
+from qfin_agent.llm import ChatProvider, OpenAIProvider
 from qfin_agent.policy import PolicyConfig, PortfolioSnapshot
 from qfin_agent.report import to_markdown
 from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
+from qfin_agent.sec import SecError
 
-COMMANDS = ("demo", "ask", "scenario", "show", "view", "verify", "models", "evaluate", "research")
+COMMANDS = ("demo", "ask", "scenario", "show", "view", "verify", "models", "refresh", "serve", "evaluate", "research")
 WORKSPACE = Path("qfin-output")
 
 
@@ -91,6 +93,9 @@ def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
     ask.add_argument("--portfolio-as-of", help="When the portfolio was observed. Default: the as-of time.")
     ask.add_argument("--propose-weight", type=float, help="Total issuer weight to check against policy.")
     ask.add_argument("--max-position-weight", type=float, default=PolicyConfig().max_position_weight)
+    ask.add_argument(
+        "--commentary", choices=["template", "model"], default="template", help="'model' needs OPENAI_API_KEY."
+    )
     ask.add_argument("--json", action="store_true", help="Print the full record.")
     _add_workspace(ask)
     ask.set_defaults(handler=_ask)
@@ -118,6 +123,18 @@ def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
     models.add_argument("--reason", help="Required with --rollback.")
     _add_workspace(models)
     models.set_defaults(handler=_models)
+
+    refresh = subparsers.add_parser("refresh", help="Add one filing's numbers from SEC (needs network, SEC_USER_AGENT)")
+    refresh.add_argument("issuer", help="A stored issuer, such as AAPL.")
+    refresh.add_argument("--accession", required=True, help="Such as 0000320193-23-000077.")
+    _add_workspace(refresh)
+    refresh.set_defaults(handler=_refresh)
+
+    serve = subparsers.add_parser("serve", help="Serve the API and analyst page on this machine")
+    serve.add_argument("--host", default="127.0.0.1", help="There is no login. Keep the default outside a container.")
+    serve.add_argument("--port", type=int, default=8000)
+    _add_workspace(serve)
+    serve.set_defaults(handler=_serve)
 
     view = subparsers.add_parser("view", help="Write an analyst page for every stored run")
     _add_workspace(view)
@@ -177,11 +194,49 @@ def _ask(args: argparse.Namespace) -> int:
             "portfolio_as_of": (args.portfolio_as_of or as_of) if portfolio else None,
             "proposed_weight": args.propose_weight,
             "policy": {"max_position_weight": args.max_position_weight},
+            "commentary": args.commentary,
         }
     )
-    record, timing = asyncio.run(open_service(args.workspace).analyze(request))
+    provider = _provider() if args.commentary == "model" else None
+    record, timing = asyncio.run(open_service(args.workspace, provider).analyze(request))
     RunStore(args.workspace / "runs").save(record, timing)
     _print_run("fresh_run", record, args.json)
+    return 0
+
+
+def _provider() -> ChatProvider | None:
+    settings = get_settings()
+    return OpenAIProvider(settings.agent_llm_model, settings.openai_api_key) if settings.openai_api_key else None
+
+
+def _refresh(args: argparse.Namespace) -> int:
+    from qfin_agent.sec import SecClient, reconcile, refresh_filing
+    from qfin_agent.workspace import open_store
+
+    store = open_store(args.workspace)
+    issuer = next((i for i in store.issuers() if i.issuer_id == args.issuer.upper()), None)
+    if issuer is None or issuer.cik is None:
+        raise ValueError(f"{args.issuer} is not a stored issuer with a CIK.")
+    client = SecClient(get_settings().sec_user_agent, args.workspace / "sec-cache")
+    document = refresh_filing(client, issuer.issuer_id, issuer.cik, args.accession)
+    if stored := store.document(document.doc_id):
+        same, different = reconcile(stored, document)
+        print(f"{stored.title} is already stored. {same} of {same + len(different)} shared values match SEC.")
+        print("\n".join(different), end="\n" if different else "")
+        return 1 if different else 0
+    store.add_document(document)
+    print(f"Added {document.title}: {len(document.facts)} values.")
+    print(f"First usable {document.available_at:%Y-%m-%d %H:%M}Z ({document.availability_basis.replace('_', ' ')}).")
+    return 0
+
+
+def _serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from qfin_agent.api import create_app
+
+    app = create_app(args.workspace, _provider())
+    uvicorn.run(app, host=args.host, port=args.port, log_config=None, limit_concurrency=100, server_header=False)
     return 0
 
 
@@ -255,7 +310,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except KeyError as exc:
         print(f"error: no stored run {exc}", file=sys.stderr)
         return 2
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, SecError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

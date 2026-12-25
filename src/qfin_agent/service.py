@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 import time
-import uuid
 from collections.abc import Callable, Sequence
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -37,6 +36,7 @@ from qfin_agent.runs import (
     RunTiming,
     RunVersions,
     digest,
+    new_trace_id,
 )
 
 logger = structlog.get_logger(__name__)
@@ -77,7 +77,7 @@ class AnalystService:
 
     async def analyze(self, request: AnalysisRequest) -> tuple[RunRecord, RunTiming]:
         """Run the workflow. The record is a pure function of the request, eligible inputs and versions."""
-        started, clock, trace_id = datetime.now(UTC), time.perf_counter(), uuid.uuid4().hex
+        started, clock, trace_id = datetime.now(UTC), time.perf_counter(), new_trace_id()
         with structlog.contextvars.bound_contextvars(trace_id=trace_id):
             record = await self._analyze(request)
             timing = RunTiming(

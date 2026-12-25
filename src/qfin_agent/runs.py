@@ -6,11 +6,13 @@ import hashlib
 import json
 import os
 import tempfile
+import uuid
 from decimal import Decimal
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Literal
 
+import structlog
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from qfin_agent.evidence.models import DocumentCard, UtcDatetime
@@ -152,6 +154,11 @@ def canonical(value: Any) -> str:
 
 def digest(value: Any) -> str:
     return hashlib.sha256(canonical(value).encode()).hexdigest()
+
+
+def new_trace_id() -> str:
+    """Reuse the caller's trace ID when there is one, so an API request and its run share it."""
+    return structlog.contextvars.get_contextvars().get("trace_id") or uuid.uuid4().hex
 
 
 class RunStore:

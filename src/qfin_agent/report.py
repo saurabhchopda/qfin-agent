@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Sequence
 from importlib.resources import files
 
 from pydantic import BaseModel, ConfigDict
 
+from qfin_agent.evidence.models import DocumentCard
 from qfin_agent.margins import MarginComparison
 from qfin_agent.runs import RunRecord
+
+_PLAIN_URL = re.compile(r"https://[A-Za-z0-9._~/%-]+")
 
 
 class ViewEntry(BaseModel):
@@ -35,9 +39,16 @@ def _table(headers: Sequence[str], rows: Sequence[Sequence[object]]) -> list[str
     return [*lines, *("| " + " | ".join(_cell(c) for c in row) + " |" for row in rows), ""]
 
 
+def _link(card: DocumentCard) -> str:
+    """Link the title to the original when its address is plain enough to be safe in Markdown."""
+    url = next((u for u in card.source_urls if _PLAIN_URL.fullmatch(u)), None)
+    title = card.title.replace("[", "(").replace("]", ")")
+    return f"[{title}]({url})" if url else title
+
+
 def _calculation(c: MarginComparison) -> list[str]:
     rows = [
-        (o.role.replace("_", " "), f"{o.value:,}", f"{o.months} months ended {o.period_end}", o.doc_id)
+        (o.concept.replace("_", " ").capitalize(), f"{o.value:,}", f"{o.months} months ended {o.period_end}", o.doc_id)
         for o in c.operands
     ]
     unit = f"{c.operands[0].currency}, scale {c.operands[0].scale:,}"
@@ -71,7 +82,7 @@ def to_markdown(run: RunRecord) -> str:
         out += [f"> {_cell(p.text)}\n>\n> *Scope: {p.scope}. {p.title}.*\n" for p in run.narrative.passages]
     if run.evidence:
         rows = [
-            (e.title, f"{e.published_at:%Y-%m-%d %H:%M}Z", f"{e.available_at:%Y-%m-%d %H:%M}Z", e.availability_basis)
+            (_link(e), f"{e.published_at:%Y-%m-%d %H:%M}Z", f"{e.available_at:%Y-%m-%d %H:%M}Z", e.availability_basis)
             for e in run.evidence
         ]
         out += [f"### What was available at {run.request.as_of:%Y-%m-%d %H:%M}Z", ""]
@@ -86,6 +97,13 @@ def to_markdown(run: RunRecord) -> str:
     f = run.forecast
     estimate = f"{f.annualized_volatility_pct:.1f}% annualized" if f.annualized_volatility_pct else "unavailable"
     out += ["### Five-session volatility", "", f"{estimate}. {_cell(f.reason)}", ""]
+    if f.illustration:
+        out += ["Hypothetical account holding only this stock and cash, not the portfolio above.", ""]
+        out += _table(
+            ["Weight in stock", "Account volatility"],
+            [(_pct(i.stock_weight), f"{i.annualized_volatility_pct:.1f}%") for i in f.illustration],
+        )
+        out += [f"Model `{f.model_version}`. {_cell(f.caveat)}", ""]
     out += [f"Run `{run.run_id}` · policy `{run.versions.policy}` · code `{run.versions.code}`", ""]
     return "\n".join(out)
 

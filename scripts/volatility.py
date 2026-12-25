@@ -2,6 +2,7 @@
 
     uv run python scripts/volatility.py select      # validation period only
     uv run python scripts/volatility.py final       # locked period, once settings are chosen
+    uv run python scripts/volatility.py check       # recompute the locked results and compare
     uv run python scripts/volatility.py train       # write the shipped model artifacts
     uv run python scripts/volatility.py rebuild     # refit both artifacts from their manifests and compare
     uv run --with scikit-learn==1.8.0 python scripts/volatility.py tree    # optional tree trial, validation only
@@ -197,14 +198,31 @@ def rebuild_models(package: Path) -> None:
     for path in sorted(MODELS.glob("ridge-*.json")):
         artifact = load_artifact(path)
         again = rebuild(artifact, series)
-        if again.version != artifact.version:
+        if again.version == artifact.version:
+            print(f"{artifact.version} reproduced exactly from its manifest")
+            continue
+        # Another processor or linear algebra library may round the last stored digit differently.
+        ours, theirs = ([*a.model.mean, *a.model.scale, *a.model.coefficients] for a in (artifact, again))
+        if again.data != artifact.data or not np.allclose(ours, theirs, rtol=1e-7, atol=1e-10):
             raise SystemExit(f"{artifact.version} did not reproduce, got {again.version}")
-        print(f"{artifact.version} reproduced from its manifest")
+        print(f"{artifact.version} reproduced from its manifest to 7 digits, with a different hash")
+
+
+def check(package: Path) -> None:
+    """Recompute the locked results without writing them and compare with the published errors."""
+    published = json.loads((RESULTS / "final.json").read_text("utf-8"))
+    for result in published["results"]:
+        summary, _ = summarize(load_series(package, result["series"]), chosen())
+        for name, value in result["mae"].items():
+            if abs(summary["mae"][name] - value) > 0.0005:
+                raise SystemExit(f"{result['series']} {name}: published {value}, got {summary['mae'][name]}")
+        print(f"{result['series']}: published errors reproduced on {summary['origins']} origins")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = {"select": select, "tree": tree, "final": final, "train": train_models, "rebuild": rebuild_models}
+    commands = {"select": select, "tree": tree, "final": final, "check": check}
+    commands |= {"train": train_models, "rebuild": rebuild_models}
     parser.add_argument("command", choices=commands)
     parser.add_argument("--data", type=Path, default=ROOT / "data", help="Folder for the downloaded file.")
     args = parser.parse_args()

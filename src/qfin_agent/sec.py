@@ -198,6 +198,18 @@ def parse_filing(issuer: str, accession: str, facts: Fetched, submissions: Fetch
     )
 
 
+def reconcile(stored: DocumentVersion, fetched: DocumentVersion) -> tuple[int, list[str]]:
+    """Compare a stored filing with SEC's data. Returns the matching count and a line per disagreement."""
+    ours, theirs = ({f.fact_id: f for f in doc.facts} for doc in (stored, fetched))
+    shared = sorted(ours.keys() & theirs.keys())
+    different = [
+        f"{key}: stored {ours[key].amount:,}, SEC {theirs[key].amount:,}"
+        for key in shared
+        if ours[key].amount != theirs[key].amount
+    ]
+    return len(shared) - len(different), different
+
+
 def refresh_filing(client: SecClient, issuer: str, cik: str, accession: str) -> DocumentVersion:
     """Fetch and parse one filing."""
     number = cik.zfill(10)

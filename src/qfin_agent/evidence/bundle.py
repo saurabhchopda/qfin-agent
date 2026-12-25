@@ -105,10 +105,11 @@ def bundled_bars(name: str) -> list[tuple[OHLCVBar, datetime, datetime]]:
 
 
 def load_bundle(store: EvidenceStore) -> EvidenceStore:
-    """Insert every bundled record. Safe to repeat."""
-    for issuer in bundled_issuers():
-        store.add_issuer(issuer)
-    for document in bundled_documents():
-        store.add_document(document)
-    store.add_bars("LARKFIELD", bundled_bars("larkfield"))
+    """Insert every bundled record, or none if any fails. Safe to repeat."""
+    with store.transaction():
+        for issuer in bundled_issuers():
+            store.add_issuer(issuer)
+        for document in bundled_documents():
+            store.add_document(document)
+        store.add_bars("LARKFIELD", bundled_bars("larkfield"))
     return store

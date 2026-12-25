@@ -18,7 +18,15 @@ from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
 from qfin_agent.rag.retriever import Passage
 
 Concept = Literal["net_sales", "gross_margin", "operating_expenses", "operating_income"]
-UtcDatetime = Annotated[AwareDatetime, AfterValidator(lambda value: value.astimezone(UTC))]
+
+
+def _to_utc(value: datetime) -> datetime:
+    if not 1900 <= value.year <= 2200:
+        raise ValueError("the year must be between 1900 and 2200")
+    return value.astimezone(UTC)
+
+
+UtcDatetime = Annotated[AwareDatetime, AfterValidator(_to_utc)]
 
 
 class AvailabilityBasis(StrEnum):

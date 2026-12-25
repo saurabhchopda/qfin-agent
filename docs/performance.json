@@ -1,0 +1,211 @@
+{
+  "environment": {
+    "machine": "aarch64",
+    "cpus": 2,
+    "python": "3.12.3",
+    "packages": {
+      "fastapi": "0.168.4",
+      "uvicorn": "0.58.0",
+      "pydantic": "2.12.5",
+      "numpy": "2.4.2"
+    },
+    "setup": "one server process, client on the same machine, SQLite and run files on local disk"
+  },
+  "results": [
+    {
+      "mode": "answer",
+      "concurrency": 1,
+      "requests": 500,
+      "ms": {
+        "p50": 3.72,
+        "p95": 4.18,
+        "p99": 4.69,
+        "max": 6.04
+      },
+      "requests_per_second": 256.0,
+      "failures": {}
+    },
+    {
+      "mode": "answer",
+      "concurrency": 8,
+      "requests": 500,
+      "ms": {
+        "p50": 18.52,
+        "p95": 20.56,
+        "p99": 37.9,
+        "max": 43.41
+      },
+      "requests_per_second": 414.7,
+      "failures": {}
+    },
+    {
+      "mode": "answer",
+      "concurrency": 32,
+      "requests": 500,
+      "ms": {
+        "p50": 73.71,
+        "p95": 253.34,
+        "p99": 488.72,
+        "max": 775.88
+      },
+      "requests_per_second": 325.7,
+      "failures": {}
+    },
+    {
+      "mode": "answer, forecast and policy",
+      "concurrency": 1,
+      "requests": 500,
+      "ms": {
+        "p50": 7.73,
+        "p95": 8.43,
+        "p99": 8.97,
+        "max": 64.67
+      },
+      "requests_per_second": 124.5,
+      "failures": {}
+    },
+    {
+      "mode": "answer, forecast and policy",
+      "concurrency": 8,
+      "requests": 500,
+      "ms": {
+        "p50": 44.54,
+        "p95": 48.55,
+        "p99": 102.01,
+        "max": 104.45
+      },
+      "requests_per_second": 174.0,
+      "failures": {}
+    },
+    {
+      "mode": "answer, forecast and policy",
+      "concurrency": 32,
+      "requests": 500,
+      "ms": {
+        "p50": 175.36,
+        "p95": 233.88,
+        "p99": 235.11,
+        "max": 253.81
+      },
+      "requests_per_second": 177.8,
+      "failures": {}
+    },
+    {
+      "mode": "abstain",
+      "concurrency": 1,
+      "requests": 500,
+      "ms": {
+        "p50": 6.39,
+        "p95": 6.99,
+        "p99": 8.88,
+        "max": 61.23
+      },
+      "requests_per_second": 151.2,
+      "failures": {}
+    },
+    {
+      "mode": "abstain",
+      "concurrency": 8,
+      "requests": 500,
+      "ms": {
+        "p50": 34.35,
+        "p95": 36.19,
+        "p99": 87.87,
+        "max": 88.99
+      },
+      "requests_per_second": 225.6,
+      "failures": {}
+    },
+    {
+      "mode": "abstain",
+      "concurrency": 32,
+      "requests": 500,
+      "ms": {
+        "p50": 137.97,
+        "p95": 193.38,
+        "p99": 195.07,
+        "max": 207.34
+      },
+      "requests_per_second": 218.3,
+      "failures": {}
+    },
+    {
+      "mode": "stored run",
+      "concurrency": 1,
+      "requests": 500,
+      "ms": {
+        "p50": 2.68,
+        "p95": 2.99,
+        "p99": 3.47,
+        "max": 49.99
+      },
+      "requests_per_second": 342.0,
+      "failures": {}
+    },
+    {
+      "mode": "stored run",
+      "concurrency": 8,
+      "requests": 500,
+      "ms": {
+        "p50": 11.67,
+        "p95": 21.64,
+        "p99": 570.41,
+        "max": 1196.07
+      },
+      "requests_per_second": 353.2,
+      "failures": {}
+    },
+    {
+      "mode": "stored run",
+      "concurrency": 32,
+      "requests": 500,
+      "ms": {
+        "p50": 73.6,
+        "p95": 277.01,
+        "p99": 413.89,
+        "max": 780.49
+      },
+      "requests_per_second": 309.4,
+      "failures": {}
+    },
+    {
+      "mode": "invalid request",
+      "concurrency": 1,
+      "requests": 500,
+      "ms": {
+        "p50": 1.79,
+        "p95": 2.48,
+        "p99": 2.85,
+        "max": 3.41
+      },
+      "requests_per_second": 498.5,
+      "failures": {}
+    },
+    {
+      "mode": "invalid request",
+      "concurrency": 8,
+      "requests": 500,
+      "ms": {
+        "p50": 7.19,
+        "p95": 9.42,
+        "p99": 35.15,
+        "max": 653.49
+      },
+      "requests_per_second": 683.0,
+      "failures": {}
+    },
+    {
+      "mode": "invalid request",
+      "concurrency": 32,
+      "requests": 500,
+      "ms": {
+        "p50": 32.2,
+        "p95": 162.76,
+        "p99": 229.79,
+        "max": 367.5
+      },
+      "requests_per_second": 622.7,
+      "failures": {}
+    }
+  ]
+}
