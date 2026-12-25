@@ -1,0 +1,1773 @@
+{
+ "note": "Chosen on 19 development questions. `correct` counts are out of 19 per retrieval method.",
+ "settings": {
+  "index": "body",
+  "simple_threshold": 7.0,
+  "simple_claims": 1,
+  "graph_threshold": -1.0,
+  "top_k": 5,
+  "rrf_k": 60
+ },
+ "trials": [
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -10.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 12,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 12,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 12,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 12,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 12,
+    "dense": 12,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 12,
+    "dense": 12,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": -1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 12,
+    "dense": 12,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 0.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 12,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 9,
+    "dense": 10,
+    "hybrid": 10
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 9,
+    "hybrid": 9
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 9,
+    "hybrid": 9
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "graph",
+   "threshold": 9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -10.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -10.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -10.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -9.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -9.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -8.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -8.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -7.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -7.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -6.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -6.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -5.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -5.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -4.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -4.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -3.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 3,
+    "dense": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -3.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -2.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -2.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -1.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": -1.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 0.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 0.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 3,
+    "dense": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 0.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 1.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 1.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 2.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 2.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 4,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 3.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 3.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 4.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 4.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 5.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 5.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 6.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 6.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 7.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 7.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 8.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 8.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 9.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "body",
+   "answerer": "simple",
+   "threshold": 9.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -10.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 10,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 10,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 10,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 10,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 10,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 12,
+    "dense": 11,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 12,
+    "dense": 11,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": -1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 12,
+    "dense": 11,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 0.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 11,
+    "dense": 12,
+    "hybrid": 12
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 10,
+    "dense": 11,
+    "hybrid": 11
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 9,
+    "dense": 10,
+    "hybrid": 10
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 9,
+    "hybrid": 9
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 9,
+    "hybrid": 9
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "graph",
+   "threshold": 9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -10.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 5,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -10.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 0,
+    "dense": 2,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -10.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 1,
+    "dense": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 5,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -9.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 0,
+    "dense": 2,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -9.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 1,
+    "dense": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 5,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -8.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 0,
+    "dense": 2,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -8.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 1,
+    "dense": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 6,
+    "dense": 5,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -7.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 0,
+    "dense": 2,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -7.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 1,
+    "dense": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 5,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -6.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 2,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -6.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -5.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 3,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -5.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -4.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 1,
+    "dense": 3,
+    "hybrid": 0
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -4.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 6,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -3.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -3.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 6,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -2.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 3,
+    "dense": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -2.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 6,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -1.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 3,
+    "dense": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": -1.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 0.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 0.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 3,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 0.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 1.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 6,
+    "hybrid": 6
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 1.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 1.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 2.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 7,
+    "dense": 7,
+    "hybrid": 7
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 2.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 2,
+    "dense": 3,
+    "hybrid": 2
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 2.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 3,
+    "dense": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 3.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 3.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 3.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 4.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 4.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 4.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 5.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 5.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 5.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 6.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 6.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 6.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 5,
+    "dense": 5,
+    "hybrid": 5
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 7.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 7.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 7.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 8,
+    "dense": 8,
+    "hybrid": 8
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 8.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 8.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 8.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 9.0,
+   "claims": 1,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 9.0,
+   "claims": 2,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "index": "heading",
+   "answerer": "simple",
+   "threshold": 9.0,
+   "claims": 3,
+   "correct": {
+    "lexical": 4,
+    "dense": 4,
+    "hybrid": 4
+   }
+  }
+ ]
+}

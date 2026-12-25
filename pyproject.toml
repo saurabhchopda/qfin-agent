@@ -22,7 +22,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Local embeddings for the retrieval experiment. The demo and tests replay recorded vectors.
-dense = ["onnxruntime>=1.23", "tokenizers>=0.22"]
+dense = ["onnxruntime>=1.23", "tokenizers>=1.0"]
 
 [project.scripts]
 qfin-agent = "qfin_agent.cli:main"

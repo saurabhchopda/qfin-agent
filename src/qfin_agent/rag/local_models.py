@@ -20,14 +20,19 @@ def pair_key(question: str, text: str) -> str:
 class _OnnxModel:
     def __init__(self, folder: Path, model_id: str):
         import onnxruntime
-        from tokenizers import Tokenizer
+        from tokenizers import Padding, Tokenizer, Truncation
 
         self.model_id = model_id
-        self._tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
-        self._tokenizer.enable_truncation(MAX_TOKENS)
-        self._tokenizer.enable_padding()
+        tokenizer = Tokenizer.from_file(folder / "tokenizer.json")
+        tokenizer.truncation, tokenizer.padding = Truncation(MAX_TOKENS), Padding()
+        self._tokenizer = tokenizer.compile()
         self._session = onnxruntime.InferenceSession(str(folder / "model.onnx"), providers=["CPUExecutionProvider"])
         self._inputs = {i.name for i in self._session.get_inputs()}
+
+    def _batches(self, texts: Sequence[str]) -> list[list[int]]:
+        """Group similar lengths together, which avoids most padding work."""
+        order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+        return [order[start : start + BATCH] for start in range(0, len(order), BATCH)]
 
     def _run(self, batch: Sequence[Any]) -> tuple[np.ndarray, np.ndarray]:
         encoded = self._tokenizer.encode_batch(list(batch))
@@ -44,12 +49,12 @@ class OnnxEmbedder(_OnnxModel):
     """Mean-pooled, L2-normalized sentence embeddings."""
 
     def embed(self, texts: Sequence[str]) -> np.ndarray:
-        rows = []
-        for start in range(0, len(texts), BATCH):
-            hidden, mask = self._run(texts[start : start + BATCH])
+        rows: dict[int, np.ndarray] = {}
+        for batch in self._batches(texts):
+            hidden, mask = self._run([texts[i] for i in batch])
             weights = mask[..., None].astype(np.float64)
-            rows.append((hidden * weights).sum(1) / weights.sum(1))
-        matrix = np.concatenate(rows)
+            rows.update(zip(batch, (hidden * weights).sum(1) / weights.sum(1), strict=True))
+        matrix = np.stack([rows[i] for i in range(len(texts))])
         return matrix / np.linalg.norm(matrix, axis=1, keepdims=True)
 
 
@@ -57,11 +62,11 @@ class OnnxReader(_OnnxModel):
     """Cross-encoder relevance of each text to a question."""
 
     def score(self, question: str, texts: Sequence[str]) -> list[float]:
-        out: list[float] = []
-        for start in range(0, len(texts), BATCH):
-            logits, _ = self._run([(question, t) for t in texts[start : start + BATCH]])
-            out.extend(round(float(x), 4) for x in logits.reshape(-1))
-        return out
+        scores: dict[int, float] = {}
+        for batch in self._batches(texts):
+            logits, _ = self._run([(question, texts[i]) for i in batch])
+            scores.update(zip(batch, (round(float(x), 4) for x in logits.reshape(-1)), strict=True))
+        return [scores[i] for i in range(len(texts))]
 
 
 class RecordedReader:
