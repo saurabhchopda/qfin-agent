@@ -1,0 +1,22 @@
+[
+  {
+    "issuer_id": "AAPL",
+    "name": "Apple Inc.",
+    "ticker": "AAPL",
+    "aliases": [
+      "Apple"
+    ],
+    "cik": "0000320193",
+    "fictional": false
+  },
+  {
+    "issuer_id": "LARKFIELD",
+    "name": "Larkfield Instruments",
+    "ticker": "ZZLF",
+    "aliases": [
+      "Larkfield"
+    ],
+    "cik": null,
+    "fictional": true
+  }
+]

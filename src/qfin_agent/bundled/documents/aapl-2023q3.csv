@@ -1,0 +1,5 @@
+scope,currency,scale,months,period_end,net_sales,gross_margin,operating_expenses,operating_income
+consolidated,USD,1000000,3,2023-07-01,81797,36413,13415,22998
+consolidated,USD,1000000,3,2022-06-25,82959,35885,12809,23076
+consolidated,USD,1000000,9,2023-07-01,293787,128721,41389,87332
+consolidated,USD,1000000,9,2022-06-25,304182,132687,38144,94543

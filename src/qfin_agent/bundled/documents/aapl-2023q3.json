@@ -1,0 +1,76 @@
+{
+  "doc_id": "AAPL-0000320193-23-000077",
+  "issuer": "AAPL",
+  "family_id": "AAPL-10-Q-2023Q3",
+  "revision": 1,
+  "form": "10-Q",
+  "title": "Apple Inc. Form 10-Q, fiscal Q3 2023",
+  "accession": "0000320193-23-000077",
+  "fiscal_year": 2023,
+  "fiscal_quarter": 3,
+  "period_end": "2023-07-01",
+  "published_at": "2023-08-03T22:04:43Z",
+  "available_at": "2023-08-04T10:00:00Z",
+  "availability_basis": "reconstructed_public",
+  "availability_note": "EDGAR accepted the filing at 18:04:43 New York time on 2023-08-03, after the 17:30 cutoff, so first use is set to 06:00 the next business day. No system observed the arrival.",
+  "retrieved_at": "2026-12-25T07:28:08Z",
+  "source_urls": [
+    "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/R2.htm",
+    "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/aapl-20230701.htm",
+    "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/0000320193-23-000077-index.htm",
+    "https://s2.q4cdn.com/470004039/files/doc_earnings/2023/q3/filing/_10-Q-Q3-2023-As-Filed.pdf"
+  ],
+  "source_sha256": "1d0f179933d76b7731c12feebd10802c454ffdd525fdc887f82a7220107efab3",
+  "extraction": "bundled_normalized",
+  "statement": "aapl-2023q3.csv",
+  "passages": [
+    {
+      "section": "Gross margin: Products, amount",
+      "scope": "Products",
+      "page": 17,
+      "text": "Products gross margin decreased during the third quarter and first nine months of 2023 compared to the same periods in 2022 due primarily to the weakness in foreign currencies relative to the U.S. dollar and lower Products volume, partially offset by cost savings and a different Products mix."
+    },
+    {
+      "section": "Gross margin: Products, percentage",
+      "scope": "Products",
+      "page": 17,
+      "text": "Products gross margin percentage increased during the third quarter of 2023 compared to the third quarter of 2022 due primarily to cost savings and a different Products mix, partially offset by the weakness in foreign currencies relative to the U.S. dollar and decreased leverage. Year-over-year Products gross margin percentage decreased during the first nine months of 2023 due primarily to the weakness in foreign currencies relative to the U.S. dollar and decreased leverage, partially offset by cost savings and a different Products mix."
+    },
+    {
+      "section": "Gross margin: Services, amount",
+      "scope": "Services",
+      "page": 17,
+      "text": "Services gross margin increased during the third quarter and first nine months of 2023 compared to the same periods in 2022 due primarily to higher Services net sales, partially offset by the weakness in foreign currencies relative to the U.S. dollar and higher Services costs."
+    },
+    {
+      "section": "Gross margin: Services, percentage",
+      "scope": "Services",
+      "page": 17,
+      "text": "Services gross margin percentage decreased during the third quarter of 2023 compared to the third quarter of 2022 due primarily to higher Services costs, partially offset by improved leverage. Year-over-year Services gross margin percentage decreased during the first nine months of 2023 due primarily to higher Services costs and the weakness in foreign currencies relative to the U.S. dollar, partially offset by improved leverage."
+    },
+    {
+      "section": "Gross margin: outlook",
+      "scope": "consolidated",
+      "page": 17,
+      "text": "The Company’s future gross margins can be impacted by a variety of factors, as discussed in Part I, Item 1A of the 2022 Form 10-K under the heading “Risk Factors.” As a result, the Company believes, in general, gross margins will be subject to volatility and downward pressure."
+    },
+    {
+      "section": "Operating expenses: Research and Development",
+      "scope": "Research and development",
+      "page": 18,
+      "text": "The growth in research and development (“R&D”) expense during the third quarter and first nine months of 2023 compared to the same periods in 2022 was driven primarily by increases in headcount-related expenses."
+    },
+    {
+      "section": "Operating expenses: Selling, General and Administrative",
+      "scope": "Selling, general and administrative",
+      "page": 18,
+      "text": "Selling, general and administrative expense was relatively flat during the third quarter and first nine months of 2023 compared to the same periods in 2022."
+    },
+    {
+      "section": "Net sales: Services",
+      "scope": "Services",
+      "page": 16,
+      "text": "Services net sales increased during the third quarter of 2023 compared to the third quarter of 2022 due primarily to higher net sales from advertising, cloud services and the App Store®. Year-over-year Services net sales increased during the first nine months of 2023 due primarily to higher net sales from cloud services, advertising and music."
+    }
+  ]
+}

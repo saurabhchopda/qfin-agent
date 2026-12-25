@@ -1,0 +1,25 @@
+{
+  "doc_id": "LARKFIELD-2024Q2-v1",
+  "family_id": "LARKFIELD-10-Q-2024Q2",
+  "revision": 1,
+  "form": "10-Q (fictional)",
+  "title": "Larkfield Instruments quarterly report, Q2 2024",
+  "fiscal_year": 2024,
+  "fiscal_quarter": 2,
+  "period_end": "2024-06-30",
+  "published_at": "2024-07-31T20:05:00Z",
+  "available_at": "2024-07-31T20:07:00Z",
+  "passages": [
+    {
+      "section": "Operating margin",
+      "scope": "consolidated",
+      "page": null,
+      "text": "Consolidated operating margin was 12.0% in the second quarter of 2024."
+    }
+  ],
+  "issuer": "LARKFIELD",
+  "availability_basis": "fictional",
+  "availability_note": "Fictional timeline written for this demonstration.",
+  "extraction": "fictional",
+  "statement": "larkfield-2024q2.csv"
+}
