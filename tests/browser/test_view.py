@@ -109,6 +109,18 @@ def test_abstention_and_provider_failure_are_visible(page) -> None:
     expect(page.locator(".pair")).to_contain_text("\u2212200.00")
 
 
+def test_forecast_names_its_model_and_says_when_it_is_unavailable(page) -> None:
+    _open(page, "31 July, model rolled back")
+    forecast = page.locator("section", has=page.get_by_role("heading", name="Five-session volatility"))
+    expect(forecast).to_contain_text("% annualized.")
+    expect(forecast).to_contain_text("ridge-20141231-")
+    expect(forecast).to_contain_text("This is not the portfolio in the exposure check.")
+    expect(forecast).to_contain_text("fictional scenario")
+    _open(page, "8 August, stale prices")
+    expect(forecast).to_contain_text("Unavailable. The price feed is stale")
+    expect(forecast.get_by_role("table")).to_have_count(0)
+
+
 def test_no_run_shows_placeholder_text(page) -> None:
     buttons = page.get_by_role("navigation").get_by_role("button")
     for index in range(buttons.count()):

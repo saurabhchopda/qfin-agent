@@ -15,7 +15,7 @@ from qfin_agent.policy import PolicyConfig, PortfolioSnapshot
 from qfin_agent.report import to_markdown
 from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
 
-COMMANDS = ("demo", "ask", "scenario", "show", "view", "evaluate", "research")
+COMMANDS = ("demo", "ask", "scenario", "show", "view", "verify", "models", "evaluate", "research")
 WORKSPACE = Path("qfin-output")
 
 
@@ -108,6 +108,17 @@ def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
     _add_workspace(show)
     show.set_defaults(handler=_show)
 
+    verify = subparsers.add_parser("verify", help="Recompute a stored run and check that nothing changed")
+    verify.add_argument("run_id")
+    _add_workspace(verify)
+    verify.set_defaults(handler=_verify)
+
+    models = subparsers.add_parser("models", help="List volatility models, or put an earlier one back in service")
+    models.add_argument("--rollback", metavar="VERSION")
+    models.add_argument("--reason", help="Required with --rollback.")
+    _add_workspace(models)
+    models.set_defaults(handler=_models)
+
     view = subparsers.add_parser("view", help="Write an analyst page for every stored run")
     _add_workspace(view)
     view.set_defaults(handler=_view)
@@ -188,6 +199,32 @@ def _scenario(args: argparse.Namespace) -> int:
 
 def _show(args: argparse.Namespace) -> int:
     _print_run("stored_output", RunStore(args.workspace / "runs").load(args.run_id), args.json)
+    return 0
+
+
+def _verify(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import open_service, reproduce
+
+    runs = RunStore(args.workspace / "runs")
+    same = asyncio.run(reproduce(open_service(args.workspace), runs, args.run_id))
+    print(f"{args.run_id}: {'identical record recomputed' if same else 'the recomputed record differs'}")
+    return 0 if same else 1
+
+
+def _models(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import open_registry, rollback
+
+    if args.rollback:
+        if not args.reason:
+            raise ValueError("--rollback needs --reason")
+        rollback(args.workspace, args.rollback, args.reason)
+    registry = open_registry(args.workspace)
+    for version in registry.versions():
+        artifact = registry.get(version)
+        trained = f"{artifact.data.series} through {artifact.data.last_session}"
+        print(f"{version}  fitted {artifact.created_at:%Y-%m-%d} on {trained}")
+    for a in registry.activations():
+        print(f"  {a.available_at:%Y-%m-%d %H:%M}Z  {a.version}  {a.reason} ({a.basis} time)")
     return 0
 
 

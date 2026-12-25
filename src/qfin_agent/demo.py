@@ -6,16 +6,16 @@ import asyncio
 from pathlib import Path
 from typing import Any
 
-from qfin_agent.evidence import EvidenceStore
-from qfin_agent.evidence.bundle import load_bundle
 from qfin_agent.policy import PolicyConfig, PortfolioSnapshot, Position
 from qfin_agent.report import ViewEntry, to_html
 from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
 from qfin_agent.service import AnalystService, counterfactual
+from qfin_agent.workspace import open_service
 
 APPLE = "Apple, fiscal Q3 2023"
 REPLAY = "Larkfield (fictional), 30 July 2025"
 EXPOSURE = "Exposure check (fictional)"
+VOLATILITY = "Volatility forecast (fictional prices)"
 FAILURE = "When something fails"
 
 APPLE_AS_OF = "2023-08-04T10:00:00-04:00"
@@ -47,8 +47,7 @@ class Demo:
         folder.mkdir(parents=True, exist_ok=True)
         self.folder = folder
         self.runs = RunStore(folder / "runs")
-        self.store = load_bundle(EvidenceStore(folder / "evidence.sqlite"))
-        self.service = AnalystService(self.store)
+        self.service = open_service(folder)
         self.entries: list[ViewEntry] = []
         self.records: list[RunRecord] = []
 
@@ -107,7 +106,17 @@ class Demo:
             f"  25% cap      {_policy(child)} (child of {base.run_id})",
         ]
 
-        outage = AnalystService(self.store, provider=SimulatedOutage())
+        before, after = replays["16:06"].forecast, replays["16:22"].forecast
+        lines += [
+            "Volatility  Next five sessions, fictional prices",
+            f"  30 July      {_volatility(replays['16:08'])}",
+            f"               {'unchanged' if before == after else 'MOVED'} by the filing and its correction",
+        ]
+        for label, day in (("31 July, model rolled back", "2025-07-31"), ("8 August, stale prices", "2025-08-08")):
+            run = self.ask(VOLATILITY, label, question=LARKFIELD, as_of=f"{day}T10:00:00-04:00")
+            lines.append(f"  {label.split(',')[0]:<13}{_volatility(run)}")
+
+        outage = open_service(self.folder, SimulatedOutage())
         failed = self.ask(
             FAILURE,
             "Model outage (simulated)",
@@ -130,6 +139,14 @@ def _result(run: RunRecord) -> str:
         return f"{run.answer.status}: {run.answer.detail}"
     c = run.comparison
     return f"{c.direction} {c.change_bps:+.2f} bps ({c.prior_ratio:.2%} to {c.current_ratio:.2%})"
+
+
+def _volatility(run: RunRecord) -> str:
+    f = run.forecast
+    if f.annualized_volatility_pct is None:
+        return f"unavailable: {f.reason}"
+    account = ", ".join(f"{i.annualized_volatility_pct:.1f}% at {i.stock_weight:.0%} in stock" for i in f.illustration)
+    return f"{f.annualized_volatility_pct:.1f}% annualized, {f.model_version} ({account})"
 
 
 def _policy(run: RunRecord) -> str:

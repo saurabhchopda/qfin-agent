@@ -1,0 +1,22 @@
+{
+  "activations": [
+    {
+      "version": "ridge-20141231-8f46c8e8",
+      "available_at": "2025-07-01T12:00:00Z",
+      "basis": "fictional",
+      "reason": "First model in service."
+    },
+    {
+      "version": "ridge-20181231-dd6205ee",
+      "available_at": "2025-07-21T12:00:00Z",
+      "basis": "fictional",
+      "reason": "Refitted with four more years of prices."
+    },
+    {
+      "version": "ridge-20141231-8f46c8e8",
+      "available_at": "2025-07-31T12:00:00Z",
+      "basis": "fictional",
+      "reason": "Rolled back to the earlier model."
+    }
+  ]
+}

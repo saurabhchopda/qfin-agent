@@ -134,7 +134,7 @@ function forecast(run) {
   const f = run.forecast, ok = f.status === "available";
   return section("Five-session volatility", h("p", {}, h("strong", {}, ok ? f.annualized_volatility_pct.toFixed(1) + "% annualized. " : "Unavailable. "), f.reason),
     f.illustration.length ? [h("p", {class: "soft"}, "Hypothetical account holding only this stock and cash. This is not the portfolio in the exposure check."), table([["Weight in stock", 1], ["Account volatility", 1]], f.illustration.map(i => h("tr", {}, cell(weight(i.stock_weight), 1), cell(i.annualized_volatility_pct.toFixed(1) + "%", 1))))] : null,
-    f.caveat ? h("p", {class: "soft"}, f.caveat) : null);
+    ok ? h("p", {class: "soft"}, "Uses prices only, so a new filing cannot move it. Model ", h("code", {}, f.model_version), ` in service from ${when(f.model_available_at)}. ${f.caveat}`) : null);
 }
 function compare(run) {
   const others = entries.filter(e => runs[e.run_id].request.question === run.request.question && e.run_id !== run.run_id && runs[e.run_id].request.proposed_weight === null && runs[e.run_id].request.commentary === "template");
