@@ -120,7 +120,7 @@ Optional live features read `.env` (see [`.env.example`](.env.example)):
 
 - `refresh AAPL --accession …` adds a filing's numbers from SEC, or checks a stored one against SEC.
 - `ask --commentary model` adds model-written text. Any claim without an exact quotation is rejected.
-- `research TICKER` reads news and prices.
+- `research TICKER` reads news and prices. With `--backtest` or `--rolling` it simulates a price-only rule.
 
 ## When something goes wrong
 

@@ -112,6 +112,17 @@ def test_unknown_or_hostile_run_ids_are_not_found(client: TestClient, run_id: st
     assert client.get(f"/v1/runs/{run_id}").status_code == 404
 
 
+def test_a_run_id_cannot_leave_the_run_folder(tmp_path: Path) -> None:
+    demo = Demo(tmp_path)
+    source = tmp_path / "runs" / demo.ask("group", "label", **ASK).run_id
+    (tmp_path / "runs" / "run-ab").mkdir()
+    source.rename(tmp_path / "outside")
+    run_id = "run-ab/../../outside"  # As long as a real ID, and it does reach a valid record.
+    assert (tmp_path / "runs" / run_id / "record.json").exists()
+    with pytest.raises(KeyError):
+        demo.runs.load(run_id)
+
+
 def test_other_host_names_and_other_sites_are_refused(client: TestClient) -> None:
     assert client.get("/health", headers={"host": "attacker.example"}).status_code == 400
     # A page on another site can only send this without permission from the browser.
