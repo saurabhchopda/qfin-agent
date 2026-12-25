@@ -47,7 +47,8 @@ def _has(pattern: str, text: str) -> bool:
     return re.search(rf"\b(?:{pattern})\b", text) is not None
 
 
-def _named(issuer: Issuer, question: str) -> bool:
+def is_named(issuer: Issuer, question: str) -> bool:
+    """Match a name or alias in any case, or the ticker in upper case."""
     names = [issuer.name, *issuer.aliases]
     if any(_has(re.escape(name.lower()), question.lower()) for name in names):
         return True
@@ -57,7 +58,7 @@ def _named(issuer: Issuer, question: str) -> bool:
 def interpret(question: str, issuers: Sequence[Issuer], issuer_id: str | None = None) -> Interpretation:
     """Resolve a question against known issuers. Never guesses between two readings."""
     text = " ".join(question.lower().split())
-    named = [i for i in issuers if _named(i, question)]
+    named = [i for i in issuers if is_named(i, question)]
     selected = next((i for i in issuers if issuer_id in (i.issuer_id, i.ticker)), None) if issuer_id else None
     if issuer_id and selected is None:
         return Interpretation(status="unsupported", message=f"No evidence is stored for {issuer_id}.")

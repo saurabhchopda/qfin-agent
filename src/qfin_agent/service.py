@@ -114,6 +114,9 @@ class AnalystService:
                     days = (request.as_of - _midnight(period_end)).days
                     warnings.append(f"The latest eligible period ended {days} days before the as-of time.")
                     flags.append("EVIDENCE_STALE")
+                if disputed := _disputed(view, comparison):
+                    warnings.append(f"Eligible sources disagree on {' and '.join(disputed)}. The newest one is used.")
+                    flags.append("EVIDENCE_CONFLICT")
                 narrative = self._narrative(view, comparison)
                 parts = {
                     "comparison": comparison,
@@ -347,6 +350,16 @@ def _competing(view: EvidenceView, chosen: MarginComparison) -> list[MarginCompa
         except MarginError:
             continue
     return out
+
+
+def _disputed(view: EvidenceView, c: MarginComparison) -> list[str]:
+    """Return current-period inputs for which two eligible documents report different amounts."""
+    current = [o for o in c.operands if o.role in ("current_numerator", "current_net_sales")]
+    return [
+        o.concept.replace("_", " ")
+        for o in current
+        if len({f.amount for f in view.fact(o.concept, o.months, o.period_end, o.scope)}) > 1
+    ]
 
 
 def _states_cause(passage: CitedPassage, metric: str) -> bool:
