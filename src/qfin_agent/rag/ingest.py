@@ -1,118 +1,127 @@
-"""News ingestion and chunking for RAG."""
+"""Live news ingestion. Records what each provider actually said about issuer and time."""
 
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime
+import hashlib
+import re
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
-import feedparser
 import httpx
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_core.documents import Document
+import structlog
+from pydantic import BaseModel, Field
 
 from qfin_agent.config import Settings
+from qfin_agent.rag.retriever import Passage
+
+logger = structlog.get_logger(__name__)
+TIMEOUT_S = 10.0
+FINNHUB_LOOKBACK_DAYS = 7
 
 
-async def ingest_news_documents(
-    ticker: str,
-    settings: Settings,
-    max_articles: int = 25,
-) -> list[Document]:
-    """Fetch and chunk news documents from RSS and optional Finnhub.
+class NewsBatch(BaseModel):
+    """Usable passages plus everything that was left out and why."""
 
-    Args:
-        ticker: Equity ticker symbol.
-        settings: Runtime settings.
-        max_articles: Maximum number of top-level articles before chunking.
-
-    Returns:
-        Chunked documents suitable for vector indexing.
-    """
-
-    rss_docs = await _fetch_rss_news(ticker=ticker, feeds=settings.parsed_rss_feeds)
-    finnhub_docs = await _fetch_finnhub_news(ticker=ticker, api_key=settings.finnhub_api_key)
-
-    merged = (rss_docs + finnhub_docs)[:max_articles]
-    splitter = RecursiveCharacterTextSplitter(chunk_size=900, chunk_overlap=120)
-    return splitter.split_documents(merged)
+    passages: list[Passage] = Field(default_factory=list)
+    failed_sources: list[str] = Field(default_factory=list)
+    dropped_undated: int = 0
+    dropped_other_issuer: int = 0
 
 
-async def _fetch_rss_news(ticker: str, feeds: list[str]) -> list[Document]:
-    docs: list[Document] = []
+def _passage(ticker: str, title: str, summary: str, link: str, published: datetime | None) -> Passage:
+    clean = re.sub(r"<[^>]+>", " ", f"{title}\n\n{summary}").strip()[:4000]
+    doc_id = "news-" + hashlib.sha256(f"{link}|{title}".encode()).hexdigest()[:16]
+    return Passage(
+        passage_id=doc_id, doc_id=doc_id, issuer=ticker, text=clean, title=title, source=link, published_at=published
+    )
 
-    async def parse_feed(url: str) -> list[Document]:
-        formatted_url = url.format(ticker=ticker)
-        parsed = await asyncio.to_thread(feedparser.parse, formatted_url)
-        parsed_docs: list[Document] = []
-        for entry in parsed.entries[:10]:
-            published_at = _parse_published(entry.get("published"))
-            summary = entry.get("summary", "")
-            title = entry.get("title", "Untitled")
-            link = entry.get("link", "")
-            parsed_docs.append(
-                Document(
-                    page_content=f"{title}\n\n{summary}",
-                    metadata={
-                        "source": link,
-                        "provider": "rss",
-                        "title": title,
-                        "published_at": published_at.isoformat() if published_at else None,
-                        "ticker": ticker,
-                    },
-                )
-            )
-        return parsed_docs
 
-    results = await asyncio.gather(*(parse_feed(feed) for feed in feeds), return_exceptions=True)
-    for result in results:
-        if isinstance(result, Exception):
+def mentions(ticker: str, text: str) -> bool:
+    """Case-sensitive whole-word match, so AAPL matches but a lowercase word does not."""
+    return re.search(rf"(?<![A-Za-z0-9]){re.escape(ticker)}(?![A-Za-z0-9])", text) is not None
+
+
+async def ingest_news(
+    ticker: str, settings: Settings, *, client: httpx.AsyncClient | None = None, max_articles: int = 25
+) -> NewsBatch:
+    """Fetch recent news. One failing source is reported and does not hide the others."""
+    batch = NewsBatch()
+    owned = client or httpx.AsyncClient(timeout=TIMEOUT_S, follow_redirects=True)
+    try:
+        jobs = {feed.split("?")[0]: _rss(owned, ticker, feed) for feed in settings.parsed_rss_feeds}
+        if settings.finnhub_api_key:
+            jobs["finnhub"] = _finnhub(owned, ticker, settings.finnhub_api_key.get_secret_value())
+        results = await asyncio.gather(*jobs.values(), return_exceptions=True)
+    finally:
+        if client is None:
+            await owned.aclose()
+
+    found: dict[str, Passage] = {}
+    for source, result in zip(jobs, results, strict=True):
+        if isinstance(result, BaseException):
+            logger.warning("news_source_failed", source=source, error_type=type(result).__name__)
+            batch.failed_sources.append(source)
             continue
-        docs.extend(result)
-    return docs
+        issuer_specific, passages = result
+        for passage in passages:
+            if not issuer_specific and not mentions(ticker, passage.text):
+                batch.dropped_other_issuer += 1
+            elif passage.published_at is None:
+                batch.dropped_undated += 1
+            else:
+                found.setdefault(passage.doc_id, passage)
+    newest = sorted(found.values(), key=lambda p: (p.published_at, p.passage_id), reverse=True)
+    batch.passages = newest[:max_articles]
+    return batch
 
 
-async def _fetch_finnhub_news(ticker: str, api_key: str | None) -> list[Document]:
-    if not api_key:
-        return []
+async def _rss(client: httpx.AsyncClient, ticker: str, template: str) -> tuple[bool, list[Passage]]:
+    import feedparser
 
-    url = "https://finnhub.io/api/v1/company-news"
-    params = {
-        "symbol": ticker,
-        "from": datetime.utcnow().date().isoformat(),
-        "to": datetime.utcnow().date().isoformat(),
-        "token": api_key,
-    }
-    async with httpx.AsyncClient(timeout=10) as client:
-        response = await client.get(url, params=params)
-        response.raise_for_status()
-        data = response.json()
-
-    docs: list[Document] = []
-    for item in data[:10]:
-        title = item.get("headline", "Untitled")
-        summary = item.get("summary", "")
-        source = item.get("url", "")
-        published_at = datetime.utcfromtimestamp(item["datetime"]) if item.get("datetime") else None
-        docs.append(
-            Document(
-                page_content=f"{title}\n\n{summary}",
-                metadata={
-                    "source": source,
-                    "provider": "finnhub",
-                    "title": title,
-                    "published_at": published_at.isoformat() if published_at else None,
-                    "ticker": ticker,
-                },
-            )
+    response = await client.get(template.replace("{ticker}", ticker))
+    response.raise_for_status()
+    entries = feedparser.parse(response.content).entries[:10]
+    passages = [
+        _passage(
+            ticker,
+            entry.get("title", "Untitled"),
+            entry.get("summary", ""),
+            entry.get("link", ""),
+            parse_published(entry.get("published")),
         )
-    return docs
+        for entry in entries
+    ]
+    # Only a feed that was asked for this ticker can vouch for the issuer.
+    return "{ticker}" in template, passages
 
 
-def _parse_published(value: str | None) -> datetime | None:
+async def _finnhub(client: httpx.AsyncClient, ticker: str, api_key: str) -> tuple[bool, list[Passage]]:
+    today = datetime.now(UTC).date()
+    response = await client.get(
+        "https://finnhub.io/api/v1/company-news",
+        params={"symbol": ticker, "from": str(today - timedelta(days=FINNHUB_LOOKBACK_DAYS)), "to": str(today)},
+        headers={"X-Finnhub-Token": api_key},
+    )
+    response.raise_for_status()
+    return True, [
+        _passage(
+            ticker,
+            item.get("headline", "Untitled"),
+            item.get("summary", ""),
+            item.get("url", ""),
+            datetime.fromtimestamp(item["datetime"], UTC) if item.get("datetime") else None,
+        )
+        for item in response.json()[:10]
+    ]
+
+
+def parse_published(value: str | None) -> datetime | None:
+    """Parse an RFC 2822 date. A date without a zone is unknown, not assumed UTC."""
     if not value:
         return None
     try:
-        return parsedate_to_datetime(value)
+        parsed = parsedate_to_datetime(value)
     except (TypeError, ValueError):
         return None
+    return parsed.astimezone(UTC) if parsed.tzinfo else None

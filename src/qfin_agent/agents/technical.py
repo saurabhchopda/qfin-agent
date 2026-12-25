@@ -1,16 +1,21 @@
-"""Agent B: technical analysis of OHLCV data."""
+"""Price-only technical analysis. Thresholds are hand-set conventions, not fitted or calibrated."""
 
 from __future__ import annotations
 
 import pandas as pd
 
+from qfin_agent.data.sessions import validate_daily_bars
 from qfin_agent.models.schemas import (
+    Momentum,
+    Recommendation,
     TechnicalAnalysisInput,
     TechnicalAnalysisOutput,
     TechnicalIndicators,
     TrendDirection,
     VolatilityRegime,
 )
+
+MIN_BARS = 60
 
 
 class TechnicalAnalyst:
@@ -26,11 +31,11 @@ class TechnicalAnalyst:
             Structured technical agent output.
         """
 
-        if len(data.ohlcv) < 60:
-            raise ValueError("At least 60 OHLCV bars are required for technical analysis.")
+        if len(data.ohlcv) < MIN_BARS:
+            raise ValueError(f"At least {MIN_BARS} OHLCV bars are required for technical analysis.")
+        validate_daily_bars(data.ohlcv)
 
         df = pd.DataFrame([bar.model_dump() for bar in data.ohlcv])
-        df = df.sort_values("timestamp").reset_index(drop=True)
 
         close = df["close"]
         high = df["high"]
@@ -44,8 +49,8 @@ class TechnicalAnalyst:
         delta = close.diff()
         gain = delta.clip(lower=0).rolling(14).mean()
         loss = (-delta.clip(upper=0)).rolling(14).mean()
-        rs = gain / loss.replace(0, 1e-9)
-        rsi_14 = 100 - (100 / (1 + rs))
+        moved = gain + loss
+        rsi_14 = (100 * gain / moved.where(moved > 0)).fillna(50.0)  # No movement is neutral, not oversold.
 
         macd = ema_fast - ema_slow
         macd_signal = macd.ewm(span=9, adjust=False).mean()
@@ -78,10 +83,11 @@ class TechnicalAnalyst:
         latest_bb_lower = float(bb_lower.iloc[-1])
         latest_atr = float(atr_14.iloc[-1])
 
-        trend = self._trend_from_averages(latest_close, latest_sma_fast, latest_sma_slow, latest_ema_fast, latest_ema_slow)
+        trend = self._trend_from_averages(
+            latest_close, latest_sma_fast, latest_sma_slow, latest_ema_fast, latest_ema_slow
+        )
         momentum = self._momentum_from_indicators(latest_rsi, latest_macd, latest_macd_signal)
         volatility_regime = self._volatility_from_atr(latest_atr, latest_close)
-        confidence = self._confidence(trend, momentum, volatility_regime, latest_rsi)
 
         rationale = [
             f"Price {latest_close:.2f}, SMA20 {latest_sma_fast:.2f}, SMA50 {latest_sma_slow:.2f}",
@@ -91,10 +97,10 @@ class TechnicalAnalyst:
 
         return TechnicalAnalysisOutput(
             ticker=data.ticker,
+            recommendation=self._recommendation(trend, momentum),
             trend=trend,
             momentum=momentum,
             volatility_regime=volatility_regime,
-            confidence=confidence,
             indicators=TechnicalIndicators(
                 sma_fast=latest_sma_fast,
                 sma_slow=latest_sma_slow,
@@ -125,12 +131,12 @@ class TechnicalAnalyst:
         return TrendDirection.SIDEWAYS
 
     @staticmethod
-    def _momentum_from_indicators(rsi_14: float, macd: float, macd_signal: float) -> str:
+    def _momentum_from_indicators(rsi_14: float, macd: float, macd_signal: float) -> Momentum:
         if rsi_14 > 60 and macd > macd_signal:
-            return "positive"
+            return Momentum.POSITIVE
         if rsi_14 < 40 and macd < macd_signal:
-            return "negative"
-        return "neutral"
+            return Momentum.NEGATIVE
+        return Momentum.NEUTRAL
 
     @staticmethod
     def _volatility_from_atr(atr_14: float, close: float) -> VolatilityRegime:
@@ -142,19 +148,9 @@ class TechnicalAnalyst:
         return VolatilityRegime.NORMAL
 
     @staticmethod
-    def _confidence(
-        trend: TrendDirection,
-        momentum: str,
-        volatility: VolatilityRegime,
-        rsi_14: float,
-    ) -> float:
-        score = 0.5
-        if trend != TrendDirection.SIDEWAYS:
-            score += 0.2
-        if momentum in {"positive", "negative"}:
-            score += 0.15
-        if volatility == VolatilityRegime.NORMAL:
-            score += 0.1
-        if rsi_14 < 20 or rsi_14 > 80:
-            score -= 0.1
-        return max(0.0, min(1.0, round(score, 3)))
+    def _recommendation(trend: TrendDirection, momentum: Momentum) -> Recommendation:
+        if trend == TrendDirection.BULLISH and momentum == Momentum.POSITIVE:
+            return Recommendation.BUY
+        if trend == TrendDirection.BEARISH and momentum == Momentum.NEGATIVE:
+            return Recommendation.SELL
+        return Recommendation.HOLD

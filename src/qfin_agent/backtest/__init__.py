@@ -1,13 +1,20 @@
-"""Backtesting utilities for recommendation engines."""
+"""Policy-bound daily simulation."""
 
-from qfin_agent.backtest.backtester import Backtester, BuyAndHoldEngine, RecommendationEngine
-from qfin_agent.backtest.supervisor_engine import LightweightSupervisorEngine
-from qfin_agent.backtest.walk_forward import WalkForwardEvaluator
+from qfin_agent.backtest.backtester import BacktestConfig, Backtester, BacktestResult, LedgerEntry
+from qfin_agent.backtest.engines import BuyAndHoldEngine, CashEngine, PriceOnlyEngine, SignalDecision, SignalEngine
+from qfin_agent.backtest.rolling import RollingConfig, RollingEvaluator, RollingResult
 
 __all__ = [
+    "BacktestConfig",
+    "BacktestResult",
     "Backtester",
     "BuyAndHoldEngine",
-    "RecommendationEngine",
-    "LightweightSupervisorEngine",
-    "WalkForwardEvaluator",
+    "CashEngine",
+    "LedgerEntry",
+    "PriceOnlyEngine",
+    "RollingConfig",
+    "RollingEvaluator",
+    "RollingResult",
+    "SignalDecision",
+    "SignalEngine",
 ]
