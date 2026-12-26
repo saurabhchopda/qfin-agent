@@ -23,7 +23,15 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from qfin_agent import __version__
 from qfin_agent.llm import ChatProvider
 from qfin_agent.policy import PolicyConfig
-from qfin_agent.runs import SCHEMA_VERSION, AnalysisRequest, RunRecord, RunStore, RunTiming, new_trace_id
+from qfin_agent.runs import (
+    SCHEMA_VERSION,
+    AnalysisRequest,
+    InvestigationRequest,
+    RunRecord,
+    RunStore,
+    RunTiming,
+    new_trace_id,
+)
 from qfin_agent.service import counterfactual
 from qfin_agent.workspace import open_service, render_view
 
@@ -125,7 +133,7 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
     problems: dict[int | str, dict[str, Any]] = {code: {"model": Problem} for code in (404, 413, 422, 500)}
     app = FastAPI(
         title="QFin analyst API",
-        version=SCHEMA_VERSION,
+        version=__version__,
         summary="Research only. No endpoint can place an order.",
         lifespan=lifespan,
         docs_url=None,  # The bundled documentation pages load scripts from a CDN.
@@ -161,6 +169,12 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
     @app.post("/v1/runs")
     async def ask(body: AnalysisRequest) -> RunResponse:
         record, timing = await app.state.service.analyze(body)
+        runs.save(record, timing)
+        return RunResponse(source="fresh_run", record=record, timing=timing)
+
+    @app.post("/v1/investigations")
+    async def investigate(body: InvestigationRequest) -> RunResponse:
+        record, timing = await app.state.service.investigate(body)
         runs.save(record, timing)
         return RunResponse(source="fresh_run", record=record, timing=timing)
 

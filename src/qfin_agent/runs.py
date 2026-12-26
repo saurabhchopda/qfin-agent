@@ -10,13 +10,14 @@ import uuid
 from decimal import Decimal
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import structlog
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag, model_validator
 
 from qfin_agent.evidence.models import DocumentCard, UtcDatetime
 from qfin_agent.forecast.contracts import VolatilityEstimate
+from qfin_agent.investigation.contracts import Investigation, Usage
 from qfin_agent.llm import ProviderCall
 from qfin_agent.margins import Bridge, MarginComparison
 from qfin_agent.models.schemas import Claim
@@ -48,6 +49,23 @@ class AnalysisRequest(_Record):
             raise ValueError("portfolio and portfolio_as_of go together")
         if self.portfolio_as_of and self.portfolio_as_of > self.as_of:
             raise ValueError("the portfolio snapshot is newer than as_of")
+        return self
+
+
+class InvestigationRequest(AnalysisRequest):
+    """Opt-in investigation with a shared ceiling across all specialists and retries."""
+
+    mode: Literal["offline", "model"] = "offline"
+    feedback: bool = True
+    max_calls: int = Field(default=24, ge=0, le=60)
+    max_tools: int = Field(default=24, ge=0, le=80)
+    concurrency: int = Field(default=3, ge=1, le=6)
+    deadline_s: float = Field(default=45, gt=0, le=180, allow_inf_nan=False)
+
+    @model_validator(mode="after")
+    def _no_separate_commentary(self) -> InvestigationRequest:
+        if self.commentary != "template":
+            raise ValueError("Use mode=model for investigation decisions.")
         return self
 
 
@@ -109,13 +127,26 @@ class RunVersions(_Record):
     policy: str
 
 
+def _request_kind(value: Any) -> str:
+    # v0.2 records predate investigation mode. Discriminate on read *and* on serialization.
+    if isinstance(value, InvestigationRequest) or (isinstance(value, dict) and "mode" in value):
+        return "investigation"
+    return "analysis"
+
+
+StoredRequest = Annotated[
+    Annotated[AnalysisRequest, Tag("analysis")] | Annotated[InvestigationRequest, Tag("investigation")],
+    Discriminator(_request_kind),
+]
+
+
 class RunRecord(_Record):
     """Deterministic output of one run. Wall-clock timing is stored in a separate file."""
 
     run_id: str
     parent_run_id: str | None = None
-    kind: Literal["analysis", "counterfactual"]
-    request: AnalysisRequest
+    kind: Literal["analysis", "counterfactual", "investigation"]
+    request: StoredRequest
     interpretation: Interpretation
     answer: Answer
     comparison: MarginComparison | None = None
@@ -131,6 +162,7 @@ class RunRecord(_Record):
     forecast: VolatilityEstimate
     versions: RunVersions
     orders_placed: Literal[0] = 0
+    investigation: Investigation | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class RunTiming(_Record):
@@ -139,6 +171,7 @@ class RunTiming(_Record):
     trace_id: str
     started_at: UtcDatetime
     duration_ms: float
+    usage: Usage | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 def canonical(value: Any) -> str:

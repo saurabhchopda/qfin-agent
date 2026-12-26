@@ -12,7 +12,7 @@ from qfin_agent.forecast.estimator import VolatilityForecaster
 from qfin_agent.forecast.registry import Activation, ModelRegistry
 from qfin_agent.llm import ChatProvider
 from qfin_agent.report import ViewEntry, to_html
-from qfin_agent.runs import RunStore
+from qfin_agent.runs import InvestigationRequest, RunStore
 from qfin_agent.service import AnalystService, counterfactual
 
 
@@ -49,7 +49,14 @@ async def reproduce(service: AnalystService, runs: RunStore, run_id: str) -> boo
         raise ValueError("Runs with model commentary cannot be recomputed exactly.")
     if stored.parent_run_id:
         return counterfactual(runs.load(stored.parent_run_id), stored.request.policy) == stored
-    fresh, _ = await service.analyze(stored.request)
+    if isinstance(stored.request, InvestigationRequest):
+        if stored.request.mode == "model":
+            raise ValueError(
+                "Model investigations support stored playback with show. Use investigate for fresh inference."
+            )
+        fresh, _ = await service.investigate(stored.request)
+    else:
+        fresh, _ = await service.analyze(stored.request)
     return fresh == stored
 
 

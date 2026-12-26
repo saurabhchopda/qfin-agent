@@ -9,13 +9,14 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from qfin_agent.evals import FROZEN_VERSION
 from qfin_agent.evidence import EvidenceStore
 from qfin_agent.evidence.bundle import build_document
 from qfin_agent.evidence.models import Issuer
 from qfin_agent.policy import PortfolioSnapshot, Position
 from qfin_agent.runs import AnalysisRequest, RunRecord
 from qfin_agent.sec import Fetched, parse_filing
-from qfin_agent.service import AnalystService
+from qfin_agent.service import AnalystService, _run_id
 
 TOLERANCE_BPS = Decimal("0.01")
 
@@ -103,7 +104,10 @@ def robustness_cases(folder: Path, split: str, labels: dict) -> list[dict]:
 
 def _row(case: dict, run: RunRecord, failure: str | None) -> dict:
     documents = sorted({d.doc_id for d in run.evidence})
-    base = {"id": case["id"], "question": case["question"], "as_of": case["as_of"], "run_id": run.run_id}
+    # Preserve the recorded experiment's ID namespace. Observations above still use today's calculator.
+    versions = run.versions.model_copy(update={"code": FROZEN_VERSION})
+    recorded_id = _run_id(None, run.request, versions, run.forecast, None)
+    base = {"id": case["id"], "question": case["question"], "as_of": case["as_of"], "run_id": recorded_id}
     return base | {"evidence": documents, "correct": failure is None, "failure": failure}
 
 

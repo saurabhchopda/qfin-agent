@@ -111,6 +111,12 @@ def _pick(view: EvidenceView, concept: Concept, months: int, end: date, prefer_d
     return options[0]
 
 
+def _fraction(top: Fact, sales: Fact) -> str:
+    if top.scale == sales.scale:
+        return f"{top.value:,} / {sales.value:,}"
+    return f"{top.amount:,} / {sales.amount:,}"
+
+
 def compare_margin(view: EvidenceView, metric: Metric, months: int, period_end: date) -> MarginComparison:
     """Compare one period with the same-length period a year earlier."""
     concept = NUMERATOR[metric]
@@ -143,9 +149,7 @@ def compare_margin(view: EvidenceView, metric: Metric, months: int, period_end: 
         numerator_change_pct=_change_pct(numerator, prior_numerator),
         net_sales_change_pct=_change_pct(sales, prior_sales),
         operands=[Operand(role=role, **fact.model_dump(exclude={"issuer"})) for role, fact in roles],
-        formula=(
-            f"10,000 x ({numerator.value:,} / {sales.value:,} - {prior_numerator.value:,} / {prior_sales.value:,})"
-        ),
+        formula=f"10,000 x ({_fraction(numerator, sales)} - {_fraction(prior_numerator, prior_sales)})",
     )
 
 

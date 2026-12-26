@@ -15,42 +15,11 @@ expect = sync_api.expect
 pytestmark = pytest.mark.browser
 
 
-def _chromium(playwright: sync_api.Playwright):
-    try:
-        return playwright.chromium.launch()
-    except sync_api.Error:
-        found = sorted((Path.home() / ".cache/ms-playwright").glob("chromium-*/chrome-linux*/chrome"))
-        if not found:
-            pytest.skip("Chromium is not installed")
-        return playwright.chromium.launch(executable_path=found[-1])
-
-
 @pytest.fixture(scope="module")
 def demo(tmp_path_factory: pytest.TempPathFactory) -> Demo:
     demo = Demo(tmp_path_factory.mktemp("demo"))
     demo.run()
     return demo
-
-
-@pytest.fixture(scope="module")
-def browser(demo: Demo):  # noqa: ARG001 - Playwright's event loop must start after the demo has used asyncio.run.
-    with sync_api.sync_playwright() as playwright:
-        chromium = _chromium(playwright)
-        yield chromium
-        chromium.close()
-
-
-@pytest.fixture
-def page(browser, demo: Demo):
-    page = browser.new_page(viewport={"width": 1280, "height": 900})
-    problems: list[str] = []
-    page.on("pageerror", lambda e: problems.append(str(e)))
-    page.on("console", lambda m: problems.append(m.text) if m.type == "error" else None)
-    page.on("request", lambda r: problems.append(r.url) if not r.url.startswith("file:") else None)
-    page.goto((demo.folder / "index.html").as_uri())
-    yield page
-    page.close()
-    assert problems == []
 
 
 def _open(page, label: str) -> None:

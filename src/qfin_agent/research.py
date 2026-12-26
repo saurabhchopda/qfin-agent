@@ -10,7 +10,6 @@ the analyst's explicit target and portfolio, so model text cannot influence it.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -25,7 +24,14 @@ from qfin_agent.models.schemas import (
     TechnicalAnalysisInput,
     TechnicalAnalysisOutput,
 )
-from qfin_agent.policy import PolicyConfig, PolicyResult, PortfolioSnapshot, ProposedTarget, evaluate_policy
+from qfin_agent.policy import (
+    PolicyConfig,
+    PolicyDecision,
+    PolicyResult,
+    PortfolioSnapshot,
+    ProposedTarget,
+    evaluate_policy,
+)
 from qfin_agent.rag.retriever import Passage
 
 
@@ -111,5 +117,8 @@ class ResearchGraph:
         request = state["request"]
         if request.proposal is None:
             return {"policy": None}
-        flags: Sequence[str] = ("OPINION_ABSTAINED",) if state["recommendation"] == Recommendation.ABSTAIN else ()
-        return {"policy": evaluate_policy(request.proposal, request.portfolio, self._policy, tuple(flags))}
+        # An opinion can require review, but cannot change a hard block or its recorded reasons.
+        decision = evaluate_policy(request.proposal, request.portfolio, self._policy)
+        if decision.decision != PolicyDecision.BLOCK and state["recommendation"] == Recommendation.ABSTAIN:
+            decision = evaluate_policy(request.proposal, request.portfolio, self._policy, ("OPINION_ABSTAINED",))
+        return {"policy": decision}

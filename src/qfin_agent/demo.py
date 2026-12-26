@@ -18,6 +18,11 @@ EXPOSURE = "Exposure check (fictional)"
 VOLATILITY = "Volatility forecast (fictional prices)"
 FAILURE = "When something fails"
 
+INVESTIGATION = (
+    "Apple's quarterly operating income fell. Did its operating margin also decline? "
+    "Check the nine-month figure, explain the difference, and challenge the claim that lower R&D spending "
+    "caused the quarterly result."
+)
 APPLE_AS_OF = "2023-08-04T10:00:00-04:00"
 LARKFIELD = "Did Larkfield's operating margin improve in Q2 2025?"
 REPLAY_TIMES = ("16:00", "16:06", "16:07", "16:08", "16:21", "16:22")

@@ -10,14 +10,29 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
+from qfin_agent import __version__
 from qfin_agent.config import configure_logging, get_settings
 from qfin_agent.llm import ChatProvider, OpenAIProvider
 from qfin_agent.policy import PolicyConfig, PortfolioSnapshot
 from qfin_agent.report import to_markdown
-from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
+from qfin_agent.runs import AnalysisRequest, InvestigationRequest, RunRecord, RunStore
 from qfin_agent.sec import SecError
 
-COMMANDS = ("demo", "ask", "scenario", "show", "view", "verify", "models", "refresh", "serve", "evaluate", "research")
+COMMANDS = (
+    "investigate",
+    "evaluate-investigations",
+    "demo",
+    "ask",
+    "scenario",
+    "show",
+    "view",
+    "verify",
+    "models",
+    "refresh",
+    "serve",
+    "evaluate",
+    "research",
+)
 WORKSPACE = Path("qfin-output")
 
 
@@ -87,17 +102,32 @@ def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
 
     ask = subparsers.add_parser("ask", help="Ask one margin question against stored evidence")
     ask.add_argument("question")
-    ask.add_argument("--as-of", help="ISO time with a zone, such as 2023-08-04T10:00:00-04:00. Default: now.")
-    ask.add_argument("--issuer")
-    ask.add_argument("--portfolio", type=Path, help="JSON file with cash_weight, positions and current_drawdown.")
-    ask.add_argument("--portfolio-as-of", help="When the portfolio was observed. Default: the as-of time.")
-    ask.add_argument("--propose-weight", type=float, help="Total issuer weight to check against policy.")
-    ask.add_argument("--max-position-weight", type=float, default=PolicyConfig().max_position_weight)
+    investigation = subparsers.add_parser(
+        "investigate", help="Investigate and verify a point-in-time research question"
+    )
+    choice = investigation.add_mutually_exclusive_group(required=True)
+    choice.add_argument("question", nargs="?")
+    choice.add_argument("--demo", action="store_true", help="Run the bundled compound filing question.")
+    for command in (ask, investigation):
+        command.add_argument("--as-of", help="ISO time with a zone, such as 2023-08-04T10:00:00-04:00. Default: now.")
+        command.add_argument("--issuer")
+        command.add_argument(
+            "--portfolio", type=Path, help="JSON file with cash_weight, positions and current_drawdown."
+        )
+        command.add_argument("--portfolio-as-of", help="When the portfolio was observed. Default: the as-of time.")
+        command.add_argument("--propose-weight", type=float, help="Total issuer weight to check against policy.")
+        command.add_argument("--max-position-weight", type=float, default=PolicyConfig().max_position_weight)
+        command.add_argument("--json", action="store_true", help="Print the full record.")
+        _add_workspace(command)
     ask.add_argument(
         "--commentary", choices=["template", "model"], default="template", help="'model' needs OPENAI_API_KEY."
     )
-    ask.add_argument("--json", action="store_true", help="Print the full record.")
-    _add_workspace(ask)
+    investigation.add_argument("--mode", choices=["offline", "model"], default="offline")
+    investigation.add_argument("--max-calls", type=int, default=24)
+    investigation.add_argument("--max-tools", type=int, default=24)
+    investigation.add_argument("--concurrency", type=int, default=3)
+    investigation.add_argument("--deadline-s", type=float, default=45)
+    investigation.set_defaults(handler=_ask, commentary="template")
     ask.set_defaults(handler=_ask)
 
     scenario = subparsers.add_parser("scenario", help="Re-judge a stored run under another position cap")
@@ -148,6 +178,28 @@ def _add_evaluate(subparsers: argparse._SubParsersAction) -> None:
     parser.add_argument("--output", type=Path, help="Folder for summary.json and cases.jsonl.")
     parser.add_argument("--check", action="store_true", help="Fail if the published held-out results do not reproduce.")
     parser.set_defaults(handler=_evaluate)
+    trial = subparsers.add_parser("evaluate-investigations", help="Compare paired v0.3 research workflows")
+    trial.add_argument("--mode", choices=["offline", "model"], default="offline")
+    trial.add_argument("--data", type=Path, default=Path("evals/v03"))
+    trial.add_argument("--output", type=Path)
+    trial.add_argument("--case-id")
+    trial.add_argument("--check", action="store_true")
+    trial.set_defaults(handler=_evaluate_investigations)
+
+
+def _evaluate_investigations(args: argparse.Namespace) -> int:
+    from qfin_agent.evals.investigation import evaluate
+
+    if args.check and (args.mode == "model" or args.case_id):
+        raise ValueError("--check needs the complete offline suite.")
+    provider = _provider() if args.mode == "model" else None
+    if args.mode == "model" and provider is None:
+        raise ValueError("Model evaluation needs OPENAI_API_KEY. No evaluation was run.")
+    result = asyncio.run(
+        evaluate(provider=provider, check=args.check, output=args.output, data=args.data, case_id=args.case_id)
+    )
+    print(json.dumps(result, indent=2))
+    return 0
 
 
 def _evaluate(args: argparse.Namespace) -> int:
@@ -183,23 +235,52 @@ def _demo(args: argparse.Namespace) -> int:
 def _ask(args: argparse.Namespace) -> int:
     from qfin_agent.workspace import open_service
 
+    if args.command == "investigate" and args.demo:
+        from qfin_agent.demo import APPLE_AS_OF, INVESTIGATION
+
+        args.question = INVESTIGATION
+        args.as_of = args.as_of or APPLE_AS_OF
     as_of = args.as_of or datetime.now(UTC).isoformat()
     portfolio = PortfolioSnapshot.model_validate_json(args.portfolio.read_text()) if args.portfolio else None
-    request = AnalysisRequest.model_validate(
-        {
-            "question": args.question,
-            "as_of": as_of,
-            "issuer": args.issuer,
-            "portfolio": portfolio,
-            "portfolio_as_of": (args.portfolio_as_of or as_of) if portfolio else None,
-            "proposed_weight": args.propose_weight,
-            "policy": {"max_position_weight": args.max_position_weight},
-            "commentary": args.commentary,
-        }
-    )
-    provider = _provider() if args.commentary == "model" else None
-    record, timing = asyncio.run(open_service(args.workspace, provider).analyze(request))
+    fields = {
+        "question": args.question,
+        "as_of": as_of,
+        "issuer": args.issuer,
+        "portfolio": portfolio,
+        "portfolio_as_of": (args.portfolio_as_of or as_of) if portfolio else None,
+        "proposed_weight": args.propose_weight,
+        "policy": {"max_position_weight": args.max_position_weight},
+        "commentary": args.commentary,
+    }
+    investigation = args.command == "investigate"
+    if investigation:
+        request = InvestigationRequest.model_validate(
+            {
+                **fields,
+                "mode": args.mode,
+                "max_calls": args.max_calls,
+                "max_tools": args.max_tools,
+                "concurrency": args.concurrency,
+                "deadline_s": args.deadline_s,
+            }
+        )
+        service = open_service(args.workspace, _provider() if args.mode == "model" else None)
+        record, timing = asyncio.run(service.investigate(request))
+    else:
+        provider = _provider() if args.commentary == "model" else None
+        record, timing = asyncio.run(
+            open_service(args.workspace, provider).analyze(AnalysisRequest.model_validate(fields))
+        )
     RunStore(args.workspace / "runs").save(record, timing)
+    if investigation:
+        from qfin_agent.workspace import write_view
+
+        page = write_view(args.workspace)
+        if args.demo or not args.json:
+            print(
+                f"Run {record.run_id}\nReport {page.resolve()}\nOpen {page.resolve().as_uri()}#{record.run_id}",
+                file=sys.stderr if args.json else sys.stdout,
+            )
     _print_run("fresh_run", record, args.json)
     return 0
 
@@ -292,6 +373,7 @@ def _view(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="qfin-agent", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_analyst(subparsers)
     _add_evaluate(subparsers)

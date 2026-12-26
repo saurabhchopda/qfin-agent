@@ -50,3 +50,18 @@ observed output. Tests live in `tests/regression/`.
 | `--position-size` (default 100%) | `--target-weight` (default 5%, subject to policy). The old flag still works |
 | `--walk-forward`, `--train-bars`, `--test-bars` | `--rolling`, `--warmup-bars`, `--window-bars`. The old flags still work |
 | `SUPERVISOR_LLM_MODEL`, FAISS index files | Removed |
+
+## v0.3 regressions
+
+The initial focused run against `f49a80b` failed 32 of 38 newly written tests. The earlier
+227-test baseline was green. [Regression tests](../tests/regression/test_grounding.py) preserve
+both fixes.
+
+| Defect | Observed behavior | Current check |
+|---|---|---|
+| Direction of a yes/no question | A decline question could receive “Yes. Operating margin improved.” | Compare the requested predicate to the calculated direction, including unchanged. Use a factual headline for compound or ambiguous wording. |
+| Reading a real quotation backwards | “Rose by 5 basis points” could be supported by “fell by 5 basis points” | Check complete sentences, signs, units, direction, issuer context, period, scope and negation. Only narrow extracts and equivalent terms are accepted. |
+
+[Investigation tests](../tests/e2e/test_investigate.py) also exercise mismatched issuer text
+inside an otherwise eligible filing, partial failures, conflicting direction and independent
+review. The disclosure verifier rejects ambiguous support. That can reduce coverage.

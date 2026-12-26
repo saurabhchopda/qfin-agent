@@ -1,0 +1,84 @@
+{
+  "run_id": "run-2a0b1f1b6c401461",
+  "parent_run_id": null,
+  "kind": "analysis",
+  "request": {
+    "question": "Did Apple's operating margin improve?",
+    "as_of": "2023-08-04T14:00:00Z",
+    "issuer": null,
+    "portfolio": null,
+    "portfolio_as_of": null,
+    "proposed_weight": null,
+    "policy": {
+      "max_position_weight": 0.15,
+      "max_gross_exposure": 1.0,
+      "max_drawdown_pct": 0.2
+    },
+    "commentary": "template"
+  },
+  "interpretation": {
+    "status": "ok",
+    "issuer": {
+      "issuer_id": "AAPL",
+      "name": "Apple Inc.",
+      "ticker": "AAPL",
+      "aliases": [
+        "Apple"
+      ],
+      "cik": "0000320193",
+      "fictional": false
+    },
+    "metric": "operating_margin",
+    "months": null,
+    "year_to_date": false,
+    "fiscal_year": null,
+    "fiscal_quarter": null,
+    "wants_explanation": false,
+    "message": "",
+    "options": []
+  },
+  "answer": {
+    "status": "clarify",
+    "code": "ambiguous_period",
+    "headline": "Which period do you mean?",
+    "detail": "The filing reports more than one period length.",
+    "options": [
+      "quarter ended 2023-07-01",
+      "9 months ended 2023-07-01"
+    ]
+  },
+  "comparison": null,
+  "competing": [],
+  "bridge": null,
+  "narrative": null,
+  "commentary": null,
+  "evidence": [],
+  "warnings": [],
+  "review_flags": [
+    "EVIDENCE_ABSTAINED"
+  ],
+  "policy": null,
+  "changed_rules": [],
+  "forecast": {
+    "status": "unavailable",
+    "reason": "No volatility model is configured.",
+    "annualized_volatility_pct": null,
+    "horizon_sessions": 5,
+    "last_session": null,
+    "price_sha256": null,
+    "model_version": null,
+    "model_available_at": null,
+    "illustration": [],
+    "caveat": ""
+  },
+  "versions": {
+    "code": "0.2.0",
+    "run_schema": "run-1",
+    "corpus_sha256": "fba3be49d8ced6027b0832d4d932dd449e53f6a1404b16cbe9debc0c3c65bc65",
+    "prompt": null,
+    "language_model": null,
+    "volatility_model": null,
+    "policy": "policy-1-d76a8118"
+  },
+  "orders_placed": 0
+}

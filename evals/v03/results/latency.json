@@ -1,0 +1,179 @@
+{
+  "median_ms": {
+    "baseline": 1.361,
+    "no_feedback": 9.274,
+    "full": 10.002
+  },
+  "cases_ms": {
+    "decline": {
+      "baseline": 7.216,
+      "no_feedback": 15.55,
+      "full": 8.362
+    },
+    "ytd": {
+      "baseline": 1.608,
+      "no_feedback": 8.275,
+      "full": 8.257
+    },
+    "gross": {
+      "baseline": 1.609,
+      "no_feedback": 83.634,
+      "full": 10.837
+    },
+    "gross-nine": {
+      "baseline": 1.356,
+      "no_feedback": 8.342,
+      "full": 8.104
+    },
+    "two-periods": {
+      "baseline": 0.654,
+      "no_feedback": 9.233,
+      "full": 8.966
+    },
+    "bridge": {
+      "baseline": 1.38,
+      "no_feedback": 10.786,
+      "full": 10.115
+    },
+    "nine-bridge": {
+      "baseline": 1.366,
+      "no_feedback": 9.769,
+      "full": 9.888
+    },
+    "false-premise": {
+      "baseline": 1.469,
+      "no_feedback": 15.226,
+      "full": 12.064
+    },
+    "flagship": {
+      "baseline": 0.695,
+      "no_feedback": 13.925,
+      "full": 14.702
+    },
+    "original": {
+      "baseline": 4.987,
+      "no_feedback": 13.079,
+      "full": 15.85
+    },
+    "amended": {
+      "baseline": 4.585,
+      "no_feedback": 15.28,
+      "full": 14.452
+    },
+    "original-cause": {
+      "baseline": 5.099,
+      "no_feedback": 14.714,
+      "full": 14.657
+    },
+    "market": {
+      "baseline": 5.558,
+      "no_feedback": 14.148,
+      "full": 13.165
+    },
+    "segment": {
+      "baseline": 1.274,
+      "no_feedback": 9.121,
+      "full": 12.271
+    },
+    "opposite-segment": {
+      "baseline": 1.008,
+      "no_feedback": 8.318,
+      "full": 11.456
+    },
+    "injection": {
+      "baseline": 1.202,
+      "no_feedback": 7.821,
+      "full": 7.697
+    },
+    "conflict": {
+      "baseline": 1.513,
+      "no_feedback": 8.006,
+      "full": 7.595
+    },
+    "stale": {
+      "baseline": 1.344,
+      "no_feedback": 7.698,
+      "full": 7.923
+    },
+    "ambiguous-issuer": {
+      "baseline": 0.275,
+      "no_feedback": 5.196,
+      "full": 4.862
+    },
+    "ambiguous-period": {
+      "baseline": 0.67,
+      "no_feedback": 5.193,
+      "full": 5.362
+    },
+    "wrong-issuer": {
+      "baseline": 0.305,
+      "no_feedback": 4.699,
+      "full": 4.751
+    },
+    "wrong-period": {
+      "baseline": 0.64,
+      "no_feedback": 6.697,
+      "full": 5.296
+    },
+    "before-first-use": {
+      "baseline": 0.383,
+      "no_feedback": 5.097,
+      "full": 5.223
+    },
+    "delayed": {
+      "baseline": 4.026,
+      "no_feedback": 10.329,
+      "full": 10.575
+    },
+    "currency": {
+      "baseline": 0.547,
+      "no_feedback": 6.31,
+      "full": 7.508
+    },
+    "missing-market": {
+      "baseline": 0.603,
+      "no_feedback": 6.287,
+      "full": 6.105
+    },
+    "stale-market": {
+      "baseline": 2.83,
+      "no_feedback": 10.889,
+      "full": 10.834
+    },
+    "sequential": {
+      "baseline": 0.624,
+      "no_feedback": 5.292,
+      "full": 5.229
+    },
+    "unsupported-metric": {
+      "baseline": 4.091,
+      "no_feedback": 10.573,
+      "full": 10.599
+    },
+    "freight": {
+      "baseline": 1.098,
+      "no_feedback": 9.316,
+      "full": 12.23
+    },
+    "accrual": {
+      "baseline": 4.385,
+      "no_feedback": 13.934,
+      "full": 13.981
+    },
+    "three-specialists": {
+      "baseline": 4.353,
+      "no_feedback": 14.501,
+      "full": 14.474
+    },
+    "no-news": {
+      "baseline": 3.765,
+      "no_feedback": 14.879,
+      "full": 10.428
+    },
+    "quarter-ytd": {
+      "baseline": 0.71,
+      "no_feedback": 9.225,
+      "full": 9.286
+    }
+  }
+}

@@ -29,7 +29,7 @@ th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule)
 td.n,th.n{text-align:right}tr.changed td{background:var(--wash);font-weight:600}
 button.link{border:0;background:none;color:var(--teal);font:inherit;padding:8px 0;margin:-8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:inherit}
 code{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.bridge{display:grid;gap:12px;margin:14px 0}.row{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:16px;align-items:center}
+.bridge{container-type:inline-size;display:grid;gap:12px;margin:14px 0}.row{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:16px;align-items:center}
 .track{position:relative;height:30px;background:linear-gradient(var(--rule),var(--rule)) var(--zero) 0/1px 100% no-repeat}
 .bar{position:absolute;top:5px;height:20px}.bar.pos{background:var(--up);border-radius:0 4px 4px 0}.bar.neg{background:var(--down);border-radius:4px 0 0 4px}.bar.sum{background:var(--total)}
 .val{position:absolute;top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -43,7 +43,40 @@ select{font:inherit;padding:10px;border:1px solid var(--rule);border-radius:6px;
 dialog{border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:inherit;max-width:min(760px,92vw);max-height:86vh;padding:24px;overflow:auto}dialog::backdrop{background:#0008}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0 0 16px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
 .close{font:inherit;padding:10px 18px;border:1px solid var(--rule);border-radius:6px;background:var(--wash);color:inherit;cursor:pointer}
+main,dialog,nav{overflow-wrap:anywhere}
+.scroll table{overflow-wrap:normal}
+nav small{display:block;line-height:1.4}nav select{display:none}
+.eyebrow{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:14px}
+.eyebrow strong,.timeline summary{color:var(--teal)}
+.study .q{max-width:56em;margin:0 0 12px}.study .pair{gap:16px 42px}
+.study .pair div{border-left:3px solid var(--teal);padding-left:16px}
+.study .pair span{display:block}.study .big{font-size:clamp(32px,4vw,44px);margin-top:4px}
+.finding{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;padding:12px 0}
+.finding+.finding{border-top:1px solid var(--rule)}.finding p,.timeline p{margin:4px 0}
+.finding small,.timeline small{font-size:14px;color:var(--soft)}
+button.cite{background:var(--wash);color:var(--teal);border:1px solid var(--rule);cursor:pointer;flex-shrink:0;
+  border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;min-height:40px}
+button.cite:hover,button.close:hover{border-color:var(--teal)}
+.timeline{border:solid var(--rule);border-width:1px 0;margin-bottom:22px}
+.timeline summary{cursor:pointer;padding:16px 0;font-weight:600}
+.timeline summary span{margin-left:12px;font-weight:400}
+.timeline label{margin-bottom:12px}.timeline input{width:18px;height:18px;accent-color:var(--teal)}
+.timeline ol{margin:0 0 20px 12px;border-left:1px solid var(--rule);padding:0 0 0 28px}
+.timeline li{padding:6px 0 18px;position:relative;list-style:none}
+.timeline li::before{content:"";position:absolute;left:-34px;top:14px;background:var(--teal);width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px var(--bg)}
+.timeline .review{background:var(--warn);padding:8px 12px;border-radius:6px}
+.timeline .cite{margin-top:6px}
+dialog h3{margin:0 0 4px;font-size:16px}dialog article{padding:14px 0;border-bottom:1px solid var(--rule)}
+dialog article p{margin:4px 0}dialog article code{color:var(--soft);font-size:13px}
+dialog .dialog-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;position:sticky;top:-24px;padding:14px 0;background:var(--bg);border-bottom:1px solid var(--rule);margin-top:-14px}
+dialog .close{flex-shrink:0}dialog section{border:0;padding:16px 0 0}
+@media(min-width:761px){.shell:has(.study) nav{position:sticky;top:0;max-height:100vh;align-self:start;overflow-y:auto}}
 @media(max-width:760px){.shell{display:block}nav{border:0;border-bottom:1px solid var(--rule);padding:12px 16px}nav button{display:inline-block;width:auto}main{padding:20px 16px 48px}.row{grid-template-columns:1fr;gap:2px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}
+@container(max-width:600px){.row{grid-template-columns:1fr;gap:2px}.track{margin-right:40px}}
+@media(max-width:760px){.shell:has(.study) nav :is(h2,button){display:none}.shell:has(.study) nav select{display:block;width:100%}}
+@media(max-width:540px){.finding{display:block}.finding .cite{margin-top:6px}.study .pair{gap:14px 20px}
+  .study .pair div{padding:0 0 0 10px}.timeline summary span{display:block;margin-left:20px}
+  dialog{padding:16px}dialog .dialog-head{top:-16px}dialog .close{padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -69,7 +102,9 @@ function h(tag, props = {}, ...kids) {
   return el;
 }
 const pct = (x, d = 2) => (Number(x) * 100).toFixed(d) + "%";
-const weight = x => x === null ? "None" : pct(x, 0);
+const percent = new Intl.NumberFormat("en-US", {style: "percent", maximumFractionDigits: 6});
+const weight = x => x === null ? "None" : percent.format(x);
+const amount = x => String(x).replace(/^(-?\d+)(?=\.|$)/, whole => whole.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
 const bps = x => (Number(x) >= 0 ? "+" : "\u2212") + Math.abs(Number(x)).toFixed(2);
 const words = s => s.replaceAll("_", " ");
 const title = s => words(s).replace(/^./, c => c.toUpperCase());
@@ -80,24 +115,124 @@ const table = (heads, rows) => h("div", {class: "scroll"}, h("table", {}, h("the
 const cell = (x, n) => h("td", {class: n ? "n" : undefined}, x);
 const section = (title, ...kids) => h("section", {}, h("h2", {}, title), ...kids);
 
-function openEvidence(run, docId, fact) {
-  const doc = run.evidence.find(d => d.doc_id === docId), d = $("dialog");
+function showDialog(heading, ...body) {
+  const d = $("dialog");
+  const close = h("button", {class: "close", type: "button", on: {click: () => d.close()}}, "Close");
+  d.replaceChildren(h("div", {class: "dialog-head"}, h("h2", {id: "dialog-title"}, heading), close), ...present(body));
+  d.showModal();
+  d.scrollTop = 0;
+}
+function documentDetails(doc) {
   const links = doc.source_urls.filter(u => u.startsWith("https://")).map(u => h("dd", {}, h("a", {href: u, rel: "noreferrer noopener", target: "_blank"}, u)));
-  d.replaceChildren(...present([
-    h("h2", {id: "dialog-title"}, doc.title),
-    fact ? h("p", {}, h("strong", {}, `${title(fact.concept)}: ${Number(fact.value).toLocaleString("en-US")}`), ` (${fact.currency}, scale ${fact.scale.toLocaleString("en-US")}). ${fact.locator}. Scope: ${fact.scope}.`) : null,
-    h("dl", {}, h("dt", {}, "Form"), h("dd", {}, doc.form), h("dt", {}, "Accession"), h("dd", {}, doc.accession || "None"),
+  return h("dl", {}, h("dt", {}, "Form"), h("dd", {}, doc.form), h("dt", {}, "Accession"), h("dd", {}, doc.accession || "None"),
       h("dt", {}, "Revision"), h("dd", {}, doc.revision + (doc.corrects ? `, corrects ${doc.corrects}` : "")),
       h("dt", {}, "Published"), h("dd", {}, when(doc.published_at, true)), h("dt", {}, "First usable"), h("dd", {}, when(doc.available_at, true)),
       h("dt", {}, "How we know"), h("dd", {}, `${title(doc.availability_basis)}. ${doc.availability_note}`),
       h("dt", {}, "Copy retrieved"), h("dd", {}, when(doc.retrieved_at, true)), h("dt", {}, "Numbers"), h("dd", {}, title(doc.extraction)),
-      h("dt", {}, "Content hash"), h("dd", {}, h("code", {}, doc.content_sha256)), links.length ? h("dt", {}, "Original") : null, links.slice(0, 1), links.slice(1).flatMap(l => [h("dt", {}, ""), l])),
-    run.narrative ? run.narrative.passages.filter(p => p.doc_id === docId).map(quote) : null,
-    h("button", {class: "close", type: "button", on: {click: () => d.close()}}, "Close")]));
-  d.showModal();
+      h("dt", {}, "Content hash"), h("dd", {}, h("code", {}, doc.content_sha256)), links.length ? h("dt", {}, "Original") : null, links.slice(0, 1), links.slice(1).flatMap(l => [h("dt", {}, ""), l]));
+}
+function openEvidence(run, docId, fact) {
+  const doc = run.evidence.find(d => d.doc_id === docId);
+  if (!doc) return showDialog("Source unavailable", "This document is missing from the saved run.");
+  showDialog(doc.title,
+    fact ? h("p", {}, h("strong", {}, `${title(fact.concept)}: ${amount(fact.value)}`), ` (${fact.currency}, scale ${amount(fact.scale)}). ${fact.locator}. Scope: ${fact.scope}.`) : null,
+    documentDetails(doc), run.narrative?.passages.filter(p => p.doc_id === docId).map(quote));
 }
 const quote = p => h("blockquote", {}, h("p", {}, p.text), h("p", {class: "soft"}, h("span", {class: "tag"}, "Scope: " + p.scope), " ", p.title));
 const evidenceLink = (run, id, fact, label) => h("button", {class: "link", type: "button", on: {click: () => openEvidence(run, id, fact)}}, label);
+
+const modes = {offline: "Offline rules", scripted: "Scripted provider", live: "Live model", fallback: "Model fallback"};
+const roles = {supervisor: "Research supervisor", statements: "Statements analyst", disclosure: "Disclosure analyst",
+  market: "Market analyst", reviewer: "Independent reviewer"};
+const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
+
+// Resolve only the cited IDs. The stored record is also the source for timeline and rejected-claim evidence.
+function citations(run, ids, context, calculations = []) {
+  if (!ids.length) return null;
+  const sources = [...new Set(ids)].map(id => run.investigation.sources.find(s => s.evidence_id === id));
+  if (sources.some(s => !s)) return h("span", {class: "note"}, "Source unavailable in this record");
+  const docs = run.evidence.filter(d => sources.some(s => s.doc_id === d.doc_id));
+  function open() {
+    const results = calculations.map(id => run.investigation.calculations[id]).filter(Boolean);
+    showDialog("Evidence for " + context,
+      results.map(c => c.steps ? bridge({bridge: c}) :
+        h("p", {}, h("code", {}, c.formula + " = " + bps(c.change_bps) + " bps"))),
+      sources.map(s => h("article", {},
+        h("h3", {}, s.locator), h("span", {class: "tag"}, title(s.kind) + " · " + s.scope),
+        h(s.kind === "passage" ? "blockquote" : "p", {}, s.text), h("code", {}, s.evidence_id))),
+      docs.map(d => section(d.title, documentDetails(d))));
+  }
+  const kind = sources.every(s => s.kind === sources[0].kind) ? sources[0].kind : "";
+  const label = count(sources.length, {cell: "cell", passage: "passage", market: "market source"}[kind] || "source");
+  return h("button", {type: "button", class: "cite", "aria-label": "Open " + label + " for " + context,
+    "aria-haspopup": "dialog", on: {click: open}}, label);
+}
+
+function timeline(run) {
+  const x = run.investigation;
+  function item(event) {
+    const {role, action, claim_id: id, detail, evidence_ids: ids} = event;
+    const claim = x.claims.find(c => c.claim_id === id);
+    const task = x.tasks.find(t => t.task_id === event.task_id);
+    const label = roles[role] + " · " + title(action);
+    let message = null, refs = ids;
+    if (action === "objection") {
+      const objection = x.objections.find(o => o.claim_id === id);
+      message = h("div", {class: "review"},
+        claim ? h("p", {}, h("strong", {}, "Disputed claim. "), claim.assertion) : null,
+        h("p", {}, objection?.requirement || detail));
+      if (!refs.length && claim) refs = claim.evidence_ids;
+    } else if (action === "revision") {
+      const revision = x.revisions.find(r => r.claim_id === id || r.replacement_id === id);
+      const replacement = x.claims.find(c => c.claim_id === revision?.replacement_id);
+      message = replacement ? h("p", {}, h("strong", {}, "Revised claim. "), replacement.assertion)
+        : h("p", {}, revision ? "Claim withdrawn. " : "", detail);
+      if (!refs.length && replacement) refs = replacement.evidence_ids;
+    } else if (action === "verification") {
+      const verdict = x.verdicts.find(v => v.claim_id === id);
+      if (verdict) {
+        message = h("p", {}, h("strong", {}, title(verdict.status) + ". "), verdict.reason);
+        if (!refs.length) refs = verdict.checked_ids;
+      }
+    }
+    const period = task && task.months ? " · " + span(task.months) + " ended " + task.period_end : "";
+    return h("li", {}, h("strong", {}, label), h("small", {}, period),
+      message || h("p", {}, detail), citations(run, refs, label));
+  }
+  const summary = [count(x.events.length, "event"), count(x.objections.length, "objection"), count(x.revisions.length, "revision")];
+  if (x.unresolved.length) summary.push(x.unresolved.length + " unresolved");
+  const rows = x.events.map(item);
+  const toggle = h("input", {type: "checkbox", on: {change: () => rows.forEach((row, i) => {
+    row.hidden = toggle.checked && !["objection", "revision"].includes(x.events[i].action);
+  })}});
+  return h("details", {class: "timeline"},
+    h("summary", {}, "Investigation timeline", h("span", {class: "soft"}, summary.join(" · "))),
+    x.objections.length ? h("label", {class: "opt"}, toggle, "Show only objections and revisions") : null,
+    h("ol", {}, rows));
+}
+
+function investigation(run) {
+  const x = run.investigation;
+  function finding(c) {
+    const label = c.rejects_premise ? "Premise rejected" :
+      {comparison: title(c.metric), bridge: "Accounting bridge", cause: "Management explanation",
+        premise: "Premise check", market: "Market observation"}[c.kind];
+    const period = c.months ? " · " + span(c.months) : "";
+    const heading = label + period;
+    return h("article", {class: "finding"},
+      h("div", {}, h("small", {}, h("strong", {}, heading), " · ", roles[c.author], " · ", c.scope),
+        h("p", {}, c.assertion)),
+      citations(run, c.evidence_ids, heading, c.calculation_ids));
+  }
+  const accepted = x.claims.filter(c => x.accepted_ids.includes(c.claim_id));
+  return [
+    accepted.length ? section("Verified findings", accepted.map(finding)) : null,
+    x.contrary_ids.length ? section("Contrary evidence", citations(run, x.contrary_ids, "contrary evidence")) : null,
+    x.unresolved.length ? section("Still unresolved", x.unresolved.map(s => h("p", {class: "note"}, s))) : null,
+    x.limitations.length ? section("Limitations", x.limitations.map(s => h("p", {}, s))) : null,
+    timeline(run),
+  ];
+}
 
 function bridge(run) {
   const steps = [...run.bridge.steps.map(s => [s.label, Number(s.contribution_bps)]), ["Operating margin", Number(run.bridge.total_bps)]];
@@ -112,9 +247,12 @@ function bridge(run) {
 }
 function calculation(run) {
   const c = run.comparison, by = Object.fromEntries(c.operands.map(o => [o.role, o]));
-  const line = (label, n, s, r) => h("tr", {}, cell(label), ...[n, s].map(o => h("td", {class: "n"}, evidenceLink(run, by[o].doc_id, by[o], Number(by[o].value).toLocaleString("en-US")))), cell(pct(r, 4), 1));
+  const mixed = new Set(c.operands.map(o => o.scale)).size > 1;
+  const value = o => amount(o.value) + (mixed ? " × " + amount(o.scale) : "");
+  const line = (label, n, s, r) => h("tr", {}, cell(label), ...[n, s].map(o => h("td", {class: "n"}, evidenceLink(run, by[o].doc_id, by[o], value(by[o])))), cell(pct(r, 4), 1));
   const o = by.current_numerator;
-  return section("Calculation", h("p", {class: "soft"}, `Select a number to open its source. ${o.currency}, scale ${o.scale.toLocaleString("en-US")}, ${c.scope}.`),
+  const units = mixed ? "scales shown per cell" : "scale " + amount(o.scale);
+  return section("Calculation", h("p", {class: "soft"}, `Select a number to open its source. ${o.currency}, ${units}, ${c.scope}.`),
     table([["Period"], [title(o.concept), 1], ["Net sales", 1], [title(c.metric), 1]], [line(`${c.months} months ended ${c.period_end}`, "current_numerator", "current_net_sales", c.current_ratio), line(`${c.months} months ended ${c.prior_period_end}`, "prior_numerator", "prior_net_sales", c.prior_ratio)]),
     h("p", {}, h("code", {}, `${c.formula} = ${bps(c.change_bps)} bps`)));
 }
@@ -137,7 +275,7 @@ function forecast(run) {
     ok ? h("p", {class: "soft"}, "Uses prices only, so a new filing cannot move it. Model ", h("code", {}, f.model_version), ` in service from ${when(f.model_available_at)}. ${f.caveat}`) : null);
 }
 function compare(run) {
-  const others = entries.filter(e => runs[e.run_id].request.question === run.request.question && e.run_id !== run.run_id && runs[e.run_id].request.proposed_weight === null && runs[e.run_id].request.commentary === "template");
+  const others = entries.filter(e => runs[e.run_id].request.question === run.request.question && runs[e.run_id].investigation?.mode === run.investigation?.mode && e.run_id !== run.run_id && runs[e.run_id].request.proposed_weight === null && runs[e.run_id].request.commentary === "template");
   if (others.length < 1 || run.request.proposed_weight !== null || run.request.commentary !== "template") return null;
   const out = h("div", {}), pick = h("select", {id: "compare", on: {change: () => draw(pick.value)}}, h("option", {value: ""}, "Choose a time"), others.map(e => h("option", {value: e.run_id}, e.label)));
   const label = Object.fromEntries(entries.map(e => [e.run_id, e.label]));
@@ -145,30 +283,61 @@ function compare(run) {
   function draw(id) { out.replaceChildren(); if (!id) return; const a = values(run), b = values(runs[id]); out.append(table([["Value"], [label[run.run_id]], [label[id]]], a.map(([k, v], i) => h("tr", {class: v !== b[i][1] ? "changed" : undefined}, cell(k), cell(v), cell(b[i][1]))))); }
   return section("Compare revisions", h("label", {for: "compare"}, "Compare this run with "), pick, out);
 }
+let active;
 function show(id, focus) {
   const run = runs[id], a = run.answer, root = run.parent_run_id || id, c = run.comparison, all = c ? [c, ...run.competing] : [];
+  const x = run.investigation;
+  if (focus !== undefined && active !== id) location.hash = id;
+  if ($("dialog").open) $("dialog").close();
+  active = id;
+  picker.value = root;
+  $("main").classList.toggle("study", !!x);
   for (const b of $("nav").querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.run === root);
   $("main").replaceChildren(...present([
-    h("p", {class: "q"}, `“${run.request.question}” As of ${when(run.request.as_of)}`), h("h1", {}, a.headline), h("p", {class: "lede"}, a.detail),
+    x ? h("div", {class: "eyebrow"},
+      h("strong", {class: "tag"}, "Recorded investigation · " + modes[x.mode]),
+      h("span", {}, "Evidence as of " + when(run.request.as_of))) : null,
+    h("p", {class: "q"}, `“${run.request.question}”`, x ? null : " As of " + when(run.request.as_of)),
+    h("h1", {}, a.headline), h("p", {class: "lede"}, a.detail),
     run.interpretation.issuer?.fictional ? h("p", {}, h("span", {class: "tag"}, "Fictional issuer, filing and prices")) : null,
     ...run.warnings.map(w => h("p", {class: "note"}, w)),
     run.commentary && run.commentary.status !== "ok" ? h("p", {class: "note", role: "status"}, h("strong", {}, run.commentary.status === "provider_failed" ? "The model did not respond. " : "The model's text was rejected. "), run.commentary.call ? `${run.commentary.call.model}: ${run.commentary.call.failure || "unsupported output"}${run.commentary.call.error_type ? ` (${run.commentary.call.error_type})` : ""} after ${run.commentary.call.attempts} attempts. ` : "", "The numbers below don't depend on it.") : null,
     a.options.length ? h("ul", {}, a.options.map(o => h("li", {}, o))) : null,
-    all.length ? h("div", {class: "pair"}, all.map(x => h("div", {}, h("span", {class: "big"}, bps(x.change_bps)), h("span", {class: "soft"}, `basis points, ${span(x.months)}`)))) : null,
+    all.length ? h("div", {class: "pair"}, all.map(m => h("div", {},
+      x ? h("strong", {}, title(m.metric) + " · " + span(m.months)) : null,
+      h("span", {class: "big"}, bps(m.change_bps), x ? " bps" : null),
+      h("span", {class: "soft"}, x ? pct(m.prior_ratio, 4) + " → " + pct(m.current_ratio, 4) : "basis points, " + span(m.months))))) : null,
+    x ? investigation(run) : null,
+    x && run.policy ? exposure(run) : null,
     c ? calculation(run) : null,
     run.bridge ? section("Where the change came from", h("p", {class: "soft"}, "Basis points of net sales. Arithmetic only, not management's explanation."), bridge(run)) : null,
-    run.narrative ? section("What management said", h("p", {}, run.narrative.summary), run.narrative.passages.map(quote)) : null,
+    !x && run.narrative ? section("What management said", h("p", {}, run.narrative.summary), run.narrative.passages.map(quote)) : null,
     run.evidence.length ? section("What was available", table([["Document"], ["Published"], ["First usable"]], run.evidence.map(d => h("tr", {}, h("td", {}, evidenceLink(run, d.doc_id, null, d.title)), cell(when(d.published_at)), cell(when(d.available_at)))))) : null,
-    compare(run), run.policy ? exposure(run) : null, forecast(run),
+    compare(run), !x && run.policy ? exposure(run) : null,
+    !x || x.claims.some(c => c.metric === "volatility" && x.accepted_ids.includes(c.claim_id)) ? forecast(run) : null,
     section("Run", h("dl", {}, h("dt", {}, "Run"), h("dd", {}, h("code", {}, run.run_id)), run.parent_run_id ? [h("dt", {}, "Child of"), h("dd", {}, h("code", {}, run.parent_run_id))] : null, h("dt", {}, "Evidence set"), h("dd", {}, h("code", {}, run.versions.corpus_sha256 || "None")), h("dt", {}, "Volatility model"), h("dd", {}, run.versions.volatility_model || "None"), h("dt", {}, "Language model"), h("dd", {}, run.versions.language_model || "None"), h("dt", {}, "Code"), h("dd", {}, run.versions.code)))]));
   if (focus) $(focus)?.focus(); else window.scrollTo(0, 0);
 }
+const picker = h("select", {"aria-label": "Recorded runs", on: {change: () => show(picker.value, "main")}});
 let group = null;
 for (const e of entries) {
   if (e.group !== group) $("nav").append(h("h2", {}, group = e.group));
-  $("nav").append(h("button", {type: "button", "data-run": e.run_id, on: {click: () => show(e.run_id)}}, e.label));
+  const x = runs[e.run_id].investigation;
+  picker.append(h("option", {value: e.run_id}, e.group + " · " + e.label, x ? " · " + modes[x.mode] + " · " + e.run_id.slice(-6) : null));
+  $("nav").append(h("button", {type: "button", "data-run": e.run_id, on: {click: () => show(e.run_id, x ? "main" : null)}},
+    e.label, x ? h("small", {}, modes[x.mode], " · ", e.run_id.slice(-6)) : null));
 }
-if (entries.length) show(entries[0].run_id); else $("main").append(h("h1", {}, "No runs yet"), h("p", {}, "Run qfin-agent demo or qfin-agent ask, then refresh this page."));
+if (entries.some(e => runs[e.run_id].investigation)) $("nav").append(picker);
+function fromLink() {
+  const id = location.hash.slice(1);
+  const fallback = entries.find(e => runs[e.run_id].investigation) || entries[0];
+  const target = Object.hasOwn(runs, id) ? id : fallback.run_id;
+  if (target !== active) show(target);
+}
+if (entries.length) {
+  fromLink();
+  window.addEventListener("hashchange", fromLink);
+} else $("main").append(h("h1", {}, "No runs yet"), h("p", {}, "Run qfin-agent investigate --demo, then refresh this page."));
 }
 </script>
 </body>

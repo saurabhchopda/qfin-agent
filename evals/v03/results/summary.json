@@ -1,0 +1,95 @@
+{
+  "code": "0.3.0",
+  "request_mode": "offline",
+  "provider": null,
+  "limits": {
+    "max_calls": 24,
+    "max_tools": 24,
+    "concurrency": 3,
+    "deadline_s": 45
+  },
+  "label_provenance": "Engineering regression labels authored by Codex from bundled statements, commentary and fictional fixtures. No independent human review. These are development cases.",
+  "dataset_sha256": "72a0c66c73033935813b76652d2c0a09a93f4986ac7853218668218aa80d3dfd",
+  "answerable": 22,
+  "unsupported": 12,
+  "systems": {
+    "baseline": {
+      "fully_supported": 16,
+      "correct_abstentions": 12,
+      "false_assertions": 0,
+      "execution_modes": {
+        "offline": 34
+      },
+      "agent_calls_by_role": {},
+      "agent_calls": 0,
+      "tool_calls": 0,
+      "provider_attempts": 0,
+      "fallbacks": 0
+    },
+    "no_feedback": {
+      "fully_supported": 19,
+      "correct_abstentions": 12,
+      "false_assertions": 0,
+      "execution_modes": {
+        "offline": 34
+      },
+      "agent_calls_by_role": {
+        "supervisor": 34,
+        "statements": 37,
+        "reviewer": 43,
+        "disclosure": 13,
+        "market": 4
+      },
+      "agent_calls": 131,
+      "tool_calls": 97,
+      "provider_attempts": 0,
+      "fallbacks": 0
+    },
+    "full": {
+      "fully_supported": 22,
+      "correct_abstentions": 12,
+      "false_assertions": 0,
+      "execution_modes": {
+        "offline": 34
+      },
+      "agent_calls_by_role": {
+        "supervisor": 37,
+        "statements": 37,
+        "reviewer": 46,
+        "disclosure": 16,
+        "market": 4
+      },
+      "agent_calls": 140,
+      "tool_calls": 103,
+      "provider_attempts": 0,
+      "fallbacks": 0
+    }
+  },
+  "paired_against_full": {
+    "baseline": {
+      "full_only": [
+        "two-periods",
+        "false-premise",
+        "flagship",
+        "market",
+        "three-specialists",
+        "quarter-ytd"
+      ],
+      "other_only": []
+    },
+    "no_feedback": {
+      "full_only": [
+        "segment",
+        "opposite-segment",
+        "freight"
+      ],
+      "other_only": []
+    }
+  },
+  "successful_repairs": [
+    "segment",
+    "opposite-segment",
+    "freight"
+  ],
+  "harmful_revisions": []
+}

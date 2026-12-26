@@ -65,5 +65,12 @@ class OpenAIProvider:
         self._client = ChatOpenAI(model=model, api_key=api_key, temperature=0, max_retries=0)
 
     async def complete(self, system: str, user: str) -> str:
+        text, _, _ = await self.complete_measured(system, user)
+        return text
+
+    async def complete_measured(self, system: str, user: str) -> tuple[str, int | None, int | None]:
+        """Return usage with this response so concurrent calls never share mutable metadata."""
         response = await self._client.ainvoke([("system", system), ("human", user)])
-        return response.content if isinstance(response.content, str) else str(response.content)
+        usage = response.usage_metadata
+        text = response.content if isinstance(response.content, str) else str(response.content)
+        return text, usage["input_tokens"] if usage else None, usage["output_tokens"] if usage else None

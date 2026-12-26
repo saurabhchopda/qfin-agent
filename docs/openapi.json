@@ -529,6 +529,78 @@
         "title": "DocumentCard",
         "type": "object"
       },
+      "Event": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "assignment",
+              "tool",
+              "verification",
+              "objection",
+              "revision",
+              "retry",
+              "fallback",
+              "completion",
+              "selection",
+              "decision"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "claim_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim Id"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "role": {
+            "enum": [
+              "supervisor",
+              "statements",
+              "disclosure",
+              "market",
+              "reviewer"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          }
+        },
+        "required": [
+          "role",
+          "action",
+          "detail"
+        ],
+        "title": "Event",
+        "type": "object"
+      },
       "ExposureIllustration": {
         "description": "One stock plus cash with zero cash volatility: portfolio volatility is weight times stock volatility.",
         "properties": {
@@ -558,11 +630,103 @@
         "title": "Extraction",
         "type": "string"
       },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "assertion": {
+            "title": "Assertion",
+            "type": "string"
+          },
+          "author": {
+            "enum": [
+              "statements",
+              "disclosure",
+              "market"
+            ],
+            "title": "Author",
+            "type": "string"
+          },
+          "calculation_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Calculation Ids",
+            "type": "array"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "comparison",
+              "bridge",
+              "cause",
+              "premise",
+              "market"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "rejects_premise": {
+            "default": false,
+            "title": "Rejects Premise",
+            "type": "boolean"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "task_id",
+          "author",
+          "kind",
+          "assertion",
+          "subject",
+          "metric",
+          "months",
+          "period_end",
+          "scope",
+          "evidence_ids"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
       "Health": {
         "additionalProperties": false,
         "properties": {
           "code": {
-            "default": "0.2.0",
+            "default": "0.3.0",
             "title": "Code",
             "type": "string"
           },
@@ -692,6 +856,397 @@
           "status"
         ],
         "title": "Interpretation",
+        "type": "object"
+      },
+      "Investigation": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Accepted Ids",
+            "type": "array"
+          },
+          "calculations": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MarginComparison"
+                },
+                {
+                  "$ref": "#/components/schemas/Bridge"
+                }
+              ]
+            },
+            "title": "Calculations",
+            "type": "object"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "contrary_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Contrary Ids",
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "graph_version": {
+            "default": "supervisor-1",
+            "title": "Graph Version",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "offline",
+              "scripted",
+              "live",
+              "fallback"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "objections": {
+            "items": {
+              "$ref": "#/components/schemas/Objection"
+            },
+            "title": "Objections",
+            "type": "array"
+          },
+          "request_version": {
+            "default": "investigation-1",
+            "title": "Request Version",
+            "type": "string"
+          },
+          "revisions": {
+            "items": {
+              "$ref": "#/components/schemas/Revision"
+            },
+            "title": "Revisions",
+            "type": "array"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            },
+            "title": "Tasks",
+            "type": "array"
+          },
+          "tool_version": {
+            "default": "filing-tools-1",
+            "title": "Tool Version",
+            "type": "string"
+          },
+          "unresolved": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unresolved",
+            "type": "array"
+          },
+          "verdicts": {
+            "items": {
+              "$ref": "#/components/schemas/Verdict"
+            },
+            "title": "Verdicts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mode",
+          "snapshot",
+          "tasks",
+          "claims",
+          "calculations",
+          "verdicts",
+          "accepted_ids",
+          "objections",
+          "revisions",
+          "sources",
+          "events",
+          "unresolved",
+          "contrary_ids",
+          "limitations"
+        ],
+        "title": "Investigation",
+        "type": "object"
+      },
+      "InvestigationRequest-Input": {
+        "additionalProperties": false,
+        "description": "Opt-in investigation with a shared ceiling across all specialists and retries.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "commentary": {
+            "default": "template",
+            "enum": [
+              "template",
+              "model"
+            ],
+            "title": "Commentary",
+            "type": "string"
+          },
+          "concurrency": {
+            "default": 3,
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "deadline_s": {
+            "default": 45,
+            "exclusiveMinimum": 0.0,
+            "maximum": 180.0,
+            "title": "Deadline S",
+            "type": "number"
+          },
+          "feedback": {
+            "default": true,
+            "title": "Feedback",
+            "type": "boolean"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "max_calls": {
+            "default": 24,
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_tools": {
+            "default": 24,
+            "maximum": 80.0,
+            "minimum": 0.0,
+            "title": "Max Tools",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "offline",
+            "enum": [
+              "offline",
+              "model"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyConfig"
+          },
+          "portfolio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portfolio_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio As Of"
+          },
+          "proposed_weight": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Weight"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "as_of"
+        ],
+        "title": "InvestigationRequest",
+        "type": "object"
+      },
+      "InvestigationRequest-Output": {
+        "additionalProperties": false,
+        "description": "Opt-in investigation with a shared ceiling across all specialists and retries.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "commentary": {
+            "default": "template",
+            "enum": [
+              "template",
+              "model"
+            ],
+            "title": "Commentary",
+            "type": "string"
+          },
+          "concurrency": {
+            "default": 3,
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "deadline_s": {
+            "default": 45,
+            "exclusiveMinimum": 0.0,
+            "maximum": 180.0,
+            "title": "Deadline S",
+            "type": "number"
+          },
+          "feedback": {
+            "default": true,
+            "title": "Feedback",
+            "type": "boolean"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "max_calls": {
+            "default": 24,
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_tools": {
+            "default": 24,
+            "maximum": 80.0,
+            "minimum": 0.0,
+            "title": "Max Tools",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "offline",
+            "enum": [
+              "offline",
+              "model"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyConfig"
+          },
+          "portfolio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portfolio_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio As Of"
+          },
+          "proposed_weight": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Weight"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "as_of"
+        ],
+        "title": "InvestigationRequest",
         "type": "object"
       },
       "Issuer": {
@@ -873,6 +1428,25 @@
           "passages"
         ],
         "title": "Narrative",
+        "type": "object"
+      },
+      "Objection": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "requirement": {
+            "title": "Requirement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "requirement"
+        ],
+        "title": "Objection",
         "type": "object"
       },
       "Operand": {
@@ -1254,6 +1828,32 @@
         "title": "ProviderFailure",
         "type": "string"
       },
+      "Revision": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "replacement_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replacement Id"
+          }
+        },
+        "required": [
+          "claim_id",
+          "replacement_id"
+        ],
+        "title": "Revision",
+        "type": "object"
+      },
       "RuleChange": {
         "additionalProperties": false,
         "properties": {
@@ -1394,10 +1994,21 @@
           "interpretation": {
             "$ref": "#/components/schemas/Interpretation"
           },
+          "investigation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Investigation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "kind": {
             "enum": [
               "analysis",
-              "counterfactual"
+              "counterfactual",
+              "investigation"
             ],
             "title": "Kind",
             "type": "string"
@@ -1440,7 +2051,15 @@
             ]
           },
           "request": {
-            "$ref": "#/components/schemas/AnalysisRequest-Output"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisRequest-Output"
+              },
+              {
+                "$ref": "#/components/schemas/InvestigationRequest-Output"
+              }
+            ],
+            "title": "Request"
           },
           "review_flags": {
             "items": {
@@ -1525,6 +2144,16 @@
           "trace_id": {
             "title": "Trace Id",
             "type": "string"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Usage"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1622,6 +2251,214 @@
           "max_position_weight"
         ],
         "title": "ScenarioRequest",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "cell",
+              "passage",
+              "market"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "kind",
+          "doc_id",
+          "locator",
+          "scope",
+          "text"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "Task": {
+        "additionalProperties": false,
+        "properties": {
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Depends On",
+            "type": "array"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "premise": {
+            "anyOf": [
+              {
+                "enum": [
+                  "up",
+                  "down",
+                  "flat"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise"
+          },
+          "purpose": {
+            "enum": [
+              "comparison",
+              "bridge",
+              "cause",
+              "premise",
+              "market"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "statements",
+              "disclosure",
+              "market"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "role",
+          "purpose",
+          "metric",
+          "months",
+          "period_end"
+        ],
+        "title": "Task",
+        "type": "object"
+      },
+      "Usage": {
+        "additionalProperties": false,
+        "properties": {
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          },
+          "provider_attempts": {
+            "title": "Provider Attempts",
+            "type": "integer"
+          },
+          "tool_calls": {
+            "title": "Tool Calls",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "provider_attempts",
+          "tool_calls"
+        ],
+        "title": "Usage",
+        "type": "object"
+      },
+      "Verdict": {
+        "additionalProperties": false,
+        "properties": {
+          "checked_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Checked Ids",
+            "type": "array"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "contradicted",
+              "insufficient"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "status",
+          "reason",
+          "checked_ids"
+        ],
+        "title": "Verdict",
         "type": "object"
       },
       "VolatilityEstimate": {
@@ -1726,7 +2563,7 @@
   "info": {
     "summary": "Research only. No endpoint can place an order.",
     "title": "QFin analyst API",
-    "version": "run-1"
+    "version": "0.3.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -1786,6 +2623,74 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/v1/investigations": {
+      "post": {
+        "operationId": "investigate_v1_investigations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvestigationRequest-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Investigate"
       }
     },
     "/v1/runs": {

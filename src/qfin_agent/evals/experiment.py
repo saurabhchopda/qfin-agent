@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from qfin_agent import __version__
+from qfin_agent.evals import FROZEN_VERSION
 from qfin_agent.evals.dataset import Dataset, FiledPassage, Label, Question, Split, file_sha256, supporting
 from qfin_agent.evals.slices import robustness_cases, structured_cases
 from qfin_agent.evals.synthesis import Reader, Response, graph_response, simple_response
@@ -112,7 +112,7 @@ class Experiment:
     def _run_id(self, method: str, answerer: str, period_filter: bool) -> str:
         models = [m.model_id.removeprefix("recorded:") for m in (self._embedder, self._reader)]
         corpus = file_sha256(self.data.folder / "manifest.json")
-        return "eval-" + digest([__version__, corpus, self.settings, models, method, answerer, period_filter])[:12]
+        return "eval-" + digest([FROZEN_VERSION, corpus, self.settings, models, method, answerer, period_filter])[:12]
 
 
 def indexed_text(passage: FiledPassage, index: str) -> str:
@@ -246,7 +246,7 @@ def evaluate(experiment: Experiment, split: Split) -> dict[str, Any]:
 
     summary = {
         "split": split,
-        "code": __version__,
+        "code": FROZEN_VERSION,
         "settings": experiment.settings.model_dump(),
         "label_provenance": key["provenance"],
         "systems": summarize(rows),

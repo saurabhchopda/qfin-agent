@@ -47,12 +47,47 @@ def _has(pattern: str, text: str) -> bool:
     return re.search(rf"\b(?:{pattern})\b", text) is not None
 
 
+def requested_direction(question: str, metric: Metric) -> str | None:
+    """Identify the predicate of a simple yes/no question about this specific margin.
+
+    If the wording adds a threshold, cause, second predicate or negation, a factual headline is
+    safer. Answering "yes" could otherwise attest to much more than the observed movement.
+    """
+    text = " ".join(question.casefold().split()).removesuffix("?")
+    if not re.match(r"^(?:did|is|are|was|were|has|have|had) ", text):
+        return None
+    subject = re.search(rf"\b(?:{_METRICS[metric]})\b ", text)
+    if not subject or _has(r"no|not|never|why|how|and|or|despite|because|without", text):
+        return None
+    predicate = text[subject.end() :]
+    directions = {
+        "improved": r"improved?|rise|risen|rose|increased?|grow|grown|grew|expand(?:ed)?|higher|up|go up",
+        "declined": r"declined?|fall|fallen|fell|decreased?|drop(?:ped)?|contract(?:ed)?|lower|down|go down",
+        "unchanged": r"(?:(?:stay(?:ed)?|remain(?:ed)?) )?(?:flat|unchanged|the same)",
+    }
+    # Only permit period qualifiers around the requested movement.
+    period = "|".join([*_PERIODS.values(), _YEAR_TO_DATE, r"year[- ]over[- ]year|yoy|(?:fy ?)?20\d\d"])
+    when = rf"(?:(?:in|during|over|for) )?(?:the )?(?:{period})(?: (?:of )?(?:fiscal (?:year )?)?20\d\d)?"
+    for direction, verbs in directions.items():
+        if re.fullmatch(rf"(?:{when} )?(?:also )?(?:{verbs})(?: {when})?", predicate):
+            return direction
+    return None
+
+
 def is_named(issuer: Issuer, question: str) -> bool:
     """Match a name or alias in any case, or the ticker in upper case."""
     names = [issuer.name, *issuer.aliases]
     if any(_has(re.escape(name.lower()), question.lower()) for name in names):
         return True
     return re.search(rf"(?<![A-Za-z]){re.escape(issuer.ticker)}(?![A-Za-z])", question) is not None
+
+
+def fiscal_quarters(text: str) -> set[int]:
+    ordinals = ["first", "second", "third", "fourth"]
+    found = {int(q) for q in re.findall(r"\bq([1-4])\b", text)}
+    for name in re.findall(r"\b(first|second|third|fourth)[- ]quarter\b", text):
+        found.add(ordinals.index(name) + 1)
+    return found
 
 
 def interpret(question: str, issuers: Sequence[Issuer], issuer_id: str | None = None) -> Interpretation:
@@ -100,7 +135,16 @@ def interpret(question: str, issuers: Sequence[Issuer], issuer_id: str | None = 
     text_without_ytd = re.sub(_YEAR_TO_DATE, " ", text)
     spans = [months for months, pattern in _PERIODS.items() if _has(pattern, text_without_ytd)]
     year_to_date = _has(_YEAR_TO_DATE, text)
-    quarter = re.search(r"\bq([1-4])\b", text)
+    quarters = fiscal_quarters(text)
+    if len(quarters) > 1:
+        return Interpretation(
+            status="clarify",
+            issuer=issuer,
+            metric=metrics[0],
+            message="Which fiscal quarter do you mean?",
+            options=[f"Q{i}" for i in sorted(quarters)],
+        )
+    quarter = next(iter(quarters), None)
     # "Q3 of fiscal year 2023" is a quarter, not a year.
     if quarter and 12 in spans:
         spans.remove(12)
@@ -120,6 +164,6 @@ def interpret(question: str, issuers: Sequence[Issuer], issuer_id: str | None = 
         months=spans[0] if spans else None,
         year_to_date=year_to_date,
         fiscal_year=int(year.group(1)) if year else None,
-        fiscal_quarter=int(quarter.group(1)) if quarter else None,
+        fiscal_quarter=quarter,
         wants_explanation=_has(_EXPLAIN, text),
     )
