@@ -1,0 +1,2 @@
+scope,currency,scale,months,period_end,net_sales,gross_margin,operating_expenses,operating_income
+consolidated,USD,1000000,3,2025-06-30,250,,,25

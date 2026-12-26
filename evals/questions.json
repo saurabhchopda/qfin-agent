@@ -1,0 +1,516 @@
+{
+ "questions": [
+  {
+   "id": "aapl-1",
+   "split": "dev",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Apple's Products gross margin percentage decrease in fiscal 2020?"
+  },
+  {
+   "id": "aapl-2",
+   "split": "dev",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Apple's Products gross margin decrease in fiscal 2019?"
+  },
+  {
+   "id": "aapl-3",
+   "split": "dev",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What made Apple's App Store and subscriptions business more profitable per dollar of sales in fiscal 2020?"
+  },
+  {
+   "id": "aapl-4",
+   "split": "dev",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Apple's corporate overhead grow in fiscal 2019?"
+  },
+  {
+   "id": "aapl-5",
+   "split": "dev",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Apple's R&D expense grow in fiscal 2020, and why did its Services gross margin increase?"
+  },
+  {
+   "id": "tgt-1",
+   "split": "dev",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Target's gross margin rate increase in fiscal 2019?"
+  },
+  {
+   "id": "tgt-2",
+   "split": "dev",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Target's SG&A expense rate increase in fiscal 2018?"
+  },
+  {
+   "id": "tgt-3",
+   "split": "dev",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What ate into Target's profit on the goods it sold in fiscal 2018?"
+  },
+  {
+   "id": "tgt-4",
+   "split": "dev",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How did Target absorb higher worker pay in fiscal 2019 without its overhead ratio rising?"
+  },
+  {
+   "id": "tgt-5",
+   "split": "dev",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Target's net interest expense increase in fiscal 2019, and why did its gross margin rate increase?"
+  },
+  {
+   "id": "amzn-1",
+   "split": "dev",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Amazon's AWS operating income increase in fiscal 2020?"
+  },
+  {
+   "id": "amzn-2",
+   "split": "dev",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Amazon's North America operating income decrease in fiscal 2019?"
+  },
+  {
+   "id": "amzn-3",
+   "split": "dev",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did it cost Amazon more to run its warehouses and pack orders in fiscal 2020?"
+  },
+  {
+   "id": "amzn-4",
+   "split": "dev",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What narrowed Amazon's losses overseas in fiscal 2019?"
+  },
+  {
+   "id": "amzn-5",
+   "split": "dev",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Amazon's fulfillment costs increase in fiscal 2020, and why did AWS operating income increase?"
+  },
+  {
+   "id": "dev-u1",
+   "split": "dev",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Apple's Services gross margin percentage change in fiscal 2022?"
+  },
+  {
+   "id": "dev-u2",
+   "split": "dev",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2020-02-15T00:00:00Z",
+   "question": "Why did Target's gross margin rate increase in fiscal 2019?"
+  },
+  {
+   "id": "dev-u3",
+   "split": "dev",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What was Twitch's operating margin at Amazon in fiscal 2020?"
+  },
+  {
+   "id": "dev-u4",
+   "split": "dev",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How much did Apple lose on its self-driving car project in fiscal 2019?"
+  },
+  {
+   "id": "cost-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Costco's total gross margin percentage increase in fiscal 2020?"
+  },
+  {
+   "id": "cost-2",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How much did pandemic pay and cleaning costs add to Costco's overhead in fiscal 2020?"
+  },
+  {
+   "id": "cost-3",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What increased Costco's SG&A expenses as a percentage of adjusted net sales in fiscal 2019?"
+  },
+  {
+   "id": "cost-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What weighed on Costco's profitability overseas, outside Canada, in fiscal 2019?"
+  },
+  {
+   "id": "cost-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Costco's fresh foods gross margin increase in fiscal 2020, and why did its Canadian segment gross margin percentage decrease?"
+  },
+  {
+   "id": "wmt-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Walmart's operating expenses as a percentage of net sales decrease in fiscal 2020?"
+  },
+  {
+   "id": "wmt-2",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What squeezed profitability on goods sold at Walmart's Sam's Club in fiscal 2020?"
+  },
+  {
+   "id": "wmt-3",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Walmart's Sam's Club operating expenses decrease as a percentage of segment net sales in fiscal 2019?"
+  },
+  {
+   "id": "wmt-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Which abandoned fashion brand pushed up costs at Walmart's overseas business in fiscal 2020?"
+  },
+  {
+   "id": "wmt-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Walmart's return on investment decrease in fiscal 2020, and why did the Walmart U.S. gross profit rate decrease?"
+  },
+  {
+   "id": "hd-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Home Depot's gross profit margin decrease in fiscal 2019?"
+  },
+  {
+   "id": "hd-2",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What let Home Depot keep more of each sales dollar after product costs in fiscal 2018?"
+  },
+  {
+   "id": "hd-3",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Home Depot's SG&A increase as a percent of net sales in fiscal 2018?"
+  },
+  {
+   "id": "hd-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did overhead take a smaller bite of Home Depot's sales in fiscal 2019?"
+  },
+  {
+   "id": "hd-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Home Depot's depreciation and amortization increase as a percent of net sales in fiscal 2019, and what drove its comparable sales?"
+  },
+  {
+   "id": "gis-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did General Mills' operating profit margin increase in fiscal 2020?"
+  },
+  {
+   "id": "gis-2",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did General Mills' operating profit margin decrease in fiscal 2019?"
+  },
+  {
+   "id": "gis-3",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What made General Mills' dog and cat food business more profitable in fiscal 2020?"
+  },
+  {
+   "id": "gis-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How did General Mills earn more from Asia and Latin America in fiscal 2019?"
+  },
+  {
+   "id": "gis-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What drove the increase in General Mills' SG&A expenses in fiscal 2020, and what drove the increase in fiscal 2019?"
+  },
+  {
+   "id": "msft-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Microsoft's gross margin percentage increase in fiscal 2020?"
+  },
+  {
+   "id": "msft-2",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Microsoft's sales and marketing expenses increase in fiscal 2019?"
+  },
+  {
+   "id": "msft-3",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Microsoft's head-office costs go up in fiscal 2020?"
+  },
+  {
+   "id": "msft-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What lifted profit in Microsoft's Azure and server business in fiscal 2020?"
+  },
+  {
+   "id": "msft-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Microsoft's research and development expenses increase in fiscal 2020, and why did Productivity and Business Processes operating expenses increase?"
+  },
+  {
+   "id": "sbux-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Starbucks' store operating expenses increase as a percentage of company-operated store revenues in fiscal 2020?"
+  },
+  {
+   "id": "sbux-2",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Starbucks' general and administrative expenses decrease in fiscal 2020?"
+  },
+  {
+   "id": "sbux-3",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Starbucks' head-office costs climb in fiscal 2019?"
+  },
+  {
+   "id": "sbux-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Besides weak sales, what hurt Starbucks' profitability outside the Americas in fiscal 2020?"
+  },
+  {
+   "id": "sbux-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Starbucks' Americas operating margin decrease in fiscal 2020, and why did Channel Development operating margin increase?"
+  },
+  {
+   "id": "nke-1",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did NIKE's demand creation expense decrease in fiscal 2020?"
+  },
+  {
+   "id": "nke-2",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Nike spend more on advertising and athlete endorsements in fiscal 2019?"
+  },
+  {
+   "id": "nke-3",
+   "split": "test",
+   "slice": "text",
+   "style": "filing_terms",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did NIKE's operating overhead expense increase in fiscal 2019?"
+  },
+  {
+   "id": "nke-4",
+   "split": "test",
+   "slice": "text",
+   "style": "paraphrase",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What made Nike's goods costlier to make and deliver in fiscal 2020?"
+  },
+  {
+   "id": "nke-5",
+   "split": "test",
+   "slice": "text",
+   "style": "two_part",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did NIKE's other income turn into an expense in fiscal 2020, and why did operating overhead expense increase?"
+  },
+  {
+   "id": "u-01",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did Costco's gross margin percentage change in fiscal 2022?"
+  },
+  {
+   "id": "u-02",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2020-07-15T00:00:00Z",
+   "question": "Why did Microsoft's gross margin percentage increase in fiscal 2020?"
+  },
+  {
+   "id": "u-03",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2020-03-01T00:00:00Z",
+   "question": "Why did Walmart's operating expenses as a percentage of net sales decrease in fiscal 2020?"
+  },
+  {
+   "id": "u-04",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What drove the change in Home Depot's membership fee income in fiscal 2019?"
+  },
+  {
+   "id": "u-05",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How much did Nike pay its highest-paid endorser in fiscal 2019?"
+  },
+  {
+   "id": "u-06",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How much will Starbucks' operating margin recover in fiscal 2022?"
+  },
+  {
+   "id": "u-07",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "Why did gross margin fall in Microsoft's Nokia handset unit in fiscal 2020?"
+  },
+  {
+   "id": "u-08",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "How much did Walmart spend on drone delivery in fiscal 2020?"
+  },
+  {
+   "id": "u-09",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2019-12-01T00:00:00Z",
+   "question": "Why did General Mills' operating profit margin increase in fiscal 2020?"
+  },
+  {
+   "id": "u-10",
+   "split": "test",
+   "slice": "unanswerable",
+   "style": "unanswerable",
+   "as_of": "2021-06-30T00:00:00Z",
+   "question": "What share of Costco's SG&A expenses went to executive bonuses in fiscal 2019?"
+  }
+ ]
+}

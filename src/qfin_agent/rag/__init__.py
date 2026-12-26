@@ -1,7 +1,5 @@
-"""RAG pipeline modules."""
+"""Evidence retrieval."""
 
-from qfin_agent.rag.embeddings import build_embeddings
-from qfin_agent.rag.ingest import ingest_news_documents
-from qfin_agent.rag.retriever import NewsRetriever
+from qfin_agent.rag.retriever import BM25, Passage, PassageRetriever, RetrievalMethod
 
-__all__ = ["build_embeddings", "ingest_news_documents", "NewsRetriever"]
+__all__ = ["BM25", "Passage", "PassageRetriever", "RetrievalMethod"]

@@ -1,0 +1,28 @@
+{
+  "note": "Milliseconds per held-out question, one at a time, models on the CPU. API cost: none.",
+  "questions": 45,
+  "environment": "aarch64, 2 CPUs, Python 3.12.3",
+  "index_seconds": 87.5,
+  "ms": {
+    "retrieve_lexical": {
+      "median": 0.76,
+      "p95": 1.03
+    },
+    "retrieve_dense": {
+      "median": 17.2,
+      "p95": 23.79
+    },
+    "retrieve_hybrid": {
+      "median": 18.21,
+      "p95": 22.43
+    },
+    "answer_simple": {
+      "median": 679.3,
+      "p95": 1221.87
+    },
+    "answer_graph": {
+      "median": 722.94,
+      "p95": 1321.12
+    }
+  }
+}

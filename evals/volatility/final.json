@@ -1,0 +1,476 @@
+{
+  "period": [
+    "2015-01-01",
+    "2018-12-31"
+  ],
+  "config": {
+    "alpha": 0.001,
+    "window": 2016,
+    "features": [
+      "ratio_5",
+      "ratio_22",
+      "ratio_66",
+      "range_5",
+      "range_22",
+      "down_5"
+    ]
+  },
+  "results": [
+    {
+      "series": "sp500",
+      "origins": 1001,
+      "first_origin": "2015-01-02",
+      "last_origin": "2018-12-21",
+      "mae": {
+        "ridge": 3.8188,
+        "persistence": 4.934,
+        "ewma": 4.5469,
+        "ewma_scaled": 4.257
+      },
+      "bias": {
+        "ridge": -0.9688,
+        "persistence": -0.1214,
+        "ewma": 0.7875,
+        "ewma_scaled": -0.9902
+      },
+      "ridge_minus_baseline": {
+        "persistence": {
+          "mean_difference": -1.1151,
+          "interval_95": [
+            -1.4435,
+            -0.7841
+          ],
+          "ridge_better_on": "643/1001",
+          "non_overlapping": [
+            {
+              "origins": 201,
+              "mean_difference": -0.9913
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.8565
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.0978
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.1688
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.4619
+            }
+          ]
+        },
+        "ewma": {
+          "mean_difference": -0.7281,
+          "interval_95": [
+            -1.177,
+            -0.3173
+          ],
+          "ridge_better_on": "558/1001",
+          "non_overlapping": [
+            {
+              "origins": 201,
+              "mean_difference": -0.774
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.7038
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.7521
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.7272
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.683
+            }
+          ]
+        },
+        "ewma_scaled": {
+          "mean_difference": -0.4382,
+          "interval_95": [
+            -0.7582,
+            -0.1464
+          ],
+          "ridge_better_on": "552/1001",
+          "non_overlapping": [
+            {
+              "origins": 201,
+              "mean_difference": -0.5156
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.3616
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.4558
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.4397
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.4177
+            }
+          ]
+        }
+      },
+      "by_year": {
+        "2015": {
+          "origins": 252,
+          "mae": {
+            "ridge": 4.227,
+            "persistence": 5.756,
+            "ewma": 5.011,
+            "ewma_scaled": 4.803
+          }
+        },
+        "2016": {
+          "origins": 252,
+          "mae": {
+            "ridge": 3.336,
+            "persistence": 4.674,
+            "ewma": 4.799,
+            "ewma_scaled": 4.258
+          }
+        },
+        "2017": {
+          "origins": 251,
+          "mae": {
+            "ridge": 2.391,
+            "persistence": 3.272,
+            "ewma": 2.813,
+            "ewma_scaled": 2.578
+          }
+        },
+        "2018": {
+          "origins": 246,
+          "mae": {
+            "ridge": 5.353,
+            "persistence": 6.055,
+            "ewma": 5.583,
+            "ewma_scaled": 5.41
+          }
+        }
+      },
+      "by_realized_volatility": {
+        "lowest third": {
+          "origins": 334,
+          "mae": {
+            "ridge": 2.29,
+            "persistence": 3.315,
+            "ewma": 4.216,
+            "ewma_scaled": 3.024
+          }
+        },
+        "middle third": {
+          "origins": 333,
+          "mae": {
+            "ridge": 2.695,
+            "persistence": 3.779,
+            "ewma": 3.097,
+            "ewma_scaled": 2.763
+          }
+        },
+        "upper third to 95%": {
+          "origins": 283,
+          "mae": {
+            "ridge": 4.536,
+            "persistence": 6.046,
+            "ewma": 4.29,
+            "ewma_scaled": 4.635
+          }
+        },
+        "top 5%": {
+          "origins": 51,
+          "mae": {
+            "ridge": 17.188,
+            "persistence": 16.906,
+            "ewma": 17.611,
+            "ewma_scaled": 19.988
+          }
+        }
+      },
+      "largest_ridge_misses": [
+        {
+          "origin": "2015-08-19",
+          "realized": 49.0,
+          "ridge": 10.3,
+          "persistence": 7.8,
+          "ewma": 10.4,
+          "ewma_scaled": 9.0
+        },
+        {
+          "origin": "2018-02-01",
+          "realized": 44.9,
+          "ridge": 7.6,
+          "persistence": 12.4,
+          "ewma": 8.9,
+          "ewma_scaled": 7.4
+        },
+        {
+          "origin": "2015-08-20",
+          "realized": 49.7,
+          "ridge": 13.4,
+          "persistence": 17.0,
+          "ewma": 13.1,
+          "ewma_scaled": 11.3
+        },
+        {
+          "origin": "2018-02-02",
+          "realized": 43.5,
+          "ridge": 10.4,
+          "persistence": 17.8,
+          "ewma": 12.0,
+          "ewma_scaled": 10.1
+        },
+        {
+          "origin": "2015-08-18",
+          "realized": 41.2,
+          "ridge": 11.1,
+          "persistence": 5.1,
+          "ewma": 10.1,
+          "ewma_scaled": 8.8
+        }
+      ]
+    },
+    {
+      "series": "nasdaq",
+      "origins": 1001,
+      "first_origin": "2015-01-02",
+      "last_origin": "2018-12-21",
+      "mae": {
+        "ridge": 4.7023,
+        "persistence": 5.9445,
+        "ewma": 5.2625,
+        "ewma_scaled": 4.9372
+      },
+      "bias": {
+        "ridge": -0.796,
+        "persistence": -0.1485,
+        "ewma": 0.7706,
+        "ewma_scaled": -1.1725
+      },
+      "ridge_minus_baseline": {
+        "persistence": {
+          "mean_difference": -1.2422,
+          "interval_95": [
+            -1.5954,
+            -0.8819
+          ],
+          "ridge_better_on": "651/1001",
+          "non_overlapping": [
+            {
+              "origins": 201,
+              "mean_difference": -1.2545
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.0917
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.1695
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.089
+            },
+            {
+              "origins": 200,
+              "mean_difference": -1.6063
+            }
+          ]
+        },
+        "ewma": {
+          "mean_difference": -0.5602,
+          "interval_95": [
+            -1.0224,
+            -0.134
+          ],
+          "ridge_better_on": "569/1001",
+          "non_overlapping": [
+            {
+              "origins": 201,
+              "mean_difference": -0.6731
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.5325
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.4966
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.5071
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.5911
+            }
+          ]
+        },
+        "ewma_scaled": {
+          "mean_difference": -0.2349,
+          "interval_95": [
+            -0.5585,
+            0.0563
+          ],
+          "ridge_better_on": "552/1001",
+          "non_overlapping": [
+            {
+              "origins": 201,
+              "mean_difference": -0.435
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.2165
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.1061
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.17
+            },
+            {
+              "origins": 200,
+              "mean_difference": -0.2458
+            }
+          ]
+        }
+      },
+      "by_year": {
+        "2015": {
+          "origins": 252,
+          "mae": {
+            "ridge": 4.939,
+            "persistence": 6.518,
+            "ewma": 5.362,
+            "ewma_scaled": 5.189
+          }
+        },
+        "2016": {
+          "origins": 252,
+          "mae": {
+            "ridge": 4.161,
+            "persistence": 5.609,
+            "ewma": 5.367,
+            "ewma_scaled": 4.867
+          }
+        },
+        "2017": {
+          "origins": 251,
+          "mae": {
+            "ridge": 3.401,
+            "persistence": 4.516,
+            "ewma": 3.814,
+            "ewma_scaled": 3.445
+          }
+        },
+        "2018": {
+          "origins": 246,
+          "mae": {
+            "ridge": 6.342,
+            "persistence": 7.158,
+            "ewma": 6.531,
+            "ewma_scaled": 6.274
+          }
+        }
+      },
+      "by_realized_volatility": {
+        "lowest third": {
+          "origins": 334,
+          "mae": {
+            "ridge": 3.302,
+            "persistence": 4.262,
+            "ewma": 5.278,
+            "ewma_scaled": 3.766
+          }
+        },
+        "middle third": {
+          "origins": 333,
+          "mae": {
+            "ridge": 3.078,
+            "persistence": 4.638,
+            "ewma": 3.194,
+            "ewma_scaled": 2.882
+          }
+        },
+        "upper third to 95%": {
+          "origins": 283,
+          "mae": {
+            "ridge": 5.532,
+            "persistence": 7.389,
+            "ewma": 5.172,
+            "ewma_scaled": 5.686
+          }
+        },
+        "top 5%": {
+          "origins": 51,
+          "mae": {
+            "ridge": 19.875,
+            "persistence": 17.48,
+            "ewma": 19.166,
+            "ewma_scaled": 21.874
+          }
+        }
+      },
+      "largest_ridge_misses": [
+        {
+          "origin": "2015-08-19",
+          "realized": 52.0,
+          "ridge": 13.3,
+          "persistence": 9.8,
+          "ewma": 12.6,
+          "ewma_scaled": 11.1
+        },
+        {
+          "origin": "2018-02-01",
+          "realized": 44.8,
+          "ridge": 10.2,
+          "persistence": 11.8,
+          "ewma": 10.3,
+          "ewma_scaled": 8.9
+        },
+        {
+          "origin": "2015-08-20",
+          "realized": 50.8,
+          "ridge": 17.1,
+          "persistence": 22.5,
+          "ewma": 16.6,
+          "ewma_scaled": 14.6
+        },
+        {
+          "origin": "2016-06-23",
+          "realized": 40.9,
+          "ridge": 9.1,
+          "persistence": 14.2,
+          "ewma": 12.2,
+          "ewma_scaled": 10.6
+        },
+        {
+          "origin": "2018-02-02",
+          "realized": 43.7,
+          "ridge": 13.0,
+          "persistence": 16.0,
+          "ewma": 12.6,
+          "ewma_scaled": 10.8
+        }
+      ]
+    }
+  ]
+}

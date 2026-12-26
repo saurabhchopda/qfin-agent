@@ -1,0 +1,26 @@
+{
+  "doc_id": "LARKFIELD-2025Q2-v2",
+  "family_id": "LARKFIELD-10-Q-2025Q2",
+  "revision": 2,
+  "corrects": "LARKFIELD-2025Q2-v1",
+  "form": "10-Q/A (fictional)",
+  "title": "Larkfield Instruments quarterly report, Q2 2025, Amendment 1",
+  "fiscal_year": 2025,
+  "fiscal_quarter": 2,
+  "period_end": "2025-06-30",
+  "published_at": "2025-07-30T20:20:00Z",
+  "available_at": "2025-07-30T20:22:00Z",
+  "passages": [
+    {
+      "section": "Operating margin",
+      "scope": "consolidated",
+      "page": null,
+      "text": "Consolidated operating margin decreased to 9.0% in the second quarter of 2025 from 12.0% a year earlier, primarily due to launch costs for the L2 sensor line and a warranty accrual omitted from the original report."
+    }
+  ],
+  "issuer": "LARKFIELD",
+  "availability_basis": "fictional",
+  "availability_note": "Fictional timeline written for this demonstration.",
+  "extraction": "fictional",
+  "statement": "larkfield-2025q2-amended.csv"
+}

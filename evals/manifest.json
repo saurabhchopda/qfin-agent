@@ -1,0 +1,27 @@
+{
+  "note": "Frozen before tuning. The loader refuses to run if a file changes.",
+  "sha256": {
+    "corpus.jsonl": "839fd73c6f4a17e519fc5faeff5d04bbc07c0649261fe94c7e13da619d272c67",
+    "filings.json": "35b55ada0ce4c77345acdc2b229fec4c86ae29225199db6f1502fe72f9bfedc3",
+    "questions.json": "6ae439f4a7a38c301a31a4819bc3be58f567d0a1b99a6c05de7c8a759e73114c",
+    "labels.json": "35b1de884925063ca79beab72ace9ecbacf5f2f3180aff02e0ac4be3852c60fe",
+    "structured.json": "8220c9ad5b10e5c63bd3dd5153b4c4703ebb615de720d36664665d35b5acacbd",
+    "robustness.json": "9bbec6cf131d44be617fcc4c0f49786d338bf601ee9c9a410aab1ab28ca63ee2"
+  },
+  "split": {
+    "dev": [
+      "AAPL",
+      "TGT",
+      "AMZN"
+    ],
+    "test": [
+      "COST",
+      "WMT",
+      "HD",
+      "GIS",
+      "MSFT",
+      "SBUX",
+      "NKE"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "period": [
+    "2007-01-01",
+    "2014-12-31"
+  ],
+  "ridge_mae": 5.2045,
+  "trials": [
+    {
+      "max_leaf_nodes": 4,
+      "learning_rate": 0.03,
+      "mae": 5.2901
+    },
+    {
+      "max_leaf_nodes": 4,
+      "learning_rate": 0.1,
+      "mae": 5.2771
+    },
+    {
+      "max_leaf_nodes": 8,
+      "learning_rate": 0.03,
+      "mae": 5.2759
+    },
+    {
+      "max_leaf_nodes": 8,
+      "learning_rate": 0.1,
+      "mae": 5.3631
+    },
+    {
+      "max_leaf_nodes": 16,
+      "learning_rate": 0.03,
+      "mae": 5.2972
+    },
+    {
+      "max_leaf_nodes": 16,
+      "learning_rate": 0.1,
+      "mae": 5.4414
+    }
+  ],
+  "best": {
+    "max_leaf_nodes": 8,
+    "learning_rate": 0.03,
+    "mae": 5.2759
+  },
+  "improvement_over_ridge": -0.0714,
+  "required": 0.1,
+  "decision": "not shipped"
+}

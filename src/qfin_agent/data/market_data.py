@@ -1,59 +1,53 @@
-"""Market data access layer backed by yfinance."""
+"""Live daily prices from yfinance."""
 
 from __future__ import annotations
 
 import asyncio
+from datetime import UTC, datetime
 
 import pandas as pd
 import structlog
-import yfinance as yf
 
+from qfin_agent.data.sessions import session_close, validate_daily_bars
 from qfin_agent.models.schemas import MarketDataRequest, OHLCVBar
 
 logger = structlog.get_logger(__name__)
 
 
 class MarketDataClient:
-    """Wrapper around yfinance to fetch OHLCV bars."""
+    """Fetch split-adjusted prices with cash dividends reported separately."""
 
-    async def fetch_ohlcv(self, request: MarketDataRequest) -> list[OHLCVBar]:
-        """Fetch OHLCV bars for a ticker asynchronously.
-
-        Args:
-            request: Market data request.
-
-        Returns:
-            Historical OHLCV bars sorted by timestamp.
-        """
-
-        logger.info(
-            "fetching_ohlcv",
-            ticker=request.ticker,
-            period=request.period,
-            interval=request.interval,
-        )
-        df = await asyncio.to_thread(self._download_history, request)
-        if df.empty:
-            return []
-
-        bars: list[OHLCVBar] = []
-        for ts, row in df.iterrows():
-            bars.append(
-                OHLCVBar(
-                    timestamp=pd.Timestamp(ts).to_pydatetime(),
-                    open=float(row["Open"]),
-                    high=float(row["High"]),
-                    low=float(row["Low"]),
-                    close=float(row["Close"]),
-                    volume=float(row["Volume"]),
-                )
-            )
-        return bars
+    async def fetch_ohlcv(self, request: MarketDataRequest, *, now: datetime | None = None) -> list[OHLCVBar]:
+        """Return validated, completed sessions, oldest first."""
+        frame = await asyncio.to_thread(self._download, request)
+        return bars_from_frame(frame, now or datetime.now(UTC))
 
     @staticmethod
-    def _download_history(request: MarketDataRequest) -> pd.DataFrame:
-        ticker = yf.Ticker(request.ticker)
-        history = ticker.history(period=request.period, interval=request.interval, auto_adjust=False)
-        if isinstance(history.columns, pd.MultiIndex):
-            history.columns = [col[0] for col in history.columns]
-        return history.dropna()
+    def _download(request: MarketDataRequest) -> pd.DataFrame:
+        import yfinance as yf
+
+        return yf.Ticker(request.ticker).history(
+            period=request.period, interval=request.interval, auto_adjust=False, actions=True, timeout=15
+        )
+
+
+def bars_from_frame(frame: pd.DataFrame, now: datetime) -> list[OHLCVBar]:
+    """Convert a vendor frame. Today's unfinished session is dropped; any other bad row raises."""
+    bars = [
+        OHLCVBar(
+            timestamp=pd.Timestamp(str(stamp)).to_pydatetime(),
+            open=row["Open"],
+            high=row["High"],
+            low=row["Low"],
+            close=row["Close"],
+            volume=row["Volume"],
+            dividend=row.get("Dividends", 0.0),
+            split_ratio=row.get("Stock Splits", 0.0) or 1.0,
+        )
+        for stamp, row in frame.iterrows()
+    ]
+    if bars and session_close(bars[-1]) > now:
+        logger.info("dropped_incomplete_session", session=str(bars[-1].timestamp.date()))
+        bars.pop()
+    validate_daily_bars(bars, as_of=now)
+    return bars

@@ -1,0 +1,296 @@
+{
+  "source": "eloukas/edgar-corpus",
+  "license": "Apache-2.0",
+  "revision": "7e90f0f342569b35213445f809cfaf3b91f9964f",
+  "metadata_source": "data.sec.gov submissions API",
+  "filings": [
+    {
+      "doc_id": "AAPL-FY2020",
+      "issuer": "AAPL",
+      "name": "Apple Inc.",
+      "cik": "320193",
+      "fiscal_year": 2020,
+      "period_end": "2020-09-26",
+      "accession": "0000320193-20-000096",
+      "accepted_at": "2020-10-29T22:06:25Z",
+      "source_file": "320193_2020.htm",
+      "item7_sha256": "8ed6cba189f7eebde358ce8cbc9fb841c44e3e60f03cd237b11f0586c1e52bdc"
+    },
+    {
+      "doc_id": "AAPL-FY2019",
+      "issuer": "AAPL",
+      "name": "Apple Inc.",
+      "cik": "320193",
+      "fiscal_year": 2019,
+      "period_end": "2019-09-28",
+      "accession": "0000320193-19-000119",
+      "accepted_at": "2019-10-30T22:12:36Z",
+      "source_file": "320193_2019.htm",
+      "item7_sha256": "3fe9629ed5acd385f9a830e66614075cff5d3c0d67d68a4350faf3ec4a0ed61f"
+    },
+    {
+      "doc_id": "TGT-FY2019",
+      "issuer": "TGT",
+      "name": "TARGET CORP",
+      "cik": "27419",
+      "fiscal_year": 2019,
+      "period_end": "2020-02-01",
+      "accession": "0000027419-20-000008",
+      "accepted_at": "2020-03-11T20:14:26Z",
+      "source_file": "27419_2020.htm",
+      "item7_sha256": "097e48fc3fa9367be406c7fb343ba5cb451f13dc482ef75c16af9f89cff761b2"
+    },
+    {
+      "doc_id": "TGT-FY2018",
+      "issuer": "TGT",
+      "name": "TARGET CORP",
+      "cik": "27419",
+      "fiscal_year": 2018,
+      "period_end": "2019-02-02",
+      "accession": "0000027419-19-000006",
+      "accepted_at": "2019-03-13T20:27:49Z",
+      "source_file": "27419_2019.htm",
+      "item7_sha256": "cf9d973427bca94e8e61d1a44572cd7fdd09f9fe14b27d52d9f3be921a0ca7bb"
+    },
+    {
+      "doc_id": "AMZN-FY2020",
+      "issuer": "AMZN",
+      "name": "AMAZON COM INC",
+      "cik": "1018724",
+      "fiscal_year": 2020,
+      "period_end": "2020-12-31",
+      "accession": "0001018724-21-000004",
+      "accepted_at": "2021-02-03T00:44:10Z",
+      "source_file": "1018724_2020.htm",
+      "item7_sha256": "56f7e6dc3192a70b7d2e6469ad283e4f27a08836e00d104aaff6ab4d41d819db"
+    },
+    {
+      "doc_id": "AMZN-FY2019",
+      "issuer": "AMZN",
+      "name": "AMAZON COM INC",
+      "cik": "1018724",
+      "fiscal_year": 2019,
+      "period_end": "2019-12-31",
+      "accession": "0001018724-20-000004",
+      "accepted_at": "2020-01-31T01:46:13Z",
+      "source_file": "1018724_2019.htm",
+      "item7_sha256": "4e85247b49643ebb5d1b2bb476ce4e803520179e0fbb5c5ec1359cb7631e900d"
+    },
+    {
+      "doc_id": "COST-FY2020",
+      "issuer": "COST",
+      "name": "COSTCO WHOLESALE CORP /NEW",
+      "cik": "909832",
+      "fiscal_year": 2020,
+      "period_end": "2020-08-30",
+      "accession": "0000909832-20-000017",
+      "accepted_at": "2020-10-06T23:07:39Z",
+      "source_file": "909832_2020.htm",
+      "item7_sha256": "4e78f1cafcfb20c4716b811b3364d1970d6500e1993f9ae466e3104fd1e4efb4"
+    },
+    {
+      "doc_id": "COST-FY2019",
+      "issuer": "COST",
+      "name": "COSTCO WHOLESALE CORP /NEW",
+      "cik": "909832",
+      "fiscal_year": 2019,
+      "period_end": "2019-09-01",
+      "accession": "0000909832-19-000019",
+      "accepted_at": "2019-10-10T22:06:12Z",
+      "source_file": "909832_2019.htm",
+      "item7_sha256": "befd3aa9be0e9704070c81d9b8feb77c95c863038328a400cb94db44ec3b66cd"
+    },
+    {
+      "doc_id": "WMT-FY2020",
+      "issuer": "WMT",
+      "name": "Walmart Inc.",
+      "cik": "104169",
+      "fiscal_year": 2020,
+      "period_end": "2020-01-31",
+      "accession": "0000104169-20-000011",
+      "accepted_at": "2020-03-20T20:51:02Z",
+      "source_file": "104169_2020.htm",
+      "item7_sha256": "6dba5bdc182e68d1ee7947aab657897c72e9fa0e38860a5a4fb5662e9a9999a1"
+    },
+    {
+      "doc_id": "WMT-FY2019",
+      "issuer": "WMT",
+      "name": "Walmart Inc.",
+      "cik": "104169",
+      "fiscal_year": 2019,
+      "period_end": "2019-01-31",
+      "accession": "0000104169-19-000016",
+      "accepted_at": "2019-03-28T20:56:37Z",
+      "source_file": "104169_2019.htm",
+      "item7_sha256": "c0f812a9cdb1061b83ff08845775f0eb82850e1eb03856b99abcf6eacd47aa89"
+    },
+    {
+      "doc_id": "HD-FY2019",
+      "issuer": "HD",
+      "name": "HOME DEPOT, INC.",
+      "cik": "354950",
+      "fiscal_year": 2019,
+      "period_end": "2020-02-02",
+      "accession": "0000354950-20-000015",
+      "accepted_at": "2020-03-25T20:41:53Z",
+      "source_file": "354950_2020.htm",
+      "item7_sha256": "dea2cae02d9d10fb97dda273b81163d0325274f357e34cb4ce61289d75e0425d"
+    },
+    {
+      "doc_id": "HD-FY2018",
+      "issuer": "HD",
+      "name": "HOME DEPOT, INC.",
+      "cik": "354950",
+      "fiscal_year": 2018,
+      "period_end": "2019-02-03",
+      "accession": "0000354950-19-000010",
+      "accepted_at": "2019-03-28T20:42:29Z",
+      "source_file": "354950_2019.htm",
+      "item7_sha256": "73c2504d7403a894a1efa6aa2085a37142b744db688bd854e75bc5ec39ccba80"
+    },
+    {
+      "doc_id": "GIS-FY2020",
+      "issuer": "GIS",
+      "name": "GENERAL MILLS INC",
+      "cik": "40704",
+      "fiscal_year": 2020,
+      "period_end": "2020-05-31",
+      "accession": "0001193125-20-186469",
+      "accepted_at": "2020-07-02T17:50:10Z",
+      "source_file": "40704_2020.htm",
+      "item7_sha256": "bc971a6a7365489d5a72c60d05f231b37752280e5200f4df1c41a70f14f63a38"
+    },
+    {
+      "doc_id": "GIS-FY2019",
+      "issuer": "GIS",
+      "name": "GENERAL MILLS INC",
+      "cik": "40704",
+      "fiscal_year": 2019,
+      "period_end": "2019-05-26",
+      "accession": "0001193125-19-184675",
+      "accepted_at": "2019-06-28T00:12:37Z",
+      "source_file": "40704_2019.htm",
+      "item7_sha256": "9c5c8cd4a978450c0b9712bc6770fa89b1ce267ca127684a345738d2254c2eef"
+    },
+    {
+      "doc_id": "MSFT-FY2020",
+      "issuer": "MSFT",
+      "name": "MICROSOFT CORP",
+      "cik": "789019",
+      "fiscal_year": 2020,
+      "period_end": "2020-06-30",
+      "accession": "0001564590-20-034944",
+      "accepted_at": "2020-07-31T00:44:46Z",
+      "source_file": "789019_2020.htm",
+      "item7_sha256": "95fe64b37ff0b2e90a95cf3259a8ff1236050e8340b5c2216c151e3654e12e37"
+    },
+    {
+      "doc_id": "MSFT-FY2019",
+      "issuer": "MSFT",
+      "name": "MICROSOFT CORP",
+      "cik": "789019",
+      "fiscal_year": 2019,
+      "period_end": "2019-06-30",
+      "accession": "0001564590-19-027952",
+      "accepted_at": "2019-08-01T20:09:55Z",
+      "source_file": "789019_2019.htm",
+      "item7_sha256": "d83931aa53a51f66dc63c346e806bccbd4cd630550a4c97c9f5843ede3879624"
+    },
+    {
+      "doc_id": "SBUX-FY2020",
+      "issuer": "SBUX",
+      "name": "STARBUCKS CORP",
+      "cik": "829224",
+      "fiscal_year": 2020,
+      "period_end": "2020-09-27",
+      "accession": "0000829224-20-000078",
+      "accepted_at": "2020-11-12T21:59:07Z",
+      "source_file": "829224_2020.htm",
+      "item7_sha256": "b1ad86bfa67670c64348ebb02155356473a00efb99c4597e8d4b5394831a2983"
+    },
+    {
+      "doc_id": "SBUX-FY2019",
+      "issuer": "SBUX",
+      "name": "STARBUCKS CORP",
+      "cik": "829224",
+      "fiscal_year": 2019,
+      "period_end": "2019-09-29",
+      "accession": "0000829224-19-000051",
+      "accepted_at": "2019-11-15T21:16:58Z",
+      "source_file": "829224_2019.htm",
+      "item7_sha256": "2ee4103ad08004d9511fb176e97af8d51d5358a2972cb505647c41b499665493"
+    },
+    {
+      "doc_id": "NKE-FY2020",
+      "issuer": "NKE",
+      "name": "NIKE, Inc.",
+      "cik": "320187",
+      "fiscal_year": 2020,
+      "period_end": "2020-05-31",
+      "accession": "0000320187-20-000047",
+      "accepted_at": "2020-07-24T20:07:45Z",
+      "source_file": "320187_2020.htm",
+      "item7_sha256": "8465a481f00aa69c35c755a74c75e647ef79132b7e8a03e16fa3ce49f3b92551"
+    },
+    {
+      "doc_id": "NKE-FY2019",
+      "issuer": "NKE",
+      "name": "NIKE, Inc.",
+      "cik": "320187",
+      "fiscal_year": 2019,
+      "period_end": "2019-05-31",
+      "accession": "0000320187-19-000051",
+      "accepted_at": "2019-07-23T20:13:55Z",
+      "source_file": "320187_2019.htm",
+      "item7_sha256": "7ec02f2052f705809497153381255b2b201d167155f0f8cc99df8e76f6d168ca"
+    }
+  ],
+  "aliases": {
+    "AAPL": [
+      "Apple"
+    ],
+    "TGT": [
+      "Target"
+    ],
+    "AMZN": [
+      "Amazon"
+    ],
+    "COST": [
+      "Costco"
+    ],
+    "WMT": [
+      "Walmart"
+    ],
+    "HD": [
+      "Home Depot"
+    ],
+    "GIS": [
+      "General Mills"
+    ],
+    "MSFT": [
+      "Microsoft"
+    ],
+    "SBUX": [
+      "Starbucks"
+    ],
+    "NKE": [
+      "Nike"
+    ]
+  },
+  "split": {
+    "dev": [
+      "AAPL",
+      "TGT",
+      "AMZN"
+    ],
+    "test": [
+      "COST",
+      "WMT",
+      "HD",
+      "GIS",
+      "MSFT",
+      "SBUX",
+      "NKE"
+    ]
+  }
+}

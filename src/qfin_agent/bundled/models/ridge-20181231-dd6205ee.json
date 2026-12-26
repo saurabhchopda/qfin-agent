@@ -1,0 +1,56 @@
+{
+  "version": "ridge-20181231-dd6205ee",
+  "created_at": "2026-12-25T08:24:13Z",
+  "code": "0.2.0",
+  "horizon_sessions": 5,
+  "data": {
+    "series": "sp500",
+    "source_url": "https://files.pythonhosted.org/packages/09/05/14d9b2773fea75d87e9e55a85f531ed615538eddf18a4b3cad4e34e2f12d/arch-7.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "source_sha256": "5c8939ebc83dea0cf22423669b4f523cc47a7f3f5d7af9d7af179aaf21c566f3",
+    "member": "arch/data/sp500/sp500.csv.gz",
+    "member_sha256": "1e028cbb9c400cc018c816ccc439b33c919387e726c3ed5ca2c05c82746059de",
+    "first_session": "2010-09-16",
+    "last_session": "2018-12-31",
+    "last_label_origin": "2018-12-21"
+  },
+  "model": {
+    "config": {
+      "alpha": 0.001,
+      "window": 2016,
+      "features": [
+        "ratio_5",
+        "ratio_22",
+        "ratio_66",
+        "range_5",
+        "range_22",
+        "down_5"
+      ]
+    },
+    "mean": [
+      -0.1697431306,
+      -0.03303388697,
+      0.02913178377,
+      -0.2786054737,
+      -0.2167154185,
+      -0.7561891043
+    ],
+    "scale": [
+      0.3916946226,
+      0.1253916088,
+      0.1843591406,
+      0.2678944698,
+      0.1181273774,
+      0.5966896504
+    ],
+    "coefficients": [
+      -0.07868857419,
+      -0.06985339638,
+      0.03941666056,
+      0.1528987486,
+      0.10388365,
+      -0.1474953236
+    ],
+    "intercept": -0.1651117068,
+    "rows": 2016
+  }
+}

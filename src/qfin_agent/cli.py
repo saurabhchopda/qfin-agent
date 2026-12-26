@@ -1,209 +1,319 @@
-"""CLI entry point for qfin-agent workflow."""
+"""Command line entry point. Results go to stdout as JSON; logs go to stderr."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
 import json
+import sys
+from collections.abc import Sequence
+from datetime import UTC, datetime
+from pathlib import Path
 
-import structlog
-
-from qfin_agent.agents import FundamentalAnalyst, RiskManager, TechnicalAnalyst
-from qfin_agent.backtest import (
-    Backtester,
-    BuyAndHoldEngine,
-    LightweightSupervisorEngine,
-    WalkForwardEvaluator,
-)
 from qfin_agent.config import configure_logging, get_settings
-from qfin_agent.data import MarketDataClient
-from qfin_agent.models.schemas import (
-    BacktestConfig,
-    FundamentalAnalysisInput,
-    MarketDataRequest,
-    PortfolioState,
-    SupervisorRequest,
-    TechnicalAnalysisInput,
-    WalkForwardConfig,
-)
-from qfin_agent.rag import NewsRetriever, build_embeddings, ingest_news_documents
-from qfin_agent.supervisor import SupervisorOrchestrator
+from qfin_agent.llm import ChatProvider, OpenAIProvider
+from qfin_agent.policy import PolicyConfig, PortfolioSnapshot
+from qfin_agent.report import to_markdown
+from qfin_agent.runs import AnalysisRequest, RunRecord, RunStore
+from qfin_agent.sec import SecError
 
-logger = structlog.get_logger(__name__)
+COMMANDS = ("demo", "ask", "scenario", "show", "view", "verify", "models", "refresh", "serve", "evaluate", "research")
+WORKSPACE = Path("qfin-output")
 
 
-async def run_workflow(ticker: str, period: str = "6mo", interval: str = "1d") -> dict:
-    """Run end-to-end multi-agent workflow for a ticker."""
+def _add_research(subparsers: argparse._SubParsersAction) -> None:
+    parser = subparsers.add_parser(
+        "research", help="Live news and price research (needs network)", description="Live research on one ticker."
+    )
+    parser.add_argument("ticker", type=str.upper)
+    parser.add_argument("--period", default="6mo")
+    parser.add_argument("--interval", default="1d", choices=["1d"])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--backtest", action="store_true", help="Simulate the price-only heuristic.")
+    mode.add_argument("--rolling", "--walk-forward", action="store_true", help="Rolling diagnostics. Fits nothing.")
+    parser.add_argument("--portfolio", type=Path, help="JSON file with cash_weight, positions and current_drawdown.")
+    parser.add_argument("--propose-weight", type=float, help="Total issuer weight to check against policy.")
+    parser.add_argument("--target-weight", "--position-size", type=float, help="Weight a simulated BUY proposes.")
+    parser.add_argument("--lookback-bars", type=int, default=60)
+    parser.add_argument("--transaction-cost-bps", type=float, default=2.0)
+    parser.add_argument("--warmup-bars", "--train-bars", type=int, default=126)
+    parser.add_argument("--window-bars", "--test-bars", type=int, default=63)
+    parser.add_argument("--step-bars", type=int, default=63)
+    parser.set_defaults(handler=_research)
+
+
+def _research(args: argparse.Namespace) -> int:
+    from qfin_agent import live
+    from qfin_agent.backtest import RollingConfig
+
     settings = get_settings()
-
-    market_data_client = MarketDataClient()
-    bars = await market_data_client.fetch_ohlcv(
-        MarketDataRequest(ticker=ticker, period=period, interval=interval)
-    )
-    if not bars:
-        raise ValueError(f"No market data found for ticker={ticker}")
-
-    documents = await ingest_news_documents(ticker=ticker, settings=settings)
-    if not documents:
-        raise ValueError("No news documents fetched for fundamental analysis.")
-
-    embeddings = build_embeddings(settings)
-    retriever = NewsRetriever.from_documents(documents=documents, embeddings=embeddings)
-
-    orchestrator = SupervisorOrchestrator(
-        settings=settings,
-        fundamental_agent=FundamentalAnalyst(settings=settings, retriever=retriever),
-        technical_agent=TechnicalAnalyst(),
-        risk_manager=RiskManager(settings=settings),
-    )
-
-    response = await orchestrator.run(
-        SupervisorRequest(
-            ticker=ticker,
-            technical_input=TechnicalAnalysisInput(ticker=ticker, ohlcv=bars),
-            fundamental_input=FundamentalAnalysisInput(ticker=ticker),
-            portfolio=PortfolioState(cash_weight=0.35, positions=[], gross_exposure=0.65, max_drawdown_pct=0.08),
+    if args.rolling:
+        config = RollingConfig(
+            ticker=args.ticker,
+            warmup_bars=args.warmup_bars,
+            window_bars=args.window_bars,
+            step_bars=args.step_bars,
+            fee_bps=args.transaction_cost_bps,
         )
+        job = live.run_rolling(settings, config, period=args.period, target_weight=args.target_weight)
+        print(asyncio.run(job).model_dump_json(indent=2))
+    elif args.backtest:
+        backtest = live.run_backtest(
+            args.ticker,
+            settings,
+            period=args.period,
+            target_weight=args.target_weight,
+            fee_bps=args.transaction_cost_bps,
+            lookback_bars=args.lookback_bars,
+        )
+        print(asyncio.run(backtest).model_dump_json(indent=2))
+    else:
+        portfolio = PortfolioSnapshot.model_validate_json(args.portfolio.read_text()) if args.portfolio else None
+        report = live.run_research(
+            args.ticker, settings, period=args.period, portfolio=portfolio, proposed_weight=args.propose_weight
+        )
+        print(json.dumps(asyncio.run(report), indent=2))
+    return 0
+
+
+def _add_workspace(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--workspace", type=Path, default=WORKSPACE, help="Folder for evidence and runs.")
+
+
+def _add_analyst(subparsers: argparse._SubParsersAction) -> None:
+    demo = subparsers.add_parser("demo", help="Run the offline demonstration and write the analyst page")
+    _add_workspace(demo)
+    demo.set_defaults(handler=_demo)
+
+    ask = subparsers.add_parser("ask", help="Ask one margin question against stored evidence")
+    ask.add_argument("question")
+    ask.add_argument("--as-of", help="ISO time with a zone, such as 2023-08-04T10:00:00-04:00. Default: now.")
+    ask.add_argument("--issuer")
+    ask.add_argument("--portfolio", type=Path, help="JSON file with cash_weight, positions and current_drawdown.")
+    ask.add_argument("--portfolio-as-of", help="When the portfolio was observed. Default: the as-of time.")
+    ask.add_argument("--propose-weight", type=float, help="Total issuer weight to check against policy.")
+    ask.add_argument("--max-position-weight", type=float, default=PolicyConfig().max_position_weight)
+    ask.add_argument(
+        "--commentary", choices=["template", "model"], default="template", help="'model' needs OPENAI_API_KEY."
     )
-    return response.model_dump(mode="json")
+    ask.add_argument("--json", action="store_true", help="Print the full record.")
+    _add_workspace(ask)
+    ask.set_defaults(handler=_ask)
+
+    scenario = subparsers.add_parser("scenario", help="Re-judge a stored run under another position cap")
+    scenario.add_argument("run_id")
+    scenario.add_argument("--max-position-weight", type=float, required=True)
+    scenario.add_argument("--json", action="store_true")
+    _add_workspace(scenario)
+    scenario.set_defaults(handler=_scenario)
+
+    show = subparsers.add_parser("show", help="Print a stored run without recomputing it")
+    show.add_argument("run_id")
+    show.add_argument("--json", action="store_true")
+    _add_workspace(show)
+    show.set_defaults(handler=_show)
+
+    verify = subparsers.add_parser("verify", help="Recompute a stored run and check that nothing changed")
+    verify.add_argument("run_id")
+    _add_workspace(verify)
+    verify.set_defaults(handler=_verify)
+
+    models = subparsers.add_parser("models", help="List volatility models, or put an earlier one back in service")
+    models.add_argument("--rollback", metavar="VERSION")
+    models.add_argument("--reason", help="Required with --rollback.")
+    _add_workspace(models)
+    models.set_defaults(handler=_models)
+
+    refresh = subparsers.add_parser("refresh", help="Add one filing's numbers from SEC (needs network, SEC_USER_AGENT)")
+    refresh.add_argument("issuer", help="A stored issuer, such as AAPL.")
+    refresh.add_argument("--accession", required=True, help="Such as 0000320193-23-000077.")
+    _add_workspace(refresh)
+    refresh.set_defaults(handler=_refresh)
+
+    serve = subparsers.add_parser("serve", help="Serve the API and analyst page on this machine")
+    serve.add_argument("--host", default="127.0.0.1", help="There is no login. Keep the default outside a container.")
+    serve.add_argument("--port", type=int, default=8000)
+    _add_workspace(serve)
+    serve.set_defaults(handler=_serve)
+
+    view = subparsers.add_parser("view", help="Write an analyst page for every stored run")
+    _add_workspace(view)
+    view.set_defaults(handler=_view)
 
 
-async def run_backtest(
-    ticker: str,
-    period: str = "1y",
-    interval: str = "1d",
-    lookback_bars: int = 60,
-    position_size: float = 1.0,
-    transaction_cost_bps: float = 2.0,
-) -> dict:
-    """Run lightweight historical simulation using supervisor-style recommendations."""
+def _add_evaluate(subparsers: argparse._SubParsersAction) -> None:
+    parser = subparsers.add_parser("evaluate", help="Replay the retrieval experiment from recorded model outputs")
+    parser.add_argument("--data", type=Path, default=Path("evals"), help="Folder with the frozen evaluation files.")
+    parser.add_argument("--split", choices=["dev", "test"], default="test")
+    parser.add_argument("--output", type=Path, help="Folder for summary.json and cases.jsonl.")
+    parser.add_argument("--check", action="store_true", help="Fail if the published held-out results do not reproduce.")
+    parser.set_defaults(handler=_evaluate)
+
+
+def _evaluate(args: argparse.Namespace) -> int:
+    from qfin_agent.evals.experiment import differences, evaluate, load_recorded, table, write_results
+
+    if args.check and args.split != "test":
+        raise ValueError("--check compares held-out results, so it needs --split test")
+    result = evaluate(load_recorded(args.data), args.split)
+    print(table(result["summary"]))
+    if args.output:
+        write_results(result, args.output)
+    if args.check:
+        changed = differences(result, args.data / "results")
+        print("Published results reproduced." if not changed else f"Results differ: {', '.join(changed)}")
+        return 1 if changed else 0
+    return 0
+
+
+def _print_run(source: str, record: RunRecord, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps({"source": source, "record": record.model_dump(mode="json")}, indent=2))
+    else:
+        print(f"Source: {source.replace('_', ' ')}\n\n{to_markdown(record)}")
+
+
+def _demo(args: argparse.Namespace) -> int:
+    from qfin_agent.demo import Demo
+
+    print(Demo(args.workspace).run())
+    return 0
+
+
+def _ask(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import open_service
+
+    as_of = args.as_of or datetime.now(UTC).isoformat()
+    portfolio = PortfolioSnapshot.model_validate_json(args.portfolio.read_text()) if args.portfolio else None
+    request = AnalysisRequest.model_validate(
+        {
+            "question": args.question,
+            "as_of": as_of,
+            "issuer": args.issuer,
+            "portfolio": portfolio,
+            "portfolio_as_of": (args.portfolio_as_of or as_of) if portfolio else None,
+            "proposed_weight": args.propose_weight,
+            "policy": {"max_position_weight": args.max_position_weight},
+            "commentary": args.commentary,
+        }
+    )
+    provider = _provider() if args.commentary == "model" else None
+    record, timing = asyncio.run(open_service(args.workspace, provider).analyze(request))
+    RunStore(args.workspace / "runs").save(record, timing)
+    _print_run("fresh_run", record, args.json)
+    return 0
+
+
+def _provider() -> ChatProvider | None:
     settings = get_settings()
-
-    market_data_client = MarketDataClient()
-    bars = await market_data_client.fetch_ohlcv(
-        MarketDataRequest(ticker=ticker, period=period, interval=interval)
-    )
-    if not bars:
-        raise ValueError(f"No market data found for ticker={ticker}")
-
-    engine = LightweightSupervisorEngine(
-        technical_agent=TechnicalAnalyst(),
-        risk_manager=RiskManager(settings=settings),
-    )
-    result = await Backtester().run(
-        config=BacktestConfig(
-            ticker=ticker,
-            lookback_bars=lookback_bars,
-            position_size=position_size,
-            transaction_cost_bps=transaction_cost_bps,
-        ),
-        bars=bars,
-        engine=engine,
-    )
-    return result.model_dump(mode="json")
+    return OpenAIProvider(settings.agent_llm_model, settings.openai_api_key) if settings.openai_api_key else None
 
 
-async def run_walk_forward(
-    ticker: str,
-    period: str = "3y",
-    interval: str = "1d",
-    lookback_bars: int = 60,
-    train_bars: int = 126,
-    test_bars: int = 63,
-    step_bars: int = 63,
-    position_size: float = 1.0,
-    transaction_cost_bps: float = 2.0,
-) -> dict:
-    """Run walk-forward evaluation against a buy-and-hold benchmark."""
-    settings = get_settings()
+def _refresh(args: argparse.Namespace) -> int:
+    from qfin_agent.sec import SecClient, reconcile, refresh_filing
+    from qfin_agent.workspace import open_store
 
-    market_data_client = MarketDataClient()
-    bars = await market_data_client.fetch_ohlcv(
-        MarketDataRequest(ticker=ticker, period=period, interval=interval)
-    )
-    if not bars:
-        raise ValueError(f"No market data found for ticker={ticker}")
-
-    supervisor_engine = LightweightSupervisorEngine(
-        technical_agent=TechnicalAnalyst(),
-        risk_manager=RiskManager(settings=settings),
-    )
-    benchmark_engine = BuyAndHoldEngine()
-
-    result = await WalkForwardEvaluator().evaluate(
-        config=WalkForwardConfig(
-            ticker=ticker,
-            lookback_bars=lookback_bars,
-            train_bars=train_bars,
-            test_bars=test_bars,
-            step_bars=step_bars,
-            position_size=position_size,
-            transaction_cost_bps=transaction_cost_bps,
-        ),
-        bars=bars,
-        supervisor_engine=supervisor_engine,
-        benchmark_engine=benchmark_engine,
-    )
-    return result.model_dump(mode="json")
+    store = open_store(args.workspace)
+    issuer = next((i for i in store.issuers() if i.issuer_id == args.issuer.upper()), None)
+    if issuer is None or issuer.cik is None:
+        raise ValueError(f"{args.issuer} is not a stored issuer with a CIK.")
+    client = SecClient(get_settings().sec_user_agent, args.workspace / "sec-cache")
+    document = refresh_filing(client, issuer.issuer_id, issuer.cik, args.accession)
+    if stored := store.document(document.doc_id):
+        same, different = reconcile(stored, document)
+        print(f"{stored.title} is already stored. {same} of {same + len(different)} shared values match SEC.")
+        print("\n".join(different), end="\n" if different else "")
+        return 1 if different else 0
+    store.add_document(document)
+    print(f"Added {document.title}: {len(document.facts)} values.")
+    print(f"First usable {document.available_at:%Y-%m-%d %H:%M}Z ({document.availability_basis.replace('_', ' ')}).")
+    return 0
 
 
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run qfin-agent on a ticker symbol.")
-    parser.add_argument("ticker", type=str, help="Ticker symbol, e.g., AAPL")
-    parser.add_argument("--period", type=str, default="6mo")
-    parser.add_argument("--interval", type=str, default="1d")
-    mode_group = parser.add_mutually_exclusive_group()
-    mode_group.add_argument("--backtest", action="store_true", help="Run lightweight backtest mode.")
-    mode_group.add_argument("--walk-forward", action="store_true", help="Run walk-forward evaluation mode.")
-    parser.add_argument("--lookback-bars", type=int, default=60, help="Backtest indicator lookback window.")
-    parser.add_argument("--position-size", type=float, default=1.0, help="Position size as portfolio fraction.")
-    parser.add_argument(
-        "--transaction-cost-bps",
-        type=float,
-        default=2.0,
-        help="Transaction cost per unit turnover in basis points.",
-    )
-    parser.add_argument("--train-bars", type=int, default=126, help="Walk-forward training window in bars.")
-    parser.add_argument("--test-bars", type=int, default=63, help="Walk-forward test window in bars.")
-    parser.add_argument("--step-bars", type=int, default=63, help="Walk-forward step size in bars.")
+def _serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from qfin_agent.api import create_app
+
+    app = create_app(args.workspace, _provider())
+    uvicorn.run(app, host=args.host, port=args.port, log_config=None, limit_concurrency=100, server_header=False)
+    return 0
+
+
+def _scenario(args: argparse.Namespace) -> int:
+    from qfin_agent.service import counterfactual
+
+    runs = RunStore(args.workspace / "runs")
+    parent = runs.load(args.run_id)
+    policy = PolicyConfig(**{**parent.request.policy.model_dump(), "max_position_weight": args.max_position_weight})
+    child = counterfactual(parent, policy)
+    runs.save(child)
+    _print_run("fresh_run", child, args.json)
+    return 0
+
+
+def _show(args: argparse.Namespace) -> int:
+    _print_run("stored_output", RunStore(args.workspace / "runs").load(args.run_id), args.json)
+    return 0
+
+
+def _verify(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import open_service, reproduce
+
+    runs = RunStore(args.workspace / "runs")
+    same = asyncio.run(reproduce(open_service(args.workspace), runs, args.run_id))
+    print(f"{args.run_id}: {'identical record recomputed' if same else 'the recomputed record differs'}")
+    return 0 if same else 1
+
+
+def _models(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import open_registry, rollback
+
+    if args.rollback:
+        if not args.reason:
+            raise ValueError("--rollback needs --reason")
+        rollback(args.workspace, args.rollback, args.reason)
+    registry = open_registry(args.workspace)
+    for version in registry.versions():
+        artifact = registry.get(version)
+        trained = f"{artifact.data.series} through {artifact.data.last_session}"
+        print(f"{version}  fitted {artifact.created_at:%Y-%m-%d} on {trained}")
+    for a in registry.activations():
+        print(f"  {a.available_at:%Y-%m-%d %H:%M}Z  {a.version}  {a.reason} ({a.basis} time)")
+    return 0
+
+
+def _view(args: argparse.Namespace) -> int:
+    from qfin_agent.workspace import write_view
+
+    print(write_view(args.workspace))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="qfin-agent", description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    _add_analyst(subparsers)
+    _add_evaluate(subparsers)
+    _add_research(subparsers)
     return parser
 
 
-def main() -> None:
-    """CLI entrypoint."""
+def main(argv: Sequence[str] | None = None) -> int:
     configure_logging()
-    parser = _build_parser()
-    args = parser.parse_args()
-
-    if args.walk_forward:
-        result = asyncio.run(
-            run_walk_forward(
-                ticker=args.ticker.upper(),
-                period=args.period,
-                interval=args.interval,
-                lookback_bars=args.lookback_bars,
-                train_bars=args.train_bars,
-                test_bars=args.test_bars,
-                step_bars=args.step_bars,
-                position_size=args.position_size,
-                transaction_cost_bps=args.transaction_cost_bps,
-            )
-        )
-    elif args.backtest:
-        result = asyncio.run(
-            run_backtest(
-                ticker=args.ticker.upper(),
-                period=args.period,
-                interval=args.interval,
-                lookback_bars=args.lookback_bars,
-                position_size=args.position_size,
-                transaction_cost_bps=args.transaction_cost_bps,
-            )
-        )
-    else:
-        result = asyncio.run(run_workflow(args.ticker.upper(), args.period, args.interval))
-    logger.info("workflow_result", result=json.dumps(result, indent=2))
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and not args[0].startswith("-") and args[0] not in COMMANDS:
+        args.insert(0, "research")  # `qfin-agent AAPL --backtest` predates subcommands.
+    parsed = build_parser().parse_args(args)
+    try:
+        return parsed.handler(parsed)
+    except KeyError as exc:
+        print(f"error: no stored run {exc}", file=sys.stderr)
+        return 2
+    except (ValueError, OSError, SecError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

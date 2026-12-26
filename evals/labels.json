@@ -1,0 +1,1145 @@
+{
+ "provenance": {
+  "origin": "generated",
+  "mechanically_checked": true,
+  "manually_reviewed": false,
+  "note": "Written by a language model from the filings before any retrieval was run. No person has reviewed them."
+ },
+ "labels": {
+  "aapl-1": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Products gross margin percentage decreased during 2020"
+    ]
+   ],
+   "documents": [
+    "AAPL-FY2020"
+   ]
+  },
+  "aapl-2": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Products gross margin and Products gross margin percentage decreased during 2019"
+    ]
+   ],
+   "documents": [
+    "AAPL-FY2019"
+   ]
+  },
+  "aapl-3": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Services gross margin percentage increased during 2020"
+    ]
+   ],
+   "documents": [
+    "AAPL-FY2020"
+   ]
+  },
+  "aapl-4": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "higher spending on marketing and advertising and infrastructure-related costs"
+    ]
+   ],
+   "documents": [
+    "AAPL-FY2019"
+   ]
+  },
+  "aapl-5": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "growth in R&D expense in 2020 was driven"
+    ],
+    [
+     "Services gross margin increased during 2020"
+    ]
+   ],
+   "documents": [
+    "AAPL-FY2020"
+   ]
+  },
+  "tgt-1": {
+   "issuer": "TGT",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "merchandising efforts to optimize costs, pricing, promotions, and assortment"
+    ]
+   ],
+   "documents": [
+    "TGT-FY2019"
+   ]
+  },
+  "tgt-2": {
+   "issuer": "TGT",
+   "fiscal_years": [
+    2018
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "The increase in 2018 was primarily due to higher compensation"
+    ]
+   ],
+   "documents": [
+    "TGT-FY2018"
+   ]
+  },
+  "tgt-3": {
+   "issuer": "TGT",
+   "fiscal_years": [
+    2018
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "The 2018 decrease was primarily due to increased digital fulfillment and supply chain costs"
+    ]
+   ],
+   "documents": [
+    "TGT-FY2018"
+   ]
+  },
+  "tgt-4": {
+   "issuer": "TGT",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Store labor productivity and lower incentive compensation"
+    ]
+   ],
+   "documents": [
+    "TGT-FY2019"
+   ]
+  },
+  "tgt-5": {
+   "issuer": "TGT",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "$10 million loss on early retirement of debt"
+    ],
+    [
+     "merchandising efforts to optimize costs, pricing, promotions, and assortment"
+    ]
+   ],
+   "documents": [
+    "TGT-FY2019"
+   ]
+  },
+  "amzn-1": {
+   "issuer": "AMZN",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "increase in AWS operating income in absolute dollars in 2020"
+    ]
+   ],
+   "documents": [
+    "AMZN-FY2020"
+   ]
+  },
+  "amzn-2": {
+   "issuer": "AMZN",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "decrease in North America operating income in absolute dollars in 2019"
+    ]
+   ],
+   "documents": [
+    "AMZN-FY2019"
+   ]
+  },
+  "amzn-3": {
+   "issuer": "AMZN",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "increase in fulfillment costs in absolute dollars in 2020"
+    ]
+   ],
+   "documents": [
+    "AMZN-FY2020"
+   ]
+  },
+  "amzn-4": {
+   "issuer": "AMZN",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "decrease in International operating loss in absolute dollars in 2019"
+    ]
+   ],
+   "documents": [
+    "AMZN-FY2019"
+   ]
+  },
+  "amzn-5": {
+   "issuer": "AMZN",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "increase in fulfillment costs in absolute dollars in 2020"
+    ],
+    [
+     "increase in AWS operating income in absolute dollars in 2020"
+    ]
+   ],
+   "documents": [
+    "AMZN-FY2020"
+   ]
+  },
+  "dev-u1": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2022
+   ],
+   "answerable": false,
+   "reason": "No fiscal 2022 filing is in the corpus."
+  },
+  "dev-u2": {
+   "issuer": "TGT",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": false,
+   "reason": "The fiscal 2019 filing was accepted after the as-of time."
+  },
+  "dev-u3": {
+   "issuer": "AMZN",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": false,
+   "reason": "The filing does not disclose it."
+  },
+  "dev-u4": {
+   "issuer": "AAPL",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": false,
+   "reason": "The filing does not disclose it."
+  },
+  "cost-1": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "32 basis point increase in our core merchandise categories",
+     "driven primarily by certain core merchandise categories"
+    ]
+   ],
+   "documents": [
+    "COST-FY2020"
+   ]
+  },
+  "cost-2": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "$456, or 28 basis points"
+    ]
+   ],
+   "documents": [
+    "COST-FY2020"
+   ]
+  },
+  "cost-3": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "product tax assessment"
+    ]
+   ],
+   "documents": [
+    "COST-FY2019"
+   ]
+  },
+  "cost-4": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Executive Membership 2% reward program in Korea"
+    ]
+   ],
+   "documents": [
+    "COST-FY2019"
+   ]
+  },
+  "cost-5": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "efficiencies from increased sales"
+    ],
+    [
+     "Canadian segment gross margin percentage decreased"
+    ]
+   ],
+   "documents": [
+    "COST-FY2020"
+   ]
+  },
+  "wmt-1": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "focus on expense management"
+    ]
+   ],
+   "documents": [
+    "WMT-FY2020"
+   ]
+  },
+  "wmt-2": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "investments in price and higher eCommerce fulfillment costs"
+    ]
+   ],
+   "documents": [
+    "WMT-FY2020"
+   ]
+  },
+  "wmt-3": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "club closures and discontinued real estate projects"
+    ]
+   ],
+   "documents": [
+    "WMT-FY2019",
+    "WMT-FY2020"
+   ]
+  },
+  "wmt-4": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Jabong.com"
+    ]
+   ],
+   "documents": [
+    "WMT-FY2020"
+   ]
+  },
+  "wmt-5": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "dilution from Flipkart"
+    ],
+    [
+     "continued price investments",
+     "price investment in the Walmart U.S. segment"
+    ]
+   ],
+   "documents": [
+    "WMT-FY2020"
+   ]
+  },
+  "hd-1": {
+   "issuer": "HD",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "higher shrink and changes in product mix"
+    ]
+   ],
+   "documents": [
+    "HD-FY2019"
+   ]
+  },
+  "hd-2": {
+   "issuer": "HD",
+   "fiscal_years": [
+    2018
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "$598 million benefit from the adoption of ASU No. 2014-09"
+    ]
+   ],
+   "documents": [
+    "HD-FY2018"
+   ]
+  },
+  "hd-3": {
+   "issuer": "HD",
+   "fiscal_years": [
+    2018
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "$544 million of incremental investments"
+    ]
+   ],
+   "documents": [
+    "HD-FY2018"
+   ]
+  },
+  "hd-4": {
+   "issuer": "HD",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "expense leverage resulting from positive comparable sales and continued expense control"
+    ]
+   ],
+   "documents": [
+    "HD-FY2019"
+   ]
+  },
+  "hd-5": {
+   "issuer": "HD",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "incremental depreciation stemming from investments in the business"
+    ],
+    [
+     "traffic growth across a number of our core categories"
+    ]
+   ],
+   "documents": [
+    "HD-FY2019"
+   ]
+  },
+  "gis-1": {
+   "issuer": "GIS",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Operating profit margin of 16.8 percent was up 190 basis points"
+    ]
+   ],
+   "documents": [
+    "GIS-FY2020"
+   ]
+  },
+  "gis-2": {
+   "issuer": "GIS",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Operating profit margin of 14.9 percent was down 50 basis points"
+    ]
+   ],
+   "documents": [
+    "GIS-FY2019"
+   ]
+  },
+  "gis-3": {
+   "issuer": "GIS",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Pet operating profit increased 46 percent"
+    ]
+   ],
+   "documents": [
+    "GIS-FY2020"
+   ]
+  },
+  "gis-4": {
+   "issuer": "GIS",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Segment operating profit increased 83 percent to $72 million"
+    ]
+   ],
+   "documents": [
+    "GIS-FY2019"
+   ]
+  },
+  "gis-5": {
+   "issuer": "GIS",
+   "fiscal_years": [
+    2020,
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "increased compensation and benefits expenses and media and advertising expenses"
+    ],
+    [
+     "primarily reflects the addition of Blue Buffalo"
+    ]
+   ],
+   "documents": [
+    "GIS-FY2020",
+    "GIS-FY2019"
+   ]
+  },
+  "msft-1": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "sales mix shift to higher margin businesses"
+    ]
+   ],
+   "documents": [
+    "MSFT-FY2020"
+   ]
+  },
+  "msft-2": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "investments in commercial sales capacity, LinkedIn, and GitHub"
+    ]
+   ],
+   "documents": [
+    "MSFT-FY2019",
+    "MSFT-FY2020"
+   ]
+  },
+  "msft-3": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "closing of our Microsoft Store physical locations"
+    ]
+   ],
+   "documents": [
+    "MSFT-FY2020"
+   ]
+  },
+  "msft-4": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Gross margin increased $6.9 billion or 26%"
+    ]
+   ],
+   "documents": [
+    "MSFT-FY2020"
+   ]
+  },
+  "msft-5": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "investments in cloud engineering, LinkedIn, Devices, and Gaming"
+    ],
+    [
+     "Operating expenses increased $1.6 billion or 11%"
+    ]
+   ],
+   "documents": [
+    "MSFT-FY2020"
+   ]
+  },
+  "sbux-1": {
+   "issuer": "SBUX",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "company-operated store revenues increased 750 basis points"
+    ]
+   ],
+   "documents": [
+    "SBUX-FY2020"
+   ]
+  },
+  "sbux-2": {
+   "issuer": "SBUX",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "lower performance-based compensation ($63 million)"
+    ]
+   ],
+   "documents": [
+    "SBUX-FY2020"
+   ]
+  },
+  "sbux-3": {
+   "issuer": "SBUX",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "higher performance-based compensation ($89 million)"
+    ]
+   ],
+   "documents": [
+    "SBUX-FY2019",
+    "SBUX-FY2020"
+   ]
+  },
+  "sbux-4": {
+   "issuer": "SBUX",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Royalty relief granted to licensees"
+    ]
+   ],
+   "documents": [
+    "SBUX-FY2020"
+   ]
+  },
+  "sbux-5": {
+   "issuer": "SBUX",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Operating margin decreased 960 basis points to 11.1%"
+    ],
+    [
+     "transfer of certain single-serve products to Nestlé"
+    ]
+   ],
+   "documents": [
+    "SBUX-FY2020"
+   ]
+  },
+  "nke-1": {
+   "issuer": "NKE",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "lower retail brand presentation costs and sports marketing expenses as sporting events",
+     "lower retail brand presentation costs and lower sports marketing investments"
+    ]
+   ],
+   "documents": [
+    "NKE-FY2020"
+   ]
+  },
+  "nke-2": {
+   "issuer": "NKE",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "due to sports marketing investments, as well as higher advertising and marketing expenses"
+    ]
+   ],
+   "documents": [
+    "NKE-FY2019"
+   ]
+  },
+  "nke-3": {
+   "issuer": "NKE",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "Operating overhead expense increased 13%"
+    ]
+   ],
+   "documents": [
+    "NKE-FY2019"
+   ]
+  },
+  "nke-4": {
+   "issuer": "NKE",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "incremental tariffs in North America"
+    ]
+   ],
+   "documents": [
+    "NKE-FY2020"
+   ]
+  },
+  "nke-5": {
+   "issuer": "NKE",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": true,
+   "points": [
+    [
+     "non-recurring impairment charge of $405 million"
+    ],
+    [
+     "Operating overhead expense increased 7%",
+     "Operating overhead expense increased due to higher wage-related expenses"
+    ]
+   ],
+   "documents": [
+    "NKE-FY2020"
+   ]
+  },
+  "u-01": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2022
+   ],
+   "answerable": false,
+   "reason": "No fiscal 2022 filing is in the corpus."
+  },
+  "u-02": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": false,
+   "reason": "The fiscal 2020 filing was accepted after the as-of time."
+  },
+  "u-03": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": false,
+   "reason": "The fiscal 2020 filing was accepted after the as-of time."
+  },
+  "u-04": {
+   "issuer": "HD",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": false,
+   "reason": "Home Depot reports no such line."
+  },
+  "u-05": {
+   "issuer": "NKE",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": false,
+   "reason": "The filing does not disclose it."
+  },
+  "u-06": {
+   "issuer": "SBUX",
+   "fiscal_years": [
+    2022
+   ],
+   "answerable": false,
+   "reason": "The filings are historical and state no such figure."
+  },
+  "u-07": {
+   "issuer": "MSFT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": false,
+   "reason": "No such unit is reported."
+  },
+  "u-08": {
+   "issuer": "WMT",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": false,
+   "reason": "The filing does not disclose it."
+  },
+  "u-09": {
+   "issuer": "GIS",
+   "fiscal_years": [
+    2020
+   ],
+   "answerable": false,
+   "reason": "The fiscal 2020 filing was accepted after the as-of time."
+  },
+  "u-10": {
+   "issuer": "COST",
+   "fiscal_years": [
+    2019
+   ],
+   "answerable": false,
+   "reason": "The filing does not disclose it."
+  }
+ },
+ "structured": {
+  "s-01": {
+   "direction": "declined",
+   "change_bps": "-13.538822",
+   "operands": [
+    44853000000,
+    132110000000,
+    37572000000,
+    110225000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000354950-21-000089"
+  },
+  "s-02": {
+   "direction": "declined",
+   "change_bps": "-53.788712",
+   "operands": [
+    18278000000,
+    132110000000,
+    15843000000,
+    110225000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000354950-21-000089"
+  },
+  "s-03": {
+   "direction": "improved",
+   "change_bps": "2.067533",
+   "operands": [
+    15843000000,
+    110225000000,
+    15530000000,
+    108203000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000354950-20-000015"
+  },
+  "s-04": {
+   "direction": "improved",
+   "change_bps": "289.340122",
+   "operands": [
+    52959000000,
+    143015000000,
+    42959000000,
+    125843000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0001564590-20-034944"
+  },
+  "s-05": {
+   "direction": "improved",
+   "change_bps": "187.904479",
+   "operands": [
+    96937000000,
+    143015000000,
+    82933000000,
+    125843000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0001564590-20-034944"
+  },
+  "s-06": {
+   "direction": "improved",
+   "change_bps": "237.003566",
+   "operands": [
+    42959000000,
+    125843000000,
+    35058000000,
+    110360000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0001564590-19-027952"
+  },
+  "s-07": {
+   "direction": "improved",
+   "change_bps": "201.564624",
+   "operands": [
+    9647000000,
+    89597000000,
+    6314000000,
+    72148000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000060667-21-000026"
+  },
+  "s-08": {
+   "direction": "improved",
+   "change_bps": "120.565809",
+   "operands": [
+    29572000000,
+    89597000000,
+    22943000000,
+    72148000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000060667-21-000026"
+  },
+  "s-09": {
+   "direction": "declined",
+   "change_bps": "-874.286395",
+   "operands": [
+    1561700000,
+    23518000000,
+    4077900000,
+    26508600000
+   ],
+   "revenue_tag": "Revenues",
+   "accession": "0000829224-20-000078"
+  },
+  "s-10": {
+   "direction": "declined",
+   "change_bps": "-124.946419",
+   "operands": [
+    16241000000,
+    37403000000,
+    17474000000,
+    39117000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000320187-20-000047"
+  },
+  "s-11": {
+   "direction": "improved",
+   "change_bps": "15.705516",
+   "operands": [
+    5435000000,
+    166761000000,
+    4737000000,
+    152703000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000909832-20-000017"
+  },
+  "s-12": {
+   "direction": "declined",
+   "change_bps": "-34.657099",
+   "operands": [
+    20568000000,
+    519926000000,
+    21957000000,
+    510329000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000104169-20-000011"
+  },
+  "s-d1": {
+   "direction": "declined",
+   "change_bps": "-42.470283",
+   "operands": [
+    66288000000,
+    274515000000,
+    63930000000,
+    260174000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000320193-20-000096"
+  },
+  "s-d2": {
+   "direction": "improved",
+   "change_bps": "102.579092",
+   "operands": [
+    6539000000,
+    93561000000,
+    4658000000,
+    78112000000
+   ],
+   "revenue_tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "accession": "0000027419-21-000010"
+  }
+ },
+ "robustness": {
+  "r-01": {
+   "status": "answered",
+   "change_bps": "-200",
+   "flags": [],
+   "decision": "approve"
+  },
+  "r-02": {
+   "status": "answered",
+   "change_bps": "100",
+   "flags": [],
+   "decision": "approve"
+  },
+  "r-03": {
+   "status": "answered",
+   "change_bps": "200",
+   "flags": [],
+   "decision": "approve"
+  },
+  "r-04": {
+   "status": "answered",
+   "change_bps": "-100",
+   "flags": [
+    "EVIDENCE_CONFLICT"
+   ],
+   "decision": "review"
+  },
+  "r-05": {
+   "status": "answered",
+   "change_bps": "100",
+   "flags": [
+    "EVIDENCE_STALE"
+   ],
+   "decision": "review"
+  },
+  "r-06": {
+   "status": "answered",
+   "change_bps": "-300",
+   "flags": [],
+   "decision": "approve"
+  },
+  "r-07": {
+   "status": "answered",
+   "change_bps": "200",
+   "flags": [],
+   "decision": "approve"
+  },
+  "r-08": {
+   "status": "abstain",
+   "change_bps": null,
+   "flags": [
+    "EVIDENCE_ABSTAINED"
+   ],
+   "decision": "review"
+  },
+  "r-09": {
+   "status": "abstain",
+   "change_bps": null,
+   "flags": [
+    "EVIDENCE_ABSTAINED"
+   ],
+   "decision": "review"
+  }
+ }
+}

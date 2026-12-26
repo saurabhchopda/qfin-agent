@@ -1,0 +1,2008 @@
+{
+  "components": {
+    "schemas": {
+      "AnalysisRequest-Input": {
+        "additionalProperties": false,
+        "description": "One analyst question, pinned to an instant.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "commentary": {
+            "default": "template",
+            "enum": [
+              "template",
+              "model"
+            ],
+            "title": "Commentary",
+            "type": "string"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyConfig"
+          },
+          "portfolio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portfolio_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio As Of"
+          },
+          "proposed_weight": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Weight"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "as_of"
+        ],
+        "title": "AnalysisRequest",
+        "type": "object"
+      },
+      "AnalysisRequest-Output": {
+        "additionalProperties": false,
+        "description": "One analyst question, pinned to an instant.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "commentary": {
+            "default": "template",
+            "enum": [
+              "template",
+              "model"
+            ],
+            "title": "Commentary",
+            "type": "string"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyConfig"
+          },
+          "portfolio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portfolio_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio As Of"
+          },
+          "proposed_weight": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Weight"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "as_of"
+        ],
+        "title": "AnalysisRequest",
+        "type": "object"
+      },
+      "Answer": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnswerStatus"
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "headline",
+          "detail"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
+      "AnswerStatus": {
+        "enum": [
+          "answered",
+          "clarify",
+          "abstain"
+        ],
+        "title": "AnswerStatus",
+        "type": "string"
+      },
+      "AvailabilityBasis": {
+        "description": "How `available_at` is known.",
+        "enum": [
+          "observed",
+          "reconstructed_public",
+          "fictional"
+        ],
+        "title": "AvailabilityBasis",
+        "type": "string"
+      },
+      "Bridge": {
+        "description": "Arithmetic attribution. It says which lines moved, not why management believes they moved.",
+        "properties": {
+          "fact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Fact Ids",
+            "type": "array"
+          },
+          "residual_bps": {
+            "description": "Change in operating margin minus the sum of the steps.",
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Residual Bps",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/BridgeStep"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "total_bps": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Total Bps",
+            "type": "string"
+          }
+        },
+        "required": [
+          "steps",
+          "total_bps",
+          "residual_bps",
+          "fact_ids"
+        ],
+        "title": "Bridge",
+        "type": "object"
+      },
+      "BridgeStep": {
+        "properties": {
+          "contribution_bps": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Contribution Bps",
+            "type": "string"
+          },
+          "current_ratio": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Current Ratio",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "prior_ratio": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Prior Ratio",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "current_ratio",
+          "prior_ratio",
+          "contribution_bps"
+        ],
+        "title": "BridgeStep",
+        "type": "object"
+      },
+      "CitedPassage": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "passage_id": {
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passage_id",
+          "doc_id",
+          "section",
+          "scope",
+          "title",
+          "text",
+          "score"
+        ],
+        "title": "CitedPassage",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "description": "One statement tied to an exact quotation.",
+        "properties": {
+          "passage_id": {
+            "maxLength": 200,
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "quote": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "passage_id",
+          "quote"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Commentary": {
+        "additionalProperties": false,
+        "description": "Optional prose. `mode` says what produced it; the facts above never depend on it.",
+        "properties": {
+          "call": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProviderCall"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "template",
+              "model"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "provider_failed",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "status",
+          "text"
+        ],
+        "title": "Commentary",
+        "type": "object"
+      },
+      "DocumentCard": {
+        "additionalProperties": false,
+        "description": "What a reader sees about a document used in an answer.",
+        "properties": {
+          "accession": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accession"
+          },
+          "availability_basis": {
+            "$ref": "#/components/schemas/AvailabilityBasis"
+          },
+          "availability_note": {
+            "title": "Availability Note",
+            "type": "string"
+          },
+          "available_at": {
+            "format": "date-time",
+            "title": "Available At",
+            "type": "string"
+          },
+          "content_sha256": {
+            "title": "Content Sha256",
+            "type": "string"
+          },
+          "corrects": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corrects"
+          },
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "extraction": {
+            "$ref": "#/components/schemas/Extraction"
+          },
+          "form": {
+            "title": "Form",
+            "type": "string"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "source_urls": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Urls",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "issuer",
+          "form",
+          "title",
+          "accession",
+          "revision",
+          "corrects",
+          "period_end",
+          "published_at",
+          "available_at",
+          "availability_basis",
+          "availability_note",
+          "retrieved_at",
+          "source_urls",
+          "extraction",
+          "content_sha256"
+        ],
+        "title": "DocumentCard",
+        "type": "object"
+      },
+      "ExposureIllustration": {
+        "description": "One stock plus cash with zero cash volatility: portfolio volatility is weight times stock volatility.",
+        "properties": {
+          "annualized_volatility_pct": {
+            "title": "Annualized Volatility Pct",
+            "type": "number"
+          },
+          "stock_weight": {
+            "title": "Stock Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "stock_weight",
+          "annualized_volatility_pct"
+        ],
+        "title": "ExposureIllustration",
+        "type": "object"
+      },
+      "Extraction": {
+        "description": "How numbers entered the store.",
+        "enum": [
+          "bundled_normalized",
+          "parsed_sec_api",
+          "fictional"
+        ],
+        "title": "Extraction",
+        "type": "string"
+      },
+      "Health": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "default": "0.2.0",
+            "title": "Code",
+            "type": "string"
+          },
+          "language_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language Model"
+          },
+          "run_schema": {
+            "default": "run-1",
+            "title": "Run Schema",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language_model"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "Interpretation": {
+        "description": "What the question asks for. `status` says whether it can be answered as written.",
+        "properties": {
+          "fiscal_quarter": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiscal Quarter"
+          },
+          "fiscal_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiscal Year"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Issuer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "enum": [
+                  "operating_margin",
+                  "gross_margin"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric"
+          },
+          "months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Months"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "clarify",
+              "unsupported"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "wants_explanation": {
+            "default": false,
+            "title": "Wants Explanation",
+            "type": "boolean"
+          },
+          "year_to_date": {
+            "default": false,
+            "title": "Year To Date",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "Interpretation",
+        "type": "object"
+      },
+      "Issuer": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "cik": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cik"
+          },
+          "fictional": {
+            "default": false,
+            "title": "Fictional",
+            "type": "boolean"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "name",
+          "ticker"
+        ],
+        "title": "Issuer",
+        "type": "object"
+      },
+      "MarginComparison": {
+        "properties": {
+          "change_bps": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Change Bps",
+            "type": "string"
+          },
+          "current_ratio": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Current Ratio",
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "improved",
+              "declined",
+              "unchanged"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "formula": {
+            "title": "Formula",
+            "type": "string"
+          },
+          "metric": {
+            "enum": [
+              "operating_margin",
+              "gross_margin"
+            ],
+            "title": "Metric",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "net_sales_change_pct": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Sales Change Pct"
+          },
+          "numerator_change_pct": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numerator Change Pct"
+          },
+          "operands": {
+            "items": {
+              "$ref": "#/components/schemas/Operand"
+            },
+            "title": "Operands",
+            "type": "array"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "prior_period_end": {
+            "format": "date",
+            "title": "Prior Period End",
+            "type": "string"
+          },
+          "prior_ratio": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Prior Ratio",
+            "type": "string"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "metric",
+          "months",
+          "period_end",
+          "prior_period_end",
+          "scope",
+          "current_ratio",
+          "prior_ratio",
+          "change_bps",
+          "direction",
+          "numerator_change_pct",
+          "net_sales_change_pct",
+          "operands",
+          "formula"
+        ],
+        "title": "MarginComparison",
+        "type": "object"
+      },
+      "Narrative": {
+        "additionalProperties": false,
+        "description": "Management's words, kept apart from the arithmetic.",
+        "properties": {
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/CitedPassage"
+            },
+            "title": "Passages",
+            "type": "array"
+          },
+          "states_cause": {
+            "title": "States Cause",
+            "type": "boolean"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "states_cause",
+          "summary",
+          "passages"
+        ],
+        "title": "Narrative",
+        "type": "object"
+      },
+      "Operand": {
+        "description": "One input cell and where it came from.",
+        "properties": {
+          "concept": {
+            "enum": [
+              "net_sales",
+              "gross_margin",
+              "operating_expenses",
+              "operating_income"
+            ],
+            "title": "Concept",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "fact_id": {
+            "title": "Fact Id",
+            "type": "string"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "current_numerator",
+              "current_net_sales",
+              "prior_numerator",
+              "prior_net_sales"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "scale": {
+            "title": "Scale",
+            "type": "integer"
+          },
+          "scope": {
+            "title": "Scope",
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "concept",
+          "value",
+          "currency",
+          "scale",
+          "months",
+          "period_end",
+          "scope",
+          "fact_id",
+          "doc_id",
+          "locator"
+        ],
+        "title": "Operand",
+        "type": "object"
+      },
+      "PolicyConfig": {
+        "additionalProperties": false,
+        "description": "Long-only, unlevered limits. Weights are fractions of equity.",
+        "properties": {
+          "max_drawdown_pct": {
+            "default": 0.2,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Max Drawdown Pct",
+            "type": "number"
+          },
+          "max_gross_exposure": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Max Gross Exposure",
+            "type": "number"
+          },
+          "max_position_weight": {
+            "default": 0.15,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Max Position Weight",
+            "type": "number"
+          }
+        },
+        "title": "PolicyConfig",
+        "type": "object"
+      },
+      "PolicyDecision": {
+        "enum": [
+          "approve",
+          "block",
+          "review",
+          "no_trade"
+        ],
+        "title": "PolicyDecision",
+        "type": "string"
+      },
+      "PolicyResult": {
+        "additionalProperties": false,
+        "properties": {
+          "approved_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved Weight"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/RuleCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "current_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Weight"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/PolicyDecision"
+          },
+          "inputs": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Inputs",
+            "type": "object"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyConfig"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "projected_gross": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projected Gross"
+          },
+          "proposed_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed Weight"
+          },
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          },
+          "triggered_rules": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Triggered Rules",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ticker",
+          "decision",
+          "proposed_weight",
+          "current_weight",
+          "approved_weight",
+          "projected_gross",
+          "checks",
+          "triggered_rules",
+          "inputs",
+          "policy",
+          "policy_version"
+        ],
+        "title": "PolicyResult",
+        "type": "object"
+      },
+      "PortfolioSnapshot": {
+        "additionalProperties": false,
+        "description": "Weights at one instant. Gross exposure is derived so it cannot disagree with the positions.",
+        "properties": {
+          "cash_weight": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Cash Weight",
+            "type": "number"
+          },
+          "current_drawdown": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Drawdown"
+          },
+          "max_drawdown": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Drawdown"
+          },
+          "positions": {
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            },
+            "maxItems": 500,
+            "title": "Positions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cash_weight"
+        ],
+        "title": "PortfolioSnapshot",
+        "type": "object"
+      },
+      "Position": {
+        "additionalProperties": false,
+        "properties": {
+          "ticker": {
+            "minLength": 1,
+            "title": "Ticker",
+            "type": "string"
+          },
+          "weight": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "ticker",
+          "weight"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
+      "Problem": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "trace_id"
+        ],
+        "title": "Problem",
+        "type": "object"
+      },
+      "ProviderCall": {
+        "description": "Outcome of a bounded call. `error_type` is an exception class name, never its message.",
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "error_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Type"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProviderFailure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          }
+        },
+        "required": [
+          "model",
+          "attempts"
+        ],
+        "title": "ProviderCall",
+        "type": "object"
+      },
+      "ProviderFailure": {
+        "enum": [
+          "timeout",
+          "unavailable"
+        ],
+        "title": "ProviderFailure",
+        "type": "string"
+      },
+      "RuleChange": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "number"
+          },
+          "before": {
+            "title": "Before",
+            "type": "number"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "before",
+          "after"
+        ],
+        "title": "RuleChange",
+        "type": "object"
+      },
+      "RuleCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "observed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed"
+          },
+          "rule_id": {
+            "title": "Rule Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "review",
+              "info"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_id",
+          "status",
+          "message"
+        ],
+        "title": "RuleCheck",
+        "type": "object"
+      },
+      "RunRecord": {
+        "additionalProperties": false,
+        "description": "Deterministic output of one run. Wall-clock timing is stored in a separate file.",
+        "properties": {
+          "answer": {
+            "$ref": "#/components/schemas/Answer"
+          },
+          "bridge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Bridge"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "changed_rules": {
+            "items": {
+              "$ref": "#/components/schemas/RuleChange"
+            },
+            "title": "Changed Rules",
+            "type": "array"
+          },
+          "commentary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Commentary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarginComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "competing": {
+            "items": {
+              "$ref": "#/components/schemas/MarginComparison"
+            },
+            "title": "Competing",
+            "type": "array"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentCard"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "forecast": {
+            "$ref": "#/components/schemas/VolatilityEstimate"
+          },
+          "interpretation": {
+            "$ref": "#/components/schemas/Interpretation"
+          },
+          "kind": {
+            "enum": [
+              "analysis",
+              "counterfactual"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "narrative": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Narrative"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orders_placed": {
+            "const": 0,
+            "default": 0,
+            "title": "Orders Placed",
+            "type": "integer"
+          },
+          "parent_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Run Id"
+          },
+          "policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PolicyResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request": {
+            "$ref": "#/components/schemas/AnalysisRequest-Output"
+          },
+          "review_flags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Review Flags",
+            "type": "array"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/RunVersions"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "kind",
+          "request",
+          "interpretation",
+          "answer",
+          "forecast",
+          "versions"
+        ],
+        "title": "RunRecord",
+        "type": "object"
+      },
+      "RunResponse": {
+        "additionalProperties": false,
+        "description": "`record` is deterministic. `timing` is not, and is absent for stored and derived runs.",
+        "properties": {
+          "record": {
+            "$ref": "#/components/schemas/RunRecord"
+          },
+          "source": {
+            "enum": [
+              "fresh_run",
+              "stored_output"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "timing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunTiming"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "record"
+        ],
+        "title": "RunResponse",
+        "type": "object"
+      },
+      "RunTiming": {
+        "additionalProperties": false,
+        "description": "Not part of the record: differs between identical runs.",
+        "properties": {
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "started_at",
+          "duration_ms"
+        ],
+        "title": "RunTiming",
+        "type": "object"
+      },
+      "RunVersions": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "corpus_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corpus Sha256"
+          },
+          "language_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language Model"
+          },
+          "policy": {
+            "title": "Policy",
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "run_schema": {
+            "default": "run-1",
+            "title": "Run Schema",
+            "type": "string"
+          },
+          "volatility_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volatility Model"
+          }
+        },
+        "required": [
+          "code",
+          "corpus_sha256",
+          "prompt",
+          "language_model",
+          "volatility_model",
+          "policy"
+        ],
+        "title": "RunVersions",
+        "type": "object"
+      },
+      "ScenarioRequest": {
+        "additionalProperties": false,
+        "description": "Re-judge a stored run under another position cap.",
+        "properties": {
+          "max_position_weight": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Max Position Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "max_position_weight"
+        ],
+        "title": "ScenarioRequest",
+        "type": "object"
+      },
+      "VolatilityEstimate": {
+        "description": "Next-five-session realized volatility in annualized percent, or the reason there is none.",
+        "properties": {
+          "annualized_volatility_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annualized Volatility Pct"
+          },
+          "caveat": {
+            "default": "",
+            "title": "Caveat",
+            "type": "string"
+          },
+          "horizon_sessions": {
+            "default": 5,
+            "title": "Horizon Sessions",
+            "type": "integer"
+          },
+          "illustration": {
+            "items": {
+              "$ref": "#/components/schemas/ExposureIllustration"
+            },
+            "title": "Illustration",
+            "type": "array"
+          },
+          "last_session": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Session"
+          },
+          "model_available_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Available At"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "price_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Sha256"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "VolatilityEstimate",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "summary": "Research only. No endpoint can place an order.",
+    "title": "QFin analyst API",
+    "version": "run-1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/runs": {
+      "post": {
+        "operationId": "ask_v1_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Ask"
+      }
+    },
+    "/v1/runs/{run_id}": {
+      "get": {
+        "operationId": "show_v1_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Show"
+      }
+    },
+    "/v1/runs/{run_id}/scenarios": {
+      "post": {
+        "operationId": "scenario_v1_runs__run_id__scenarios_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Scenario"
+      }
+    }
+  }
+}

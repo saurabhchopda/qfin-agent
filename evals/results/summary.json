@@ -1,0 +1,398 @@
+{
+  "split": "test",
+  "code": "0.2.0",
+  "settings": {
+    "index": "body",
+    "simple_threshold": 7.0,
+    "simple_claims": 1,
+    "graph_threshold": -1.0,
+    "top_k": 5,
+    "rrf_k": 60
+  },
+  "label_provenance": {
+    "origin": "generated",
+    "mechanically_checked": true,
+    "manually_reviewed": false,
+    "note": "Written by a language model from the filings before any retrieval was run. No person has reviewed them."
+  },
+  "systems": [
+    {
+      "method": "lexical",
+      "answerer": "simple",
+      "period_filter": false,
+      "run_id": "eval-53906aafba47",
+      "fully_supported": "3/35",
+      "evidence_complete_at_5": "16/35",
+      "abstained_on_answerable": 28,
+      "unsupported_quotations": 3,
+      "quotations": 7,
+      "correct_abstentions": "9/10",
+      "by_style": {
+        "filing_terms": "3/14",
+        "paraphrase": "0/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 13,
+        "retrieval": 19
+      }
+    },
+    {
+      "method": "lexical",
+      "answerer": "graph",
+      "period_filter": false,
+      "run_id": "eval-781d37576944",
+      "fully_supported": "10/35",
+      "evidence_complete_at_5": "16/35",
+      "abstained_on_answerable": 6,
+      "unsupported_quotations": 15,
+      "quotations": 34,
+      "correct_abstentions": "7/10",
+      "by_style": {
+        "filing_terms": "8/14",
+        "paraphrase": "1/14",
+        "two_part": "1/7"
+      },
+      "failures": {
+        "extraction": 6,
+        "retrieval": 19
+      }
+    },
+    {
+      "method": "dense",
+      "answerer": "simple",
+      "period_filter": false,
+      "run_id": "eval-57b933b79141",
+      "fully_supported": "3/35",
+      "evidence_complete_at_5": "14/35",
+      "abstained_on_answerable": 30,
+      "unsupported_quotations": 1,
+      "quotations": 5,
+      "correct_abstentions": "10/10",
+      "by_style": {
+        "filing_terms": "3/14",
+        "paraphrase": "0/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 11,
+        "retrieval": 21
+      }
+    },
+    {
+      "method": "dense",
+      "answerer": "graph",
+      "period_filter": false,
+      "run_id": "eval-7893cdb45730",
+      "fully_supported": "9/35",
+      "evidence_complete_at_5": "14/35",
+      "abstained_on_answerable": 3,
+      "unsupported_quotations": 21,
+      "quotations": 38,
+      "correct_abstentions": "7/10",
+      "by_style": {
+        "filing_terms": "6/14",
+        "paraphrase": "2/14",
+        "two_part": "1/7"
+      },
+      "failures": {
+        "extraction": 5,
+        "retrieval": 21
+      }
+    },
+    {
+      "method": "hybrid",
+      "answerer": "simple",
+      "period_filter": false,
+      "run_id": "eval-dfb5d81071f9",
+      "fully_supported": "3/35",
+      "evidence_complete_at_5": "14/35",
+      "abstained_on_answerable": 29,
+      "unsupported_quotations": 2,
+      "quotations": 6,
+      "correct_abstentions": "10/10",
+      "by_style": {
+        "filing_terms": "3/14",
+        "paraphrase": "0/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 11,
+        "retrieval": 21
+      }
+    },
+    {
+      "method": "hybrid",
+      "answerer": "graph",
+      "period_filter": false,
+      "run_id": "eval-dc4b7e337162",
+      "fully_supported": "7/35",
+      "evidence_complete_at_5": "14/35",
+      "abstained_on_answerable": 3,
+      "unsupported_quotations": 23,
+      "quotations": 38,
+      "correct_abstentions": "7/10",
+      "by_style": {
+        "filing_terms": "6/14",
+        "paraphrase": "1/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 7,
+        "retrieval": 21
+      }
+    },
+    {
+      "method": "lexical",
+      "answerer": "simple",
+      "period_filter": true,
+      "run_id": "eval-2b29057ef021",
+      "fully_supported": "3/35",
+      "evidence_complete_at_5": "21/35",
+      "abstained_on_answerable": 28,
+      "unsupported_quotations": 3,
+      "quotations": 7,
+      "correct_abstentions": "10/10",
+      "by_style": {
+        "filing_terms": "3/14",
+        "paraphrase": "0/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 18,
+        "retrieval": 14
+      }
+    },
+    {
+      "method": "lexical",
+      "answerer": "graph",
+      "period_filter": true,
+      "run_id": "eval-d031c658851f",
+      "fully_supported": "11/35",
+      "evidence_complete_at_5": "21/35",
+      "abstained_on_answerable": 6,
+      "unsupported_quotations": 16,
+      "quotations": 35,
+      "correct_abstentions": "7/10",
+      "by_style": {
+        "filing_terms": "8/14",
+        "paraphrase": "1/14",
+        "two_part": "2/7"
+      },
+      "failures": {
+        "extraction": 10,
+        "retrieval": 14
+      }
+    },
+    {
+      "method": "dense",
+      "answerer": "simple",
+      "period_filter": true,
+      "run_id": "eval-71eb4fc90152",
+      "fully_supported": "3/35",
+      "evidence_complete_at_5": "17/35",
+      "abstained_on_answerable": 30,
+      "unsupported_quotations": 1,
+      "quotations": 5,
+      "correct_abstentions": "10/10",
+      "by_style": {
+        "filing_terms": "3/14",
+        "paraphrase": "0/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 14,
+        "retrieval": 18
+      }
+    },
+    {
+      "method": "dense",
+      "answerer": "graph",
+      "period_filter": true,
+      "run_id": "eval-aa665c07db51",
+      "fully_supported": "11/35",
+      "evidence_complete_at_5": "17/35",
+      "abstained_on_answerable": 3,
+      "unsupported_quotations": 18,
+      "quotations": 38,
+      "correct_abstentions": "7/10",
+      "by_style": {
+        "filing_terms": "7/14",
+        "paraphrase": "2/14",
+        "two_part": "2/7"
+      },
+      "failures": {
+        "extraction": 6,
+        "retrieval": 18
+      }
+    },
+    {
+      "method": "hybrid",
+      "answerer": "simple",
+      "period_filter": true,
+      "run_id": "eval-8d15820b5ae1",
+      "fully_supported": "4/35",
+      "evidence_complete_at_5": "20/35",
+      "abstained_on_answerable": 28,
+      "unsupported_quotations": 2,
+      "quotations": 7,
+      "correct_abstentions": "10/10",
+      "by_style": {
+        "filing_terms": "4/14",
+        "paraphrase": "0/14",
+        "two_part": "0/7"
+      },
+      "failures": {
+        "extraction": 16,
+        "retrieval": 15
+      }
+    },
+    {
+      "method": "hybrid",
+      "answerer": "graph",
+      "period_filter": true,
+      "run_id": "eval-dabbe7a41d0b",
+      "fully_supported": "11/35",
+      "evidence_complete_at_5": "20/35",
+      "abstained_on_answerable": 3,
+      "unsupported_quotations": 19,
+      "quotations": 38,
+      "correct_abstentions": "7/10",
+      "by_style": {
+        "filing_terms": "8/14",
+        "paraphrase": "2/14",
+        "two_part": "1/7"
+      },
+      "failures": {
+        "extraction": 9,
+        "retrieval": 15
+      }
+    }
+  ],
+  "comparisons": {
+    "primary_hybrid_vs_lexical": {
+      "first": {
+        "method": "lexical",
+        "answerer": "graph",
+        "period_filter": false
+      },
+      "second": {
+        "method": "hybrid",
+        "answerer": "graph",
+        "period_filter": false
+      },
+      "only_first": 5,
+      "only_second": 2,
+      "pairs": 35,
+      "p_value": 0.453125,
+      "disagreements": {
+        "wmt-1": "second",
+        "wmt-4": "first",
+        "gis-5": "first",
+        "msft-1": "first",
+        "msft-2": "first",
+        "msft-3": "second",
+        "sbux-1": "first"
+      }
+    },
+    "dense_vs_lexical": {
+      "first": {
+        "method": "lexical",
+        "answerer": "graph",
+        "period_filter": false
+      },
+      "second": {
+        "method": "dense",
+        "answerer": "graph",
+        "period_filter": false
+      },
+      "only_first": 4,
+      "only_second": 3,
+      "pairs": 35,
+      "p_value": 1.0,
+      "disagreements": {
+        "wmt-1": "second",
+        "wmt-4": "first",
+        "gis-3": "second",
+        "msft-1": "first",
+        "msft-2": "first",
+        "msft-3": "second",
+        "sbux-1": "first"
+      }
+    },
+    "graph_vs_simple_on_lexical_evidence": {
+      "first": {
+        "method": "lexical",
+        "answerer": "simple",
+        "period_filter": false
+      },
+      "second": {
+        "method": "lexical",
+        "answerer": "graph",
+        "period_filter": false
+      },
+      "only_first": 0,
+      "only_second": 7,
+      "pairs": 35,
+      "p_value": 0.015625,
+      "disagreements": {
+        "cost-1": "second",
+        "wmt-4": "second",
+        "hd-1": "second",
+        "gis-1": "second",
+        "gis-5": "second",
+        "msft-1": "second",
+        "sbux-1": "second"
+      }
+    },
+    "ablation_hybrid_vs_lexical_with_period_filter": {
+      "first": {
+        "method": "lexical",
+        "answerer": "graph",
+        "period_filter": true
+      },
+      "second": {
+        "method": "hybrid",
+        "answerer": "graph",
+        "period_filter": true
+      },
+      "only_first": 3,
+      "only_second": 3,
+      "pairs": 35,
+      "p_value": 1.0,
+      "disagreements": {
+        "wmt-1": "second",
+        "wmt-4": "first",
+        "gis-5": "first",
+        "msft-3": "second",
+        "sbux-1": "first",
+        "sbux-3": "second"
+      }
+    },
+    "period_filter_vs_none_on_lexical": {
+      "first": {
+        "method": "lexical",
+        "answerer": "graph",
+        "period_filter": false
+      },
+      "second": {
+        "method": "lexical",
+        "answerer": "graph",
+        "period_filter": true
+      },
+      "only_first": 0,
+      "only_second": 1,
+      "pairs": 35,
+      "p_value": 1.0,
+      "disagreements": {
+        "cost-5": "second"
+      }
+    }
+  },
+  "structured_arithmetic": "12/12",
+  "awkward_evidence": "8/8",
+  "language_model_comparison": {
+    "status": "unrun",
+    "reason": "No language model was called. The provider path is covered by tests with an injected provider."
+  }
+}
