@@ -1,0 +1,23 @@
+{
+  "cik": "0000000017",
+  "name": "Sample Research Corp.",
+  "sic": "6010",
+  "tickers": ["SAM"],
+  "formerNames": [{"name":"Prior Name LLC"}],
+  "fiscalYearEnd":"1231",
+  "filings": {
+    "files": [
+      {"name":"CIK0000000017-submissions-001.json","filingTo":"2022-01-01"},
+      {"name":"CIK0000000017-submissions-002.json","filingTo":"2017-01-01"}
+    ],
+    "recent": {
+      "form":["10-Q/A","8-K","8-K","10-QT"],
+      "accessionNumber":["amended","release","unrelated","transition"],
+      "reportDate":["2023-03-31","2023-06-30","2023-04-05","2022-07-01"],
+      "filingDate":["2023-06-01","2023-07-01","2023-04-10","2022-08-01"],
+      "acceptanceDateTime":["2023-06-01T13:00:00Z","2023-07-01T14:00:00Z","2023-04-10T14:00:00Z","2022-08-01T14:00:00Z"],
+      "items":["","2.02,9.01","9.01",""],
+      "primaryDocument":["a.htm","r.htm","u.htm","t.htm"]
+    }
+  }
+}
