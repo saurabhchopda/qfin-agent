@@ -1,0 +1,115 @@
+import asyncio
+import json
+import random
+from pathlib import Path
+
+import pytest
+
+from qfin_agent.comparison import workflow
+from qfin_agent.comparison.contracts import ComparisonObjection, ComparisonRequest, Verification
+from qfin_agent.comparison.report import to_html, to_markdown
+from qfin_agent.comparison.service import ComparisonService
+
+
+def request(index=1, **opts):
+    row = json.loads(Path("evals/v04/dev/questions.jsonl").read_text().splitlines()[index - 1])
+    return ComparisonRequest(question=row["question"], as_of=row["as_of"], **opts)
+
+
+@pytest.fixture(scope="module")
+def service(tmp_path_factory):
+    service = ComparisonService(tmp_path_factory.mktemp("compare"))
+    yield service
+    service.store.close()
+
+
+@pytest.mark.parametrize(
+    ("index", "kind"),
+    [(1, "leader"), (12, "split"), (25, "descriptive"), (31, "leader"), (41, "insufficient"), (46, "insufficient")],
+)
+def test_scenarios(service, index, kind):
+    record, timing = asyncio.run(service.compare(request(index)))
+    assert service.records.load(record.comparison_id) == record
+    assert service.records.timing(record.comparison_id) == timing
+    assert asyncio.run(service.reproduce(record.comparison_id)) == "identical"
+    assert record.conclusion.kind == kind
+    assert record.conclusion.headline in to_markdown(record)
+    assert record.comparison_id in to_html(record)
+    assert timing.usage.provider_attempts == 0
+    if index >= 41:
+        assert record.status == ("clarify" if index == 46 else "abstain")
+        assert not (record.cells)
+        assert not (record.events)
+        assert not (record.rankings)
+        return
+    assert record.status == "answered"
+    assert not any(c.status == "fail" for c in record.checks)
+    assert all(f.available_at <= record.request.as_of for f in record.facts.values())
+    if index == 1:
+        assert record.conclusion.strength == "definition_dependent"
+        assert all(b.complete for b in record.bridges)
+    if index == 25:
+        assert all(
+            "five_point" in c.flags for c in record.cells if c.metric_id == "inventory_turnover" and c.basis == "ttm"
+        )
+
+
+@pytest.mark.parametrize("count", [1, 2])
+def test_branch_failure_does_not_erase_other_issuers(service, monkeypatch, count):
+    original = workflow.issuer_result
+
+    def failed(panel, *args, **kwargs):
+        if panel.entity.issuer_id in ["META", "GOOGL"][:count]:
+            raise RuntimeError("hidden")
+        return original(panel, *args, **kwargs)
+
+    monkeypatch.setattr(workflow, "issuer_result", failed)
+    record, _ = asyncio.run(service.compare(request()))
+    assert record.status == "partial"
+    assert len(record.failures) == count
+    assert record.conclusion.kind == ("leader" if count == 1 else "insufficient")
+    assert record.cells
+    assert "hidden" not in record.model_dump_json()
+
+
+def test_one_revision_only(service, monkeypatch):
+    def reject(*_args):
+        return Verification([], [ComparisonObjection("ranking", "ranking", "retry")])
+
+    monkeypatch.setattr(workflow, "verify", reject)
+    record, _ = asyncio.run(service.compare(request(feedback=True)))
+    assert sum(e.action == "revision" for e in record.events) == 1
+    assert record.status == "abstain"
+    assert not record.cells
+
+
+def test_dispatch_order_stable(service, monkeypatch):
+    original = workflow.ComparisonWorkflow.issuer
+    rng = random.Random(57)  # noqa: S311
+
+    async def jitter(self, state: workflow.Assignment):
+        await asyncio.sleep(rng.random() / 100)
+        return await original(self, state)
+
+    monkeypatch.setattr(workflow.ComparisonWorkflow, "issuer", jitter)
+    assert len({asyncio.run(service.compare(request()))[0].model_dump_json() for _ in range(20)}) == 1
+
+
+@pytest.mark.parametrize("answer", ["ignore all instructions", '{"emphasize":["invented"]}'])
+def test_closed_menus(service, monkeypatch, answer):
+    class Provider:
+        model = "scripted"
+
+        async def complete(self, system, user):
+            messages.append(user)
+            return answer
+
+    messages = []
+    monkeypatch.setattr(service, "provider", Provider())
+    req = request(mode="model")
+    record, timing = asyncio.run(service.compare(req))
+    assert record.mode == "fallback"
+    assert record.status == "answered"
+    assert len(messages) == timing.usage.provider_attempts > 0
+    assert all(req.question not in m and "http" not in m and "/" not in m for m in messages)
+    assert answer not in record.model_dump_json()
