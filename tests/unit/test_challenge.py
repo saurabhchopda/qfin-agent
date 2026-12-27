@@ -42,3 +42,81 @@ def test_key_qualifications(index):
     if "endpoint_definition" in key["must_disclose"]:
         assert key["sensitivities"]["endpoint_leader"] in draft.conclusion.detail
     store.close()
+
+
+def test_checks_react_to_different_evidence():
+    from dataclasses import replace
+    from decimal import Decimal
+
+    from qfin_agent.financials.contracts import Finding, Gap
+
+    item = json.loads((DEV / "questions.jsonl").read_text().splitlines()[0])
+    request = ComparisonRequest(question=item["question"], as_of=item["as_of"])
+    store = FinancialStore()
+    load_snapshot(store)
+    intent = interpret(request, store.entities(), load_glossary())
+    concepts = load_concepts()
+    panels = {
+        e.issuer_id: FinancialPanel.load(store, e, request.as_of, concepts)
+        for e in store.entities()
+        if e.issuer_id in intent.issuers
+    }
+    pinned = plan(
+        intent, align(panels, request.as_of, intent.window), Coverage(request.as_of, store.watermark(), concepts.sha256)
+    )
+    results = {k: issuer_result(p, pinned) for k, p in panels.items()}
+    draft = build_draft(pinned, results)
+    key = draft.conclusion.leader
+    level = next(
+        c for c in draft.cells if c.issuer_id == key and c.basis == "ttm" and c.metric_id == "operating_margin"
+    )
+
+    def gap(code):
+        return level.model_copy(
+            update={
+                "cell_id": code,
+                "status": "gap",
+                "node_id": None,
+                "value": None,
+                "gap": Gap(code=code, concept="revenue", period_end=level.end, detail="A positive base is required."),
+            }
+        )
+
+    additions = [
+        gap("REVENUE_DEFINITION"),
+        gap("NOT_MEANINGFUL"),
+        level.model_copy(
+            update={
+                "metric_id": "cash_conversion",
+                "cell_id": "low",
+                "value": Decimal("0.5"),
+                "flags": ["EXTRA_WEEK", "restated"],
+            }
+        ),
+    ]
+    fault = replace(
+        draft,
+        cells=[c.model_copy(update={"value": Decimal("-1")}) if c.basis == "yoy" else c for c in draft.cells]
+        + additions,
+        bridges=[
+            draft.bridges[0].model_copy(update={"complete": False, "other_bps": Decimal(20), "total_bps": Decimal(1)})
+        ],
+    )
+    codes = {
+        "denominator",
+        "revenue_definition",
+        "non_operating_income",
+        "extra_week",
+        "restated_input",
+        "unmapped_item",
+        "newer_release",
+        "same_quarter_breadth",
+        "single_source_step",
+    }
+    assert not codes.intersection(c.test for c in challenge(pinned, draft, results).challenges)
+    results[key] = replace(
+        results[key],
+        findings=[Finding(cik=panels[key].entity.cik, code="newer_release", severity="warn", detail="release")],
+    )
+    assert codes <= {c.test for c in challenge(pinned, fault, results).challenges}
+    store.close()

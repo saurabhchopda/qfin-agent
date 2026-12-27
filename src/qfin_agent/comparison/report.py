@@ -86,6 +86,10 @@ def to_markdown(record: ComparisonRecord) -> str:
             if c.basis in {"yoy", "quarter"} and record.intent.window.kind != "latest_quarter":
                 continue
             label = METRICS[c.metric_id].label
+            if "five_point" in c.flags:
+                label += " (five-point average)"
+            elif "two_point" in c.flags:
+                label += " (two-point average)"
             if c.gap:
                 gaps.append(f"{c.issuer_id} {label} ({c.basis}) · {c.gap.code} · {c.gap.detail}")
             value = (
@@ -94,11 +98,13 @@ def to_markdown(record: ComparisonRecord) -> str:
                 else "—"
             )
             lines.append(f"| {c.issuer_id} | {label} | {c.end} | {c.basis.replace('_', ' ')} | {value} |")
+    labels = {"cost_of_revenue": "Gross margin effect", "selling_general_administrative": "SG&A effect"}
     for b in record.bridges:
         baseline = "the previous four quarters" if b.kind == "over_time" else b.baseline
         lines.extend(["", f"## Operating margin · {b.subject} versus {baseline}", ""])
         for item in b.rows:
-            lines.append(f"- {item.line.replace('_', ' ')} · {display(item.contribution_bps, 'bps', signed=True)}")
+            line = labels.get(item.line, item.line.replace("_", " "))
+            lines.append(f"- {line} · {display(item.contribution_bps, 'bps', signed=True)}")
         lines.extend(
             [
                 f"- Other operating lines · {display(b.other_bps, 'bps', signed=True)}",

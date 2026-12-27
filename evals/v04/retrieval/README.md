@@ -1,7 +1,7 @@
 # D4 development retrieval
 
 Fiscal-year filtering found complete evidence for five additional questions on each split
-without losing a question. Glossary expansion lost one published case and gained one new case.
+without losing a question. Glossary expansion lost three published cases and gained one new case.
 Splitting the expanded query helped multipart requests overall but also lost a case.
 **Only filtering improved both splits without any regression.** Under the loss rule, retain
 filtering and leave blanket expansion and splitting out of the default pending further tests.
@@ -11,17 +11,17 @@ This experiment makes no product changes.
 
 | Development sample | Questions | R0 | R1 | R2 | R3 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Published | 35 | 16 | 21 | 20 | 21 |
+| Published | 35 | 16 | 21 | 18 | 21 |
 | Filing terms | 14 | 12 | 14 | 13 | 13 |
 | Paraphrase | 14 | 2 | 3 | 3 | 3 |
-| Two parts | 7 | 2 | 4 | 4 | 5 |
+| Two parts | 7 | 2 | 4 | 2 | 5 |
 | New line items | 47 | 23 | 28 | 29 | 32 |
 | Filing terms | 19 | 16 | 19 | 19 | 19 |
 | Paraphrase | 18 | 3 | 5 | 5 | 5 |
 | Two parts | 10 | 4 | 4 | 5 | 8 |
 
 R2 moved the best evidence for Microsoft's 2019 sales and marketing costs (`msft-2`)
-from third to fourteenth. R3 gained `nke-5` and four new cases but pushed Amazon's
+from third to fourteenth. R3 recovered `cost-5` and `sbux-5`, gained `nke-5` and four new cases but pushed Amazon's
 operating cash flow explanation (`d4-039`) from third to sixth. Even after decomposition,
 only 5 of 18 new paraphrases had complete evidence. These are development observations.
 They provide no estimate of generalization or answer accuracy.

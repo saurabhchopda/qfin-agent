@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections import defaultdict
 from datetime import date, timedelta
@@ -20,7 +21,7 @@ from qfin_agent.comparison.contracts import (
     Verification,
 )
 from qfin_agent.financials.contracts import Cell, FactRow, Node, fact_id, node_id
-from qfin_agent.financials.registry import METRICS, ConceptMap, load_concepts, load_glossary
+from qfin_agent.financials.registry import METRICS, ROOT, ConceptMap, load_concepts, load_glossary
 
 if TYPE_CHECKING:
     from qfin_agent.financials.store import FinancialStore
@@ -616,10 +617,12 @@ def _numbers(text: str, cells: list[Cell], *, headline: bool = False) -> bool:
     return True
 
 
+_SEGMENTS = json.loads((ROOT / "segment_terms.json").read_text("utf-8"))
 _SCOPE = re.compile(
     r"\b(?:segments?|division|geographic|north america|international|domestic|EMEA|APAC|"
-    r"Europe|Asia|United States|U\.S\.|cloud|AWS|Azure|YouTube|Reality Labs|Google Services|"
-    r"Google Cloud|Other Bets|Family of Apps|advertising|data center|gaming|iPhone)\b",
+    r"Europe|Asia|United States|U\.S\.|cloud|advertising|data center|gaming|"
+    + "|".join(map(re.escape, _SEGMENTS))
+    + r")\b",
     re.I,
 )
 _UP = re.compile(r"\b(?:increas\w*|grew|growth|higher|rose|ris(?:e|en|ing)|up)\b", re.I)

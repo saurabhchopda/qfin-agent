@@ -107,7 +107,8 @@ class ComparisonService:
                 conclusion=Conclusion(kind="insufficient", headline=intent.message, detail=detail),
             )
         else:
-            state = await ComparisonWorkflow(pinned, self.store, budget, options).execute()
+            workflow = ComparisonWorkflow(pinned, self.store, budget, options)
+            state = await workflow.execute()
             draft = state["draft"]
             events = state["events"]
             checks = state["verification"].checks
@@ -119,6 +120,10 @@ class ComparisonService:
             else:
                 status = "answered"
             if intent.wants_explanation and not any(c.status == "supported" for c in draft.claims):
+                if not request.commentary:
+                    limits.append("Commentary was disabled.")
+                elif not any(workflow.passages.values()):
+                    limits.append("No management commentary is stored for these periods.")
                 limits.append(
                     "No reconciled management explanation in the selected filings. The bridge is arithmetic only."
                 )
