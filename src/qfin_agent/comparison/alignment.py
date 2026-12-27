@@ -1,6 +1,6 @@
 """Pin a common endpoint before any metric is calculated."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Protocol
@@ -23,7 +23,7 @@ class Span(Protocol):
 class PanelView(Protocol):
     def quarter_ends(self) -> list[date]: ...
     def filing_for(self, end: date) -> FilingRef | None: ...
-    def window(self, concept: str, end: date, n: int) -> list[Span] | Gap: ...
+    def window(self, concept: str, end: date, n: int) -> Sequence[Span] | Gap: ...
 
 
 @dataclass(frozen=True)
