@@ -6,7 +6,6 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from qfin_agent.financials.metrics import NodeBuilder
 
 from qfin_agent.comparison.alignment import Coverage, align, plan
 from qfin_agent.comparison.contracts import ComparisonIntent, Condition, Window
@@ -14,6 +13,7 @@ from qfin_agent.comparison.engine import BridgeInputs, build_draft, cost_bridge,
 from qfin_agent.comparison.ranking import conclude
 from qfin_agent.financials.bundle import load_snapshot
 from qfin_agent.financials.contracts import Cell, Node
+from qfin_agent.financials.metrics import NodeBuilder
 from qfin_agent.financials.panel import FinancialPanel
 from qfin_agent.financials.registry import load_concepts
 from qfin_agent.financials.store import FinancialStore
