@@ -75,7 +75,15 @@ def _level(tag: Tag, text: str) -> int:
 
 def extract_mda(html: str, form: str) -> list[Section]:
     target = {"10-Q": "2", "10-K": "7"}.get(form.removesuffix("/A"))
-    blocks = list(_blocks(html))
+    # Page headers can repeat the current item number on every page.
+    blocks = []
+    current = ""
+    for level, text in _blocks(html):
+        if len(text) < 230 and (match := _ITEM.match(text)):
+            if match[1].lower() == current and match.end() == len(text):
+                continue
+            current = match[1].lower()
+        blocks.append((level, text))
     indices = [(i, m[1].lower()) for i, (_, t) in enumerate(blocks) if len(t) < 230 and (m := _ITEM.match(t))]
     candidates = []
     for index, (i, item) in enumerate(indices):

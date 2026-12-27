@@ -41,3 +41,59 @@ def test_section_boundaries(name, form):
 def test_no_whole_filing_fallback(text, code):
     with pytest.raises(ExtractionError, match=code):
         extract_mda(text, "10-Q")
+
+
+def test_repeated_page_header_does_not_end_the_section():
+    prose = "<p>Revenue increased with unit sales and volume in the current quarter.</p>" * 50
+    text = (
+        "<h2>Item 2. Management's Discussion and Analysis</h2>"
+        + prose
+        + "<p>Item 2</p><h3>Operating costs</h3><p>Cost of revenue fell.</p>"
+        + "<p>Item 3, 4</p><p>Outside the discussion.</p>"
+    )
+    rows = to_passages(extract_mda(text, "10-Q"), "fixture")
+    assert rows[-1].text == "Cost of revenue fell."
+
+
+def test_disclosure_capture_and_offline_recovery(tmp_path):
+    from datetime import UTC, datetime, timedelta
+
+    import httpx
+
+    from qfin_agent.financials.contracts import FilingRef
+    from qfin_agent.financials.disclosures import disclosure_batch
+    from qfin_agent.financials.edgar import ArchiveClient
+    from qfin_agent.sec import SecError
+
+    as_of = datetime(2025, 1, 1, tzinfo=UTC)
+    filings = [
+        FilingRef(
+            cik=123,
+            accession=f"100-{i}",
+            form="10-Q",
+            period_end=as_of.date() - timedelta(days=i * 91),
+            filed_on=as_of.date(),
+            accepted_at=as_of,
+            available_at=as_of,
+            primary_document="test.htm",
+        )
+        for i in range(9)
+    ]
+    calls = []
+
+    def reply(req):
+        calls.append(req.url.path)
+        return httpx.Response(200, text="<p>Missing section</p>")
+
+    with httpx.Client(transport=httpx.MockTransport(reply)) as http:
+        client = ArchiveClient("synthetic", tmp_path, client=http, sleep=lambda _: None)
+        batch = disclosure_batch(client, tmp_path, 123, filings)
+        assert len(calls) == 8
+        assert len(batch.findings) == 8
+        assert batch == disclosure_batch(None, tmp_path, 123, filings)
+        assert not batch.passages
+        other = tmp_path / "discard"
+        disclosure_batch(client, other, 123, filings, discard_html=True)
+        assert not other.exists()
+        with pytest.raises(SecError, match="missing"):
+            disclosure_batch(None, other, 123, filings)
