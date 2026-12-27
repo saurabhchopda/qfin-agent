@@ -1,0 +1,211 @@
+{
+  "version": "concepts-1",
+  "concepts": [
+    {
+      "id": "revenue",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "Revenues",
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "SalesRevenueNet"
+      ],
+      "derive": null,
+      "note": "Total revenue including membership income where reported."
+    },
+    {
+      "id": "cost_of_revenue",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "CostOfRevenue",
+        "CostOfGoodsAndServicesSold",
+        "CostOfGoodsSold"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "gross_profit",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "GrossProfit"
+      ],
+      "derive": "revenue - cost_of_revenue",
+      "note": "Prefer revenue less cost of revenue."
+    },
+    {
+      "id": "total_costs",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "CostsAndExpenses"
+      ],
+      "derive": null,
+      "note": "Check only."
+    },
+    {
+      "id": "operating_income",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "OperatingIncomeLoss"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "net_income",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "NetIncomeLoss"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "research_development",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "ResearchAndDevelopmentExpense"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "selling_marketing",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "SellingAndMarketingExpense",
+        "MarketingExpense"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "general_administrative",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "GeneralAndAdministrativeExpense"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "selling_general_administrative",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "SellingGeneralAndAdministrativeExpense"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "pre_opening",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": true,
+      "tags": [
+        "PreOpeningCosts"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "operating_cash_flow",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "NetCashProvidedByUsedInOperatingActivities"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "capital_expenditure",
+      "kind": "flow",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "derive": null,
+      "note": "Positive cash outflow."
+    },
+    {
+      "id": "current_assets",
+      "kind": "instant",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "AssetsCurrent"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "current_liabilities",
+      "kind": "instant",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "LiabilitiesCurrent"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "inventory",
+      "kind": "instant",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "InventoryNet"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "receivables",
+      "kind": "instant",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "AccountsReceivableNetCurrent",
+        "ReceivablesNetCurrent"
+      ],
+      "derive": null,
+      "note": ""
+    },
+    {
+      "id": "payables",
+      "kind": "instant",
+      "unit": "USD",
+      "optional": false,
+      "tags": [
+        "AccountsPayableCurrent",
+        "AccountsPayableTradeCurrent"
+      ],
+      "derive": null,
+      "note": ""
+    }
+  ]
+}

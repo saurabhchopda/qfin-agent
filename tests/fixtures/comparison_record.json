@@ -1,0 +1,506 @@
+{
+  "comparison_id": "cmp-b45fa0e4fe4aa55d",
+  "request": {
+    "question": "Which of LYRA and PINE had higher operating margin last quarter?",
+    "as_of": "2022-03-15T00:00:00Z",
+    "issuers": [],
+    "metrics": [],
+    "window": null,
+    "mode": "offline",
+    "feedback": true,
+    "commentary": true,
+    "max_calls": 16,
+    "max_tools": 48,
+    "concurrency": 3,
+    "deadline_s": 60.0
+  },
+  "intent": {
+    "status": "ok",
+    "issuers": [
+      "LYRA",
+      "PINE"
+    ],
+    "goal": "rank_level",
+    "objective": "operating_margin",
+    "theme": null,
+    "order": "max",
+    "conditions": [],
+    "metrics": [
+      "operating_margin",
+      "rnd_intensity"
+    ],
+    "window": {
+      "kind": "latest_quarter",
+      "quarters": 4
+    },
+    "wants_explanation": false,
+    "unsupported": [],
+    "message": "",
+    "options": [],
+    "reading": "Rank LYRA and PINE by quarterly operating margin.",
+    "parser": "rules-1"
+  },
+  "status": "answered",
+  "conclusion": {
+    "kind": "leader",
+    "strength": "stable",
+    "leader": "LYRA",
+    "headline": "LYRA leads on quarterly operating margin.",
+    "detail": "Figures are fictional."
+  },
+  "windows": [
+    {
+      "issuer_id": "LYRA",
+      "quarter_ends": [
+        "2021-03-31",
+        "2021-06-30",
+        "2021-09-30",
+        "2021-12-31"
+      ],
+      "weeks": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "skew_days": 0,
+      "newer_quarter_excluded": null
+    },
+    {
+      "issuer_id": "PINE",
+      "quarter_ends": [
+        "2021-03-31",
+        "2021-06-30",
+        "2021-09-30",
+        "2021-12-31"
+      ],
+      "weeks": [
+        13,
+        13,
+        13,
+        13
+      ],
+      "skew_days": 0,
+      "newer_quarter_excluded": null
+    }
+  ],
+  "cells": [
+    {
+      "cell_id": "LYRA.operating_margin.quarter.2021-12-31",
+      "issuer_id": "LYRA",
+      "metric_id": "operating_margin",
+      "basis": "quarter",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "status": "available",
+      "value": "0.25",
+      "unit": "fraction",
+      "node_id": "n-46bd286a810b3a11",
+      "gap": null,
+      "flags": []
+    },
+    {
+      "cell_id": "PINE.operating_margin.quarter.2021-12-31",
+      "issuer_id": "PINE",
+      "metric_id": "operating_margin",
+      "basis": "quarter",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "status": "available",
+      "value": "0.2",
+      "unit": "fraction",
+      "node_id": "n-b03448b7dd92469e",
+      "gap": null,
+      "flags": []
+    },
+    {
+      "cell_id": "PINE.rnd_intensity.quarter.2021-12-31",
+      "issuer_id": "PINE",
+      "metric_id": "rnd_intensity",
+      "basis": "quarter",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "status": "gap",
+      "value": null,
+      "unit": "fraction",
+      "node_id": null,
+      "gap": {
+        "code": "NOT_REPORTED",
+        "concept": "research_development",
+        "period_end": "2021-12-31",
+        "detail": "No separate line."
+      },
+      "flags": []
+    }
+  ],
+  "rankings": [
+    {
+      "definition": "Highest quarterly operating margin",
+      "metric_id": "operating_margin",
+      "order": "max",
+      "rows": [
+        {
+          "issuer_id": "LYRA",
+          "position": 1,
+          "cell_id": "LYRA.operating_margin.quarter.2021-12-31",
+          "qualifies": true,
+          "reason": "Eligible"
+        },
+        {
+          "issuer_id": "PINE",
+          "position": 2,
+          "cell_id": "PINE.operating_margin.quarter.2021-12-31",
+          "qualifies": true,
+          "reason": "Eligible"
+        }
+      ],
+      "leader": "LYRA",
+      "primary": true
+    }
+  ],
+  "bridges": [
+    {
+      "kind": "between_companies",
+      "subject": "LYRA",
+      "baseline": "PINE",
+      "total_bps": "500",
+      "rows": [],
+      "other_bps": "500",
+      "complete": false,
+      "total_node_id": "n-e7da7c0cd438e0eb",
+      "other_node_id": "n-e7da7c0cd438e0eb"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "driver",
+      "kind": "commentary",
+      "text": "Operating income was $25 for the quarter due to stronger demand.",
+      "issuer_ids": [
+        "LYRA"
+      ],
+      "cell_ids": [
+        "LYRA.operating_margin.quarter.2021-12-31"
+      ],
+      "passage_ids": [
+        "LYRA-interim#mda-1@mda-1"
+      ],
+      "status": "supported"
+    }
+  ],
+  "challenges": [
+    {
+      "test": "unmapped_item",
+      "severity": "informs",
+      "finding": "Other operating lines are not separately mapped.",
+      "cell_ids": [
+        "LYRA.operating_margin.quarter.2021-12-31",
+        "PINE.operating_margin.quarter.2021-12-31"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "check": "eligible",
+      "status": "pass",
+      "detail": "Checked",
+      "subject_ids": [
+        "LYRA.operating_margin.quarter.2021-12-31",
+        "PINE.operating_margin.quarter.2021-12-31"
+      ]
+    },
+    {
+      "check": "lineage",
+      "status": "pass",
+      "detail": "Checked",
+      "subject_ids": [
+        "LYRA.operating_margin.quarter.2021-12-31",
+        "PINE.operating_margin.quarter.2021-12-31"
+      ]
+    },
+    {
+      "check": "ranking",
+      "status": "pass",
+      "detail": "Checked",
+      "subject_ids": [
+        "LYRA.operating_margin.quarter.2021-12-31",
+        "PINE.operating_margin.quarter.2021-12-31"
+      ]
+    },
+    {
+      "check": "text_numbers",
+      "status": "pass",
+      "detail": "Checked",
+      "subject_ids": [
+        "LYRA.operating_margin.quarter.2021-12-31",
+        "PINE.operating_margin.quarter.2021-12-31"
+      ]
+    }
+  ],
+  "nodes": {
+    "n-32607c5282fc5a07": {
+      "node_id": "n-32607c5282fc5a07",
+      "op": "fact",
+      "label": "Revenues",
+      "value": "400",
+      "unit": "USD",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "inputs": [],
+      "fact_id": "f-c23eabff6d8a6932fce0"
+    },
+    "n-94cb890e9add3d8c": {
+      "node_id": "n-94cb890e9add3d8c",
+      "op": "fact",
+      "label": "Revenues",
+      "value": "300",
+      "unit": "USD",
+      "start": "2021-01-01",
+      "end": "2021-09-30",
+      "inputs": [],
+      "fact_id": "f-f2a79fc4f86d54bd21cc"
+    },
+    "n-ea22aec7259c5ddd": {
+      "node_id": "n-ea22aec7259c5ddd",
+      "op": "subtract",
+      "label": "Fourth quarter revenue",
+      "value": "100",
+      "unit": "USD",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [
+        "n-32607c5282fc5a07",
+        "n-94cb890e9add3d8c"
+      ],
+      "fact_id": null
+    },
+    "n-741138cef590f50e": {
+      "node_id": "n-741138cef590f50e",
+      "op": "fact",
+      "label": "OperatingIncomeLoss",
+      "value": "25",
+      "unit": "USD",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [],
+      "fact_id": "f-11332e093b4a82d12bd8"
+    },
+    "n-46bd286a810b3a11": {
+      "node_id": "n-46bd286a810b3a11",
+      "op": "divide",
+      "label": "Operating margin",
+      "value": "0.25",
+      "unit": "fraction",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [
+        "n-741138cef590f50e",
+        "n-ea22aec7259c5ddd"
+      ],
+      "fact_id": null
+    },
+    "n-054cbd95fa6f370d": {
+      "node_id": "n-054cbd95fa6f370d",
+      "op": "fact",
+      "label": "Revenues",
+      "value": "400",
+      "unit": "USD",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "inputs": [],
+      "fact_id": "f-820204f7a070adc9df48"
+    },
+    "n-db22fab81007fef8": {
+      "node_id": "n-db22fab81007fef8",
+      "op": "fact",
+      "label": "Revenues",
+      "value": "300",
+      "unit": "USD",
+      "start": "2021-01-01",
+      "end": "2021-09-30",
+      "inputs": [],
+      "fact_id": "f-4420597fab31af29361c"
+    },
+    "n-f286e03fa653fdc2": {
+      "node_id": "n-f286e03fa653fdc2",
+      "op": "subtract",
+      "label": "Fourth quarter revenue",
+      "value": "100",
+      "unit": "USD",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [
+        "n-054cbd95fa6f370d",
+        "n-db22fab81007fef8"
+      ],
+      "fact_id": null
+    },
+    "n-3b8f6734eb3d41c3": {
+      "node_id": "n-3b8f6734eb3d41c3",
+      "op": "fact",
+      "label": "OperatingIncomeLoss",
+      "value": "20",
+      "unit": "USD",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [],
+      "fact_id": "f-978107042cd0783fb4ec"
+    },
+    "n-b03448b7dd92469e": {
+      "node_id": "n-b03448b7dd92469e",
+      "op": "divide",
+      "label": "Operating margin",
+      "value": "0.2",
+      "unit": "fraction",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [
+        "n-3b8f6734eb3d41c3",
+        "n-f286e03fa653fdc2"
+      ],
+      "fact_id": null
+    },
+    "n-e7da7c0cd438e0eb": {
+      "node_id": "n-e7da7c0cd438e0eb",
+      "op": "change_bps",
+      "label": "Margin difference",
+      "value": "500",
+      "unit": "bps",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "inputs": [
+        "n-46bd286a810b3a11",
+        "n-b03448b7dd92469e"
+      ],
+      "fact_id": null
+    }
+  },
+  "facts": {
+    "f-c23eabff6d8a6932fce0": {
+      "fact_id": "f-c23eabff6d8a6932fce0",
+      "issuer_id": "LYRA",
+      "concept": "revenue",
+      "tag": "Revenues",
+      "unit": "USD",
+      "value": "400",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "accession": "LYRA-annual",
+      "form": "10-K",
+      "filed_on": "2022-02-10",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    },
+    "f-f2a79fc4f86d54bd21cc": {
+      "fact_id": "f-f2a79fc4f86d54bd21cc",
+      "issuer_id": "LYRA",
+      "concept": "revenue",
+      "tag": "Revenues",
+      "unit": "USD",
+      "value": "300",
+      "start": "2021-01-01",
+      "end": "2021-09-30",
+      "accession": "LYRA-interim",
+      "form": "10-Q",
+      "filed_on": "2022-02-10",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    },
+    "f-11332e093b4a82d12bd8": {
+      "fact_id": "f-11332e093b4a82d12bd8",
+      "issuer_id": "LYRA",
+      "concept": "operating_income",
+      "tag": "OperatingIncomeLoss",
+      "unit": "USD",
+      "value": "25",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "accession": "LYRA-interim",
+      "form": "10-Q",
+      "filed_on": "2022-02-10",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    },
+    "f-820204f7a070adc9df48": {
+      "fact_id": "f-820204f7a070adc9df48",
+      "issuer_id": "PINE",
+      "concept": "revenue",
+      "tag": "Revenues",
+      "unit": "USD",
+      "value": "400",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "accession": "PINE-annual",
+      "form": "10-K",
+      "filed_on": "2022-02-10",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    },
+    "f-4420597fab31af29361c": {
+      "fact_id": "f-4420597fab31af29361c",
+      "issuer_id": "PINE",
+      "concept": "revenue",
+      "tag": "Revenues",
+      "unit": "USD",
+      "value": "300",
+      "start": "2021-01-01",
+      "end": "2021-09-30",
+      "accession": "PINE-interim",
+      "form": "10-Q",
+      "filed_on": "2022-02-10",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    },
+    "f-978107042cd0783fb4ec": {
+      "fact_id": "f-978107042cd0783fb4ec",
+      "issuer_id": "PINE",
+      "concept": "operating_income",
+      "tag": "OperatingIncomeLoss",
+      "unit": "USD",
+      "value": "20",
+      "start": "2021-10-01",
+      "end": "2021-12-31",
+      "accession": "PINE-interim",
+      "form": "10-Q",
+      "filed_on": "2022-02-10",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    }
+  },
+  "passages": {
+    "LYRA-interim#mda-1@mda-1": {
+      "passage_id": "LYRA-interim#mda-1@mda-1",
+      "issuer_id": "LYRA",
+      "accession": "LYRA-interim",
+      "form": "10-Q",
+      "period_end": "2021-12-31",
+      "headings": [
+        "Operating income"
+      ],
+      "text": "Operating income was $25 for the quarter due to stronger demand.",
+      "available_at": "2022-02-10T16:00:00Z",
+      "url": "https://www.sec.gov/"
+    }
+  },
+  "failures": [],
+  "limitations": [
+    "Fictional example."
+  ],
+  "events": [],
+  "mode": "offline",
+  "versions": {
+    "code": "fixture",
+    "record_schema": "comparison-1",
+    "graph": "fixture",
+    "concepts": "fixture",
+    "concepts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "metrics": "fixture",
+    "availability_rule": "fictional",
+    "extractor": "mda-1",
+    "parser": "rules-1",
+    "data_sha256": "14ff87f70013d73ec38caf4f30ff44bfd42eb2ee33552d737e7af0c387fceb2d",
+    "prompt": null,
+    "language_model": null
+  },
+  "orders_placed": 0
+}

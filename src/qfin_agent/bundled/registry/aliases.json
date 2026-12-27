@@ -1,0 +1,30 @@
+{
+  "AAPL": [
+    "Apple"
+  ],
+  "MSFT": [
+    "Microsoft"
+  ],
+  "GOOGL": [
+    "Alphabet",
+    "Google",
+    "GOOG"
+  ],
+  "META": [
+    "Meta",
+    "Facebook"
+  ],
+  "AMZN": [
+    "Amazon"
+  ],
+  "COST": [
+    "Costco"
+  ],
+  "NVDA": [
+    "Nvidia"
+  ],
+  "WMT": [
+    "Walmart",
+    "Wal-Mart"
+  ]
+}

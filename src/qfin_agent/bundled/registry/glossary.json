@@ -1,0 +1,223 @@
+{
+  "metrics": {
+    "revenue": [
+      "revenue",
+      "sales",
+      "top line",
+      "total revenue"
+    ],
+    "gross_margin": [
+      "gross margin",
+      "gross profit margin"
+    ],
+    "operating_margin": [
+      "operating margin",
+      "operating margins",
+      "operating profit margin",
+      "profitability from operations"
+    ],
+    "net_margin": [
+      "net margin",
+      "net profit margin"
+    ],
+    "operating_cash_flow": [
+      "operating cash flow",
+      "cash from operations",
+      "cash flow from operations"
+    ],
+    "capital_expenditure": [
+      "capital expenditure",
+      "capital expenditures",
+      "capex",
+      "capital spending"
+    ],
+    "free_cash_flow": [
+      "free cash flow",
+      "fcf"
+    ],
+    "free_cash_flow_margin": [
+      "free cash flow margin",
+      "fcf margin"
+    ],
+    "capex_intensity": [
+      "capex intensity",
+      "capital expenditure intensity",
+      "capex as a share of revenue"
+    ],
+    "cash_conversion": [
+      "cash conversion",
+      "operating cash conversion"
+    ],
+    "rnd_intensity": [
+      "rnd intensity",
+      "research and development intensity",
+      "r&d intensity"
+    ],
+    "current_ratio": [
+      "current ratio",
+      "current ratios"
+    ],
+    "inventory_turnover": [
+      "inventory turnover",
+      "inventory turns",
+      "stock turnover"
+    ],
+    "operating_working_capital": [
+      "operating working capital",
+      "working capital"
+    ]
+  },
+  "lines": {
+    "cost_of_revenue": [
+      "cost of revenue",
+      "cost of revenues",
+      "cost of sales",
+      "merchandise costs"
+    ],
+    "research_development": [
+      "research and development",
+      "R&D"
+    ],
+    "selling_marketing": [
+      "sales and marketing",
+      "selling and marketing",
+      "marketing"
+    ],
+    "general_administrative": [
+      "general and administrative",
+      "G&A"
+    ],
+    "selling_general_administrative": [
+      "selling, general and administrative",
+      "SG&A",
+      "selling general and administrative"
+    ],
+    "pre_opening": [
+      "pre-opening costs"
+    ]
+  },
+  "themes": {
+    "operating_efficiency": [
+      "operating_margin",
+      "free_cash_flow_margin",
+      "revenue",
+      "rnd_intensity"
+    ],
+    "financial_performance": [
+      "revenue",
+      "operating_margin",
+      "net_margin",
+      "free_cash_flow_margin"
+    ]
+  },
+  "unsupported": {
+    "ai": {
+      "reason": "No company in this data reports AI-specific revenue, investment or returns as a standard company-wide figure.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "artificial intelligence": {
+      "reason": "No company in this data reports AI-specific revenue, investment or returns as a standard company-wide figure.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "cloud": {
+      "reason": "Segment figures are outside the consolidated data.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "segment": {
+      "reason": "Segment figures are outside the consolidated data.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "per share": {
+      "reason": "Per-share metrics require share and split adjustments.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "eps": {
+      "reason": "Per-share metrics require share and split adjustments.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "per employee": {
+      "reason": "The necessary counts are unavailable.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "per user": {
+      "reason": "The necessary counts are unavailable.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "forecast": {
+      "reason": "Only historical statements are supported.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "next year": {
+      "reason": "Only historical statements are supported.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "buy": {
+      "reason": "Trade recommendations are outside the scope of this research.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    },
+    "sell": {
+      "reason": "Trade recommendations are outside the scope of this research.",
+      "measurable": [
+        "capital_expenditure",
+        "capex_intensity",
+        "operating_margin",
+        "free_cash_flow_margin"
+      ]
+    }
+  }
+}
