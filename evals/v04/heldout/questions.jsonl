@@ -1,0 +1,60 @@
+{"id": "h1-001", "question": "Between ADBE and CSCO, who improved operating margin the most while increasing capital expenditure?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-001"}
+{"id": "h1-002", "question": "Who grew sales fastest while raising capex, TXN, CAT or CSCO?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": true, "cluster": "h1-002"}
+{"id": "h1-003", "question": "Who improved gross margin the most while increasing revenue, LOW or DG?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-003"}
+{"id": "h1-004", "question": "Which made the biggest gain in profitability from operations while growing sales, KO or PG?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": true, "cluster": "h1-004"}
+{"id": "h1-005", "question": "Which of ADBE, MSFT and META improved free cash flow margin the most while increasing revenue?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-005"}
+{"id": "h1-006", "question": "Among CAT, TXN and NVDA, which improved operating margin the most while increasing operating cash flow?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-006"}
+{"id": "h1-007", "question": "Who made the biggest gain in gross profit per dollar of sales while spending more on fixed assets, PG, KO or WMT?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": true, "cluster": "h1-007"}
+{"id": "h1-008", "question": "Which of LOW, DG and COST improved operating margin the most while reducing capital expenditure?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-008"}
+{"id": "h1-009", "question": "Among CSCO, TXN and AAPL, who improved net margin the most while increasing revenue?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-009"}
+{"id": "h1-010", "question": "Across PG, ADBE and CAT, whose top line grew fastest while cash from operations rose?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": true, "cluster": "h1-010"}
+{"id": "h1-011", "question": "Which of KO and DG improved gross margin the most while increasing operating cash flow?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-011"}
+{"id": "h1-012", "question": "Who improved free cash flow margin the most while increasing capital expenditure, ADBE, CSCO, TXN, CAT or MSFT?", "as_of": "2026-12-27T00:00:00Z", "category": "ranking", "paraphrase": false, "cluster": "h1-012"}
+{"id": "h1-013", "question": "Which of ADBE, CSCO and TXN has the highest operating margin?", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": false, "cluster": "h1-013"}
+{"id": "h1-014", "question": "Which shows stronger operating efficiency, PG or KO? What points the other way?", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": true, "cluster": "h1-014"}
+{"id": "h1-015", "question": "Compare cash conversion and net margin at LOW and DG.", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": false, "cluster": "h1-015"}
+{"id": "h1-016", "question": "Compare the share of sales spent on research at ADBE and MSFT.", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": true, "cluster": "h1-016"}
+{"id": "h1-017", "question": "Compare current ratio for KO, PG and CAT.", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": false, "cluster": "h1-017"}
+{"id": "h1-018", "question": "Which of TXN, CSCO and NVDA has the highest free cash flow margin?", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": false, "cluster": "h1-018"}
+{"id": "h1-019", "question": "How much cash did LOW and WMT generate from operations over the last four quarters?", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": true, "cluster": "h1-019"}
+{"id": "h1-020", "question": "Compare capex intensity for CAT, PG and DG.", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": false, "cluster": "h1-020"}
+{"id": "h1-021", "question": "Compare profitability from operations for ADBE and Apple in the latest quarter.", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": true, "cluster": "h1-021"}
+{"id": "h1-022", "question": "Compare gross margin for CSCO, TXN and CAT over the last four quarters.", "as_of": "2026-12-27T00:00:00Z", "category": "level", "paraphrase": false, "cluster": "h1-022"}
+{"id": "h1-023", "question": "Compare revenue growth over the last eight quarters at ADBE and CSCO.", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": false, "cluster": "h1-023"}
+{"id": "h1-024", "question": "How fast did sales grow at LOW, DG and WMT?", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": true, "cluster": "h1-024"}
+{"id": "h1-025", "question": "Compare operating cash flow growth at KO, PG and CAT.", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": false, "cluster": "h1-025"}
+{"id": "h1-026", "question": "Compare growth in spending on fixed assets at TXN and NVDA.", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": true, "cluster": "h1-026"}
+{"id": "h1-027", "question": "Compare free cash flow growth at CSCO and ADBE.", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": false, "cluster": "h1-027"}
+{"id": "h1-028", "question": "How fast did the top line expand at CAT and TXN in the latest quarter versus a year ago?", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": true, "cluster": "h1-028"}
+{"id": "h1-029", "question": "Compare capital expenditure growth at LOW and DG.", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": false, "cluster": "h1-029"}
+{"id": "h1-030", "question": "Compare revenue growth at PG and KO for the latest fiscal year.", "as_of": "2026-12-27T00:00:00Z", "category": "growth", "paraphrase": false, "cluster": "h1-030"}
+{"id": "h1-031", "question": "Compare inventory turnover and operating working capital for LOW and DG.", "as_of": "2026-12-27T00:00:00Z", "category": "inventory", "paraphrase": false, "cluster": "h1-031"}
+{"id": "h1-032", "question": "How many times did CAT and TXN sell through their average stock?", "as_of": "2026-12-27T00:00:00Z", "category": "inventory", "paraphrase": true, "cluster": "h1-032"}
+{"id": "h1-033", "question": "Compare operating working capital for CSCO, AAPL and CAT.", "as_of": "2026-12-27T00:00:00Z", "category": "inventory", "paraphrase": false, "cluster": "h1-033"}
+{"id": "h1-034", "question": "How much of sales is tied up in receivables plus stock less payables at PG and KO?", "as_of": "2026-12-27T00:00:00Z", "category": "inventory", "paraphrase": true, "cluster": "h1-034"}
+{"id": "h1-035", "question": "Compare inventory turnover for LOW, WMT and COST.", "as_of": "2026-12-27T00:00:00Z", "category": "inventory", "paraphrase": false, "cluster": "h1-035"}
+{"id": "h1-036", "question": "Compare inventory turnover and current ratio for DG, PG and KO.", "as_of": "2026-12-27T00:00:00Z", "category": "inventory", "paraphrase": false, "cluster": "h1-036"}
+{"id": "h1-037", "question": "As of 2024-01-01, who improved operating margin the most while increasing capital expenditure, ADBE or CSCO?", "as_of": "2024-01-01T00:00:00Z", "category": "historical", "paraphrase": false, "cluster": "h1-037"}
+{"id": "h1-038", "question": "As of 2024-01-01, whose sales grew fastest, TXN, CAT or NVDA?", "as_of": "2024-01-01T00:00:00Z", "category": "historical", "paraphrase": true, "cluster": "h1-038"}
+{"id": "h1-039", "question": "Compare gross margin at LOW and DG as of 2023-01-01.", "as_of": "2023-01-01T00:00:00Z", "category": "historical", "paraphrase": false, "cluster": "h1-039"}
+{"id": "h1-040", "question": "As of 2025-01-01, compare profitability from operations at KO and PG.", "as_of": "2025-01-01T00:00:00Z", "category": "historical", "paraphrase": true, "cluster": "h1-040"}
+{"id": "h1-041", "question": "Compare operating cash flow at ADBE and MSFT as of 2022-07-01.", "as_of": "2022-07-01T00:00:00Z", "category": "historical", "paraphrase": false, "cluster": "h1-041"}
+{"id": "h1-042", "question": "As of 2024-07-01, how much did spending on fixed assets grow at CAT and CSCO?", "as_of": "2024-07-01T00:00:00Z", "category": "historical", "paraphrase": true, "cluster": "h1-042"}
+{"id": "h1-043", "question": "As of 2025-04-01, compare free cash flow margin at TXN and AAPL.", "as_of": "2025-04-01T00:00:00Z", "category": "historical", "paraphrase": false, "cluster": "h1-043"}
+{"id": "h1-044", "question": "Compare inventory turnover at LOW and WMT as of 2023-10-01.", "as_of": "2023-10-01T00:00:00Z", "category": "historical", "paraphrase": false, "cluster": "h1-044"}
+{"id": "h1-045", "question": "Explain the differences in operating margin between ADBE and CSCO.", "as_of": "2026-12-27T00:00:00Z", "category": "explanation", "paraphrase": false, "cluster": "h1-045"}
+{"id": "h1-046", "question": "Break down the change in profitability from operations by cost line for LOW and DG.", "as_of": "2026-12-27T00:00:00Z", "category": "explanation", "paraphrase": true, "cluster": "h1-046"}
+{"id": "h1-047", "question": "Explain the change in operating margin at TXN and CAT.", "as_of": "2026-12-27T00:00:00Z", "category": "explanation", "paraphrase": false, "cluster": "h1-047"}
+{"id": "h1-048", "question": "Explain the differences in operating margin for PG and KO over the last four quarters.", "as_of": "2026-12-27T00:00:00Z", "category": "explanation", "paraphrase": false, "cluster": "h1-048"}
+{"id": "h1-049", "question": "What accounts for the gap in operating profit per dollar of sales between CSCO and MSFT?", "as_of": "2026-12-27T00:00:00Z", "category": "explanation", "paraphrase": true, "cluster": "h1-049"}
+{"id": "h1-050", "question": "Explain the change in operating margin for LOW, COST and WMT.", "as_of": "2026-12-27T00:00:00Z", "category": "explanation", "paraphrase": false, "cluster": "h1-050"}
+{"id": "h1-051", "question": "Compare operating margin for JPM and CAT.", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": false, "cluster": "h1-051"}
+{"id": "h1-052", "question": "How much cash was left after capex at JPM, ADBE and PG?", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": true, "cluster": "h1-052"}
+{"id": "h1-053", "question": "Compare cloud operating margin for ADBE and MSFT.", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": false, "cluster": "h1-053"}
+{"id": "h1-054", "question": "Who earned the highest return on AI infrastructure investments, CSCO or TXN?", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": true, "cluster": "h1-054"}
+{"id": "h1-055", "question": "Compare revenue per employee at LOW and DG.", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": false, "cluster": "h1-055"}
+{"id": "h1-056", "question": "Who will sell more next year, KO or PG?", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": true, "cluster": "h1-056"}
+{"id": "h1-057", "question": "Should I buy CAT or TXN?", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": true, "cluster": "h1-057"}
+{"id": "h1-058", "question": "Compare gross margin over the last seven quarters at ADBE and CSCO.", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": false, "cluster": "h1-058"}
+{"id": "h1-059", "question": "Which is better, LOW or WMT?", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": true, "cluster": "h1-059"}
+{"id": "h1-060", "question": "Compare operating margin for ADBE, CSCO, TXN, PG, KO and CAT.", "as_of": "2026-12-27T00:00:00Z", "category": "unsupported", "paraphrase": false, "cluster": "h1-060"}
