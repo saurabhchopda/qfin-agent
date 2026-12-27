@@ -162,6 +162,8 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     if request.window:
         window = request.window
     phrases, rest = _phrases(text, glossary)
+    if window.kind == "latest_quarter":
+        rest = re.sub(r"\b(?:versus|vs|compared (?:with|to)) a year ago\b", " ", rest)
     if "generate from operations" in text:
         rest = rest.replace("how much cash", " ")
     metrics = list(dict.fromkeys(k for _, k in phrases))

@@ -131,3 +131,12 @@ def test_historical_instant_and_sell_through():
         "inventory_turnover"
     ]
     assert parse("Should I sell Apple or Microsoft?").status == "unsupported"
+
+
+def test_year_ago_is_a_quarterly_comparison_only():
+    question = "Compare operating margin for Apple and Microsoft in the latest quarter versus a year ago."
+    intent = parse(question)
+    assert intent.status == "ok"
+    assert intent.window.kind == "latest_quarter"
+    assert parse(question.replace("a year ago", "five years ago")).status != "ok"
+    assert parse(question.replace("in the latest quarter ", "")).status != "ok"
