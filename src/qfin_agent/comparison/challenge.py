@@ -6,6 +6,7 @@ from decimal import Decimal, localcontext
 from typing import Literal
 
 from qfin_agent.comparison.contracts import Challenge, ChallengeTest, ComparisonPlan, Draft, IssuerResult
+from qfin_agent.comparison.entities import display_name
 from qfin_agent.comparison.ranking import rank
 from qfin_agent.financials.contracts import Cell, Node
 
@@ -53,7 +54,7 @@ def _sensitivity(plan: ComparisonPlan, draft: Draft) -> list[Challenge]:
             Challenge(
                 test="endpoint_definition",
                 severity="qualifies",
-                finding=f"First versus last quarter puts {other.leader} ahead among full-window qualifiers.",
+                finding=f"First versus last quarter puts {display_name(other.leader)} ahead.",
                 cell_ids=[c.cell_id for c in endpoints],
             )
         )
@@ -80,15 +81,13 @@ def _sensitivity(plan: ComparisonPlan, draft: Draft) -> list[Challenge]:
         if len(alternatives) == len(changes):
             alt = rank(alternatives, metric, [], intent.order)
             if alt.leader and alt.leader != leader:
-                flips.append(("first", "second", "third", "fourth")[skip] + " pair → " + alt.leader)
+                flips.append(("First", "Second", "Third", "Fourth")[skip] + " pair → " + alt.leader)
     if flips:
         found.append(
             Challenge(
                 test="drop_one_quarter",
                 severity="qualifies" if len(flips) >= 2 else "informs",
-                finding="Holding the qualifying group fixed, omitting matching quarters changes the lead. "
-                + ", ".join(flips)
-                + ".",
+                finding="The lead also changes when we omit matching quarters. " + ", ".join(flips) + ".",
                 cell_ids=[c.cell_id for c in quarters],
             )
         )

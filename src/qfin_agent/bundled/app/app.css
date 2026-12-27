@@ -108,3 +108,6 @@ pre { white-space:pre-wrap; font-size:.85rem }
   .step { padding-left:8px }
   .panel { padding-inline:12px }
 }
+
+.filter { width:min(100%, 32rem) }
+.card a { font-weight:600; text-underline-offset:3px }

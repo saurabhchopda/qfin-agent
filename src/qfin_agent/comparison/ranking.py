@@ -5,6 +5,7 @@ from decimal import ROUND_HALF_UP, Decimal, localcontext
 from typing import Literal
 
 from qfin_agent.comparison.contracts import ComparisonIntent, Conclusion, Condition, Ranking, RankRow
+from qfin_agent.comparison.entities import display_name
 from qfin_agent.financials.contracts import Basis, Cell, Unit
 from qfin_agent.financials.registry import METRICS
 
@@ -203,6 +204,6 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
         kind="leader",
         strength=strength,
         leader=ranking.leader,
-        headline=f"{ranking.leader} leads. {ranking.definition} " + " versus ".join(values) + ".",
+        headline=f"{display_name(winners[0].issuer_id)} leads. " + " versus ".join(values) + ". " + ranking.definition,
         detail="",
     )

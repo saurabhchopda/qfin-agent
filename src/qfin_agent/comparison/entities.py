@@ -29,6 +29,11 @@ def _aliases() -> dict[str, list[str]]:
     return json.loads((ROOT / "aliases.json").read_text("utf-8"))
 
 
+def display_name(key: str) -> str:
+    names = _aliases().get(key)
+    return f"{names[0]} ({key})" if names else key
+
+
 def identifiers(entity: Entity) -> set[str]:
     return {entity.issuer_id, *entity.tickers, str(entity.cik), str(entity.cik).zfill(10)}
 

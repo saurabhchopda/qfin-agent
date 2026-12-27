@@ -96,6 +96,7 @@ async function library(root) {
     .sort((a,b) => b.as_of.localeCompare(a.as_of));
   const filter = el('input');
   filter.placeholder = 'Filter by company or question';
+  filter.className = 'filter';
   filter.type = 'search';
   filter.setAttribute('aria-label',filter.placeholder);
   const results = el('div');
@@ -122,13 +123,13 @@ function companies(root) {
     const section = panel(e.issuer_id+' · '+e.name);
     const content = el('div');
     section.append(el('p','note','Latest quarter '+(e.latest_quarter || 'unavailable')+' · Fiscal year end '+
-      e.fiscal_year_end+' · '+e.filing_count+' filings · '+e.passage_count+' passages'),content);
+      (e.fiscal_year_end.replace(/^(\d\d)(\d\d)$/, '$1-$2') || 'unknown')+' · '+e.filing_count+' filings · '+e.passage_count+' passages'),content);
     section.ontoggle = async () => {
       if (!section.open || content.childElementCount) return;
       try {
         const coverage = await api('issuers/'+e.cik+'/coverage');
         content.append(table(['Metric','Availability','Reason'],coverage.cells.map(c =>
-          [label(c.metric_id),label(c.status),c.gap?.detail || 'Available']),'Coverage'));
+          [label(c.metric_id),label(c.status),c.gap?.detail || '—']),'Coverage'));
         const details = panel('Quality findings');
         for (const finding of coverage.findings) details.append(el('p','note',label(finding.code)+' · '+finding.detail));
         content.append(details);

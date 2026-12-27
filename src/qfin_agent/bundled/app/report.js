@@ -64,7 +64,7 @@ function bridgePanel(record, trace) {
   const body = el('div');
   function plot() {
     const bridge = record.bridges[select.selectedIndex];
-    const names = {general_administrative:'G&A', selling_general_administrative:'SG&A',
+    const names = {cost_of_revenue:'Gross margin effect', general_administrative:'G&A', selling_general_administrative:'SG&A',
       selling_marketing:'Sales & marketing', research_development:'R&D'};
     const rows = bridge.rows.map(row => ({...row,title:names[row.line] || label(row.line)}));
     rows.push({title:'Other operating lines', contribution_bps:bridge.other_bps, node_id:bridge.other_node_id});
@@ -108,7 +108,8 @@ export function renderComparison(root, record, formulas = {}, retry = null) {
     root.append(actions);
   }
   for (const rank of record.rankings) {
-    root.append(el('h3','',rank.definition), rankTable(record,rank,trace));
+    const title = result.headline.includes(rank.definition) ? label(rank.metric_id)+' ranking' : rank.definition;
+    root.append(el('h3','',title), rankTable(record,rank,trace));
   }
   if (record.windows.length) {
     const windows = el('div','calendars');
@@ -147,7 +148,7 @@ export function renderComparison(root, record, formulas = {}, retry = null) {
       el('p','',claim.text));
     for (const id of claim.passage_ids) {
       const p = record.passages[id];
-      section.append(p.issuer_id+' · '+p.period_end+' · ',filingLink(p));
+      section.append(p.issuer_id+' · '+(p.form.startsWith('10-K') ? 'Year' : 'Quarter')+' ended '+p.period_end+' · ',filingLink(p));
     }
     root.append(section);
   }
