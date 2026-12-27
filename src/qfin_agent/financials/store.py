@@ -116,6 +116,11 @@ class FinancialStore:
         self._db.row_factory = sqlite3.Row
         self._db.execute("PRAGMA busy_timeout = 5000")
         self._db.execute("PRAGMA foreign_keys = ON")
+        if self._db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fin_schema'").fetchone():
+            version = self._db.execute("SELECT COALESCE(MAX(version),0) FROM fin_schema").fetchone()[0]
+            if version > 1:
+                self._db.close()
+                raise ValueError(f"Financial schema {version} is newer than supported. Please upgrade QFin Agent.")
         with self._db:
             self._db.executescript(_SCHEMA)
             for table in _TABLES:

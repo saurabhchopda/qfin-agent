@@ -7,26 +7,19 @@ from decimal import Decimal, localcontext
 
 from qfin_agent.financials.contracts import FactRow, FilingRef, Finding
 from qfin_agent.financials.edgar import PERIODIC, TRANSITION
+from qfin_agent.financials.periods import (
+    DAY,
+    QUARTER,
+    YEAR,
+    Period,
+    Quarter,
+    Vintages,
+    derived,
+    observations,
+    quarters,
+    vintages,
+)
 from qfin_agent.financials.registry import ConceptMap
-
-Period = tuple[str, date | None, date]
-
-
-def observations(rows: Sequence[FactRow], concepts: ConceptMap) -> dict[Period, dict[str, list[FactRow]]]:
-    """Keep all values of the selected tag, so a conflict cannot be hidden by a fallback."""
-    groups: dict[Period, dict[str, list[FactRow]]] = defaultdict(dict)
-    tags = {tag: (key, i) for key, spec in concepts.concepts.items() for i, tag in enumerate(spec.tags)}
-    for row in rows:
-        if row.unit != "USD" or row.tag not in tags or row.form not in PERIODIC:
-            continue
-        key, priority = tags[row.tag]
-        group = groups[row.accession, row.start, row.end]
-        items = group.get(key, [])
-        if not items or priority < tags[items[0].tag][1]:
-            group[key] = [row]
-        elif row.tag == items[0].tag and all(old.value != row.value for old in items):
-            items.append(row)
-    return groups
 
 
 def _costs(values: dict[str, Decimal]) -> Decimal | None:
@@ -45,7 +38,14 @@ def _costs(values: dict[str, Decimal]) -> Decimal | None:
     return sum((values[line] for line in lines if line in values), Decimal())
 
 
-def quality_checks(rows: Sequence[FactRow], filings: Sequence[FilingRef], concepts: ConceptMap) -> list[Finding]:
+def quality_checks(
+    rows: Sequence[FactRow],
+    filings: Sequence[FilingRef],
+    concepts: ConceptMap,
+    *,
+    series: dict[str, Vintages] | None = None,
+    blocked: set[str] | None = None,
+) -> list[Finding]:
     """Run on one issuer, either at ingestion or after applying both clocks on read."""
     findings: list[Finding] = []
     releases = [f for f in filings if f.form == "8-K" and "2.02" in f.items]
@@ -98,18 +98,18 @@ def quality_checks(rows: Sequence[FactRow], filings: Sequence[FilingRef], concep
         span = f"{start} to {end}"
         values = {k: v[0].value for k, v in group.items() if len(v) == 1}
         for key, value in values.items():
-            series = key, start, end
-            if series in previous and previous[series] != value:
+            identity_key = key, start, end
+            if identity_key in previous and previous[identity_key] != value:
                 findings.append(
                     Finding(
                         cik=cik,
                         code="restated",
                         severity="info",
                         accession=accession,
-                        detail=f"{key} {span} changed from {previous[series]} to {value}.",
+                        detail=f"{key} {span} changed from {previous[identity_key]} to {value}.",
                     )
                 )
-            previous[series] = value
+            previous[identity_key] = value
         if not start:
             continue
         with localcontext() as ctx:
@@ -144,6 +144,8 @@ def quality_checks(rows: Sequence[FactRow], filings: Sequence[FilingRef], concep
             implied = costs + values["operating_income"]
             if remainder := values["revenue"] - implied:
                 other = next((r for r in alternatives[period] if r.value == implied), None)
+                if other and blocked is not None:
+                    blocked.add(group["revenue"][0].fact_id)
                 findings.append(
                     Finding(
                         cik=cik,
@@ -152,6 +154,71 @@ def quality_checks(rows: Sequence[FactRow], filings: Sequence[FilingRef], concep
                         accession=accession,
                         detail=f"{span} operating income remainder USD {remainder}."
                         + (f" Identity closes with {other.tag}." if other else ""),
+                    )
+                )
+    if rows:
+        findings.extend(period_checks(rows[0].cik, series or vintages(rows, concepts)))
+    return findings
+
+
+def rounding_unit(*values: Decimal) -> Decimal:
+    unit = Decimal(1_000_000)
+    with localcontext(prec=40):
+        while unit > 1 and any(x % unit for x in values):
+            unit /= 10
+    return unit
+
+
+def period_checks(cik: int, series: dict[str, Vintages]) -> list[Finding]:
+    findings = []
+    for key, v in series.items():
+        for (start, end), items in v.spans.items():
+            if not start:
+                continue
+            days = (end - start).days + 1
+            if days not in QUARTER and days not in YEAR and not (154 <= days <= 303):
+                findings.append(
+                    Finding(
+                        cik=cik,
+                        code="span_unclassified",
+                        severity="warn",
+                        accession=items[-1].row.accession,
+                        detail=f"{key} {start} to {end} spans {days} days.",
+                    )
+                )
+        qs = quarters(v)
+        previous = None
+        for end in sorted(qs):
+            q = qs[end]
+            if not isinstance(q, Quarter):
+                continue
+            if previous and q.start != previous + DAY:
+                findings.append(
+                    Finding(
+                        cik=cik,
+                        code="series_gap",
+                        severity="info",
+                        accession=q.facts[0].accession,
+                        detail=f"{key} discontinuity between {previous} and {q.start}.",
+                    )
+                )
+            previous = end
+        for end, candidate in derived(v).items():
+            reported = qs[end]
+            if not isinstance(reported, Quarter) or reported.derived or not isinstance(candidate, Quarter):
+                continue
+            annual, part = candidate.facts
+            if not annual.start or (end - annual.start).days + 1 not in YEAR:
+                continue
+            tolerance = 2 * rounding_unit(reported.value, annual.value, part.value)
+            if abs(candidate.value - reported.value) > tolerance:
+                findings.append(
+                    Finding(
+                        cik=cik,
+                        code="q4_agreement",
+                        severity="warn",
+                        accession=reported.facts[0].accession,
+                        detail=f"{key} {end} reported {reported.value}, derived {candidate.value}.",
                     )
                 )
     return findings

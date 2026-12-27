@@ -98,3 +98,12 @@ def test_accession_cannot_switch_issuer():
     with pytest.raises(EvidenceConflict, match="issuer"):
         store.ingest(IngestBatch(filings=[REF.model_copy(update={"cik": 2})]))
     assert store.watermark() == 1
+
+
+def test_newer_schema_requires_an_upgrade(tmp_path):
+    path = tmp_path / "evidence.sqlite"
+    FinancialStore(path).close()
+    with sqlite3.connect(path) as db:
+        db.execute("INSERT INTO fin_schema VALUES(2,'future')")
+    with pytest.raises(ValueError, match="upgrade"):
+        FinancialStore(path)
