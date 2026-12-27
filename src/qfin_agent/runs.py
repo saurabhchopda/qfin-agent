@@ -194,34 +194,44 @@ def new_trace_id() -> str:
     return structlog.contextvars.get_contextvars().get("trace_id") or uuid.uuid4().hex
 
 
-class RunStore:
-    """Write-once run folders: `<root>/<run_id>/record.json` and `timing.json`."""
+class WriteOnceStore[T: BaseModel]:
+    """Share immutable record storage, keeping path validation specific to each schema."""
 
-    def __init__(self, root: Path):
-        self._root = root
+    def __init__(self, root: Path, schema: type[T], prefix: str, sidecar: str):
+        self._root, self._schema, self._prefix, self._sidecar = root, schema, prefix, sidecar
 
-    def save(self, record: RunRecord, timing: RunTiming | None = None) -> Path:
-        """Save a run. Saving identical content again is a no-op; different content is an error."""
-        folder = self._folder(record.run_id)
+    def _folder(self, run_id: str) -> Path:
+        raise NotImplementedError
+
+    def _save(self, key: str, record: T, timing: BaseModel | None) -> Path:
+        folder = self._folder(key)
         body = record.model_dump_json(indent=2) + "\n"
         target = folder / "record.json"
         if target.exists():
             if target.read_text("utf-8") != body:
-                raise ValueError(f"{record.run_id} already exists with different content")
+                raise ValueError(f"{key} already exists with different content")
         else:
             _write_atomic(target, body)
-        if timing and not (folder / "timing.json").exists():
-            _write_atomic(folder / "timing.json", timing.model_dump_json(indent=2) + "\n")
+        if timing and not (folder / self._sidecar).exists():
+            _write_atomic(folder / self._sidecar, timing.model_dump_json(indent=2) + "\n")
         return folder
 
-    def load(self, run_id: str) -> RunRecord:
+    def load(self, run_id: str) -> T:
         path = self._folder(run_id) / "record.json"
         if not path.exists():
             raise KeyError(run_id)
-        return RunRecord.model_validate_json(path.read_text("utf-8"))
+        return self._schema.model_validate_json(path.read_text("utf-8"))
 
     def list_ids(self) -> list[str]:
-        return sorted(p.parent.name for p in self._root.glob("run-*/record.json"))
+        return sorted(p.parent.name for p in self._root.glob(f"{self._prefix}*/record.json"))
+
+
+class RunStore(WriteOnceStore[RunRecord]):
+    def __init__(self, root: Path):
+        super().__init__(root, RunRecord, "run-", "timing.json")
+
+    def save(self, record: RunRecord, timing: RunTiming | None = None) -> Path:
+        return self._save(record.run_id, record, timing)
 
     def _folder(self, run_id: str) -> Path:
         # IDs arrive from URLs and arguments, so only our own format may reach the filesystem.

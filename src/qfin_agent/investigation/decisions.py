@@ -136,29 +136,45 @@ class Branch:
                 )
             self.calls -= 1
             self.budget.attempts += 1
-            try:
-                async with asyncio.timeout(min(remaining, 20)):
-                    data = json.dumps(payload)
-                    if isinstance(provider, OpenAIProvider):
-                        raw, received, sent = await provider.complete_measured(system, data)
-                        if received is None or sent is None:
-                            self.budget.measured = False
-                        else:
-                            self.budget.input_tokens += received
-                            self.budget.output_tokens += sent
-                    else:
-                        self.budget.measured = False
-                        raw = await provider.complete(system, data)
-                result = schema.model_validate_json(strip_fence(raw), strict=True)
-            except ValidationError:
-                continue
-            except Exception:
-                # Provider exceptions can echo the request or credentials.
+            response = await request_decision(provider, system, payload, schema, min(remaining, 20))
+            if response.received is None or response.sent is None:
                 self.budget.measured = False
+            else:
+                self.budget.input_tokens += response.received
+                self.budget.output_tokens += response.sent
+            if response.value is None:
                 continue
+            result = response.value
             self.events.append(
                 Event(role=role, action="decision", detail=f"Received {schema.__name__.lower()}.", task_id=self.task_id)
             )
             return result
         self.fallback(role, "Provider or response validation failed. Using deterministic rules.")
         return default
+
+
+@dataclass(frozen=True)
+class Decision[T: Record]:
+    value: T | None
+    received: int | None
+    sent: int | None
+    error: str = ""
+
+
+async def request_decision[T: Record](
+    provider: ChatProvider, system: str, payload: dict[str, object], schema: type[T], timeout_s: float
+) -> Decision[T]:
+    """One counted provider attempt. Never return raw text or exception messages."""
+    received = sent = None
+    try:
+        async with asyncio.timeout(timeout_s):
+            data = json.dumps(payload)
+            if isinstance(provider, OpenAIProvider):
+                raw, received, sent = await provider.complete_measured(system, data)
+            else:
+                raw = await provider.complete(system, data)
+        return Decision(schema.model_validate_json(strip_fence(raw), strict=True), received, sent)
+    except ValidationError:
+        return Decision(None, received, sent, "ValidationError")
+    except Exception as error:
+        return Decision(None, None, None, type(error).__name__)
