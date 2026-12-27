@@ -1,0 +1,1840 @@
+{
+  "input_sha256": {
+    "dev/labels.jsonl": "fbed363065faa86936e09c2c650c604c499ca40c1e8e9a960ee6342e8e963d09",
+    "dev/questions.jsonl": "8d62284f280cbf352689ced36fe40d7d953657683cf1d4f40b84a28e623da9e8",
+    "dev/s1.jsonl.gz": "5e8ec12b39b715514d96a63dee78eacf3b0d904cd7e2f29390ef2731b2678269",
+    "shared/labels.jsonl": "f6d6d9746592106c7cbe3af725a5dca83112a69d4743435766af78e4537958e8",
+    "shared/questions.jsonl": "875dd65f94c8ba0c5d367e1dd87fca0779a0552b5e22d2477924c5a16ddac27b"
+  },
+  "limits": {
+    "concurrency": 3,
+    "deadline_s": 60,
+    "max_calls": 16,
+    "max_tools": 48
+  },
+  "scoring": "Accuracy covers keyed values only. Other comparison cells receive arithmetic and lineage checks.",
+  "splits": {
+    "dev": {
+      "correction": {
+        "harmful": [],
+        "repairs": [],
+        "revised": 0,
+        "withdrawals": []
+      },
+      "different_cells": [],
+      "paired": {
+        "S1_S2": {
+          "only_first": 0,
+          "only_second": 20,
+          "p_value": 1.9073486328125e-06,
+          "pairs": 48
+        },
+        "S1_S4": {
+          "only_first": 0,
+          "only_second": 34,
+          "p_value": 1.1641532182693481e-10,
+          "pairs": 48
+        },
+        "S1_S5": {
+          "only_first": 0,
+          "only_second": 34,
+          "p_value": 1.1641532182693481e-10,
+          "pairs": 48
+        },
+        "S2_S4": {
+          "only_first": 0,
+          "only_second": 14,
+          "p_value": 0.0001220703125,
+          "pairs": 48
+        },
+        "S2_S5": {
+          "only_first": 0,
+          "only_second": 14,
+          "p_value": 0.0001220703125,
+          "pairs": 48
+        },
+        "S4_S5": {
+          "only_first": 0,
+          "only_second": 0,
+          "p_value": 1.0,
+          "pairs": 48
+        }
+      },
+      "systems": {
+        "S1": {
+          "bridge_coverage": {
+            "count": 0,
+            "total": 72,
+            "wilson95": [
+              0.0,
+              0.050651
+            ]
+          },
+          "bridge_lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "citation_resolution": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "clusters": {
+            "count": 0,
+            "total": 48,
+            "wilson95": [
+              0.0,
+              0.0741
+            ]
+          },
+          "correct_abstention": {
+            "count": 0,
+            "total": 5,
+            "wilson95": [
+              0.0,
+              0.434482
+            ]
+          },
+          "correct_bridges": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "counts": {
+            "available": 0,
+            "claims": 0,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 542,
+            "labelled_bridge_values": 72,
+            "missing_errors": 542,
+            "objections": 0,
+            "period_errors": 0,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 0,
+            "total": 542,
+            "wilson95": [
+              0.0,
+              0.007038
+            ]
+          },
+          "failures": {
+            "alternatives": 1,
+            "bridges": 6,
+            "cells": 40,
+            "conditions": 11,
+            "disclosure": 25,
+            "goal": 40,
+            "issuers": 47,
+            "kind": 40,
+            "leader": 14,
+            "metrics": 42,
+            "objective": 14,
+            "ranking": 14,
+            "status": 46,
+            "strength": 13,
+            "windows": 40
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 15,
+            "wilson95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "identity_pass": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 37,
+              "total": 48,
+              "wilson95": [
+                0.634607,
+                0.866922
+              ]
+            },
+            "issuers": {
+              "count": 1,
+              "total": 48,
+              "wilson95": [
+                0.003687,
+                0.108992
+              ]
+            },
+            "metrics": {
+              "count": 6,
+              "total": 48,
+              "wilson95": [
+                0.058571,
+                0.247005
+              ]
+            },
+            "status": {
+              "count": 2,
+              "total": 48,
+              "wilson95": [
+                0.011502,
+                0.139757
+              ]
+            },
+            "windows": {
+              "count": 8,
+              "total": 48,
+              "wilson95": [
+                0.086955,
+                0.295778
+              ]
+            }
+          },
+          "leader": {
+            "count": 1,
+            "total": 15,
+            "wilson95": [
+              0.011867,
+              0.298165
+            ]
+          },
+          "lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "ranking": {
+            "count": 1,
+            "total": 15,
+            "wilson95": [
+              0.011867,
+              0.298165
+            ]
+          },
+          "required_disclosure": {
+            "count": 0,
+            "total": 25,
+            "wilson95": [
+              0.0,
+              0.133192
+            ]
+          },
+          "status_counts": {
+            "abstain": 1,
+            "clarify": 47
+          },
+          "strata": {},
+          "supported": {
+            "count": 0,
+            "total": 48,
+            "wilson95": [
+              0.0,
+              0.0741
+            ]
+          },
+          "unlabelled_values": 0,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 0
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          }
+        },
+        "S2": {
+          "bridge_coverage": {
+            "count": 72,
+            "total": 72,
+            "wilson95": [
+              0.949349,
+              1.0
+            ]
+          },
+          "bridge_lineage": {
+            "count": 278,
+            "total": 278,
+            "wilson95": [
+              0.98637,
+              1.0
+            ]
+          },
+          "citation_resolution": {
+            "count": 3335,
+            "total": 3335,
+            "wilson95": [
+              0.998849,
+              1.0
+            ]
+          },
+          "clusters": {
+            "count": 20,
+            "total": 48,
+            "wilson95": [
+              0.288497,
+              0.557187
+            ]
+          },
+          "correct_abstention": {
+            "count": 5,
+            "total": 5,
+            "wilson95": [
+              0.565518,
+              1.0
+            ]
+          },
+          "correct_bridges": {
+            "count": 72,
+            "total": 72,
+            "wilson95": [
+              0.949349,
+              1.0
+            ]
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 531,
+            "total": 531,
+            "wilson95": [
+              0.992818,
+              1.0
+            ]
+          },
+          "counts": {
+            "available": 2255,
+            "bridge_lineage": 278,
+            "bridge_values": 278,
+            "calculations": 3947,
+            "citations": 3335,
+            "correct": 531,
+            "correct_bridge_values": 72,
+            "covered": 531,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 542,
+            "labelled_bridge_values": 72,
+            "lineage": 2255,
+            "missing_errors": 11,
+            "objections": 0,
+            "period_errors": 0,
+            "published": 531,
+            "published_bridge_values": 72,
+            "resolved": 3335,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 531,
+            "total": 542,
+            "wilson95": [
+              0.964027,
+              0.98863
+            ]
+          },
+          "failures": {
+            "cells": 3,
+            "conditions": 9,
+            "disclosure": 25,
+            "kind": 1,
+            "leader": 1,
+            "metrics": 2,
+            "ranking": 6,
+            "status": 2,
+            "strength": 4,
+            "windows": 2
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 15,
+            "wilson95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "identity_pass": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 39,
+              "total": 48,
+              "wilson95": [
+                0.680601,
+                0.898086
+              ]
+            },
+            "issuers": {
+              "count": 48,
+              "total": 48,
+              "wilson95": [
+                0.9259,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            },
+            "status": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            },
+            "windows": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            }
+          },
+          "leader": {
+            "count": 14,
+            "total": 15,
+            "wilson95": [
+              0.701835,
+              0.988133
+            ]
+          },
+          "lineage": {
+            "count": 2255,
+            "total": 2255,
+            "wilson95": [
+              0.998299,
+              1.0
+            ]
+          },
+          "ranking": {
+            "count": 9,
+            "total": 15,
+            "wilson95": [
+              0.357468,
+              0.801755
+            ]
+          },
+          "required_disclosure": {
+            "count": 0,
+            "total": 25,
+            "wilson95": [
+              0.0,
+              0.133192
+            ]
+          },
+          "status_counts": {
+            "abstain": 5,
+            "answered": 38,
+            "clarify": 3,
+            "partial": 2
+          },
+          "strata": {},
+          "supported": {
+            "count": 20,
+            "total": 48,
+            "wilson95": [
+              0.288497,
+              0.557187
+            ]
+          },
+          "unlabelled_values": 1724,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 92
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          }
+        },
+        "S3": {
+          "status": "not run"
+        },
+        "S4": {
+          "bridge_coverage": {
+            "count": 72,
+            "total": 72,
+            "wilson95": [
+              0.949349,
+              1.0
+            ]
+          },
+          "bridge_lineage": {
+            "count": 278,
+            "total": 278,
+            "wilson95": [
+              0.98637,
+              1.0
+            ]
+          },
+          "citation_resolution": {
+            "count": 3335,
+            "total": 3335,
+            "wilson95": [
+              0.998849,
+              1.0
+            ]
+          },
+          "clusters": {
+            "count": 34,
+            "total": 48,
+            "wilson95": [
+              0.568207,
+              0.817584
+            ]
+          },
+          "correct_abstention": {
+            "count": 5,
+            "total": 5,
+            "wilson95": [
+              0.565518,
+              1.0
+            ]
+          },
+          "correct_bridges": {
+            "count": 72,
+            "total": 72,
+            "wilson95": [
+              0.949349,
+              1.0
+            ]
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 531,
+            "total": 531,
+            "wilson95": [
+              0.992818,
+              1.0
+            ]
+          },
+          "counts": {
+            "available": 2255,
+            "bridge_lineage": 278,
+            "bridge_values": 278,
+            "calculations": 3947,
+            "citations": 3335,
+            "correct": 531,
+            "correct_bridge_values": 72,
+            "covered": 531,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 542,
+            "labelled_bridge_values": 72,
+            "lineage": 2255,
+            "missing_errors": 11,
+            "objections": 0,
+            "period_errors": 0,
+            "published": 531,
+            "published_bridge_values": 72,
+            "resolved": 3335,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 531,
+            "total": 542,
+            "wilson95": [
+              0.964027,
+              0.98863
+            ]
+          },
+          "failures": {
+            "cells": 3,
+            "conditions": 9,
+            "disclosure": 2,
+            "kind": 1,
+            "leader": 1,
+            "metrics": 2,
+            "ranking": 6,
+            "status": 2,
+            "strength": 1,
+            "windows": 2
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 15,
+            "wilson95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "identity_pass": {
+            "count": 32,
+            "total": 32,
+            "wilson95": [
+              0.892821,
+              1.0
+            ]
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 39,
+              "total": 48,
+              "wilson95": [
+                0.680601,
+                0.898086
+              ]
+            },
+            "issuers": {
+              "count": 48,
+              "total": 48,
+              "wilson95": [
+                0.9259,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            },
+            "status": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            },
+            "windows": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            }
+          },
+          "leader": {
+            "count": 14,
+            "total": 15,
+            "wilson95": [
+              0.701835,
+              0.988133
+            ]
+          },
+          "lineage": {
+            "count": 2255,
+            "total": 2255,
+            "wilson95": [
+              0.998299,
+              1.0
+            ]
+          },
+          "ranking": {
+            "count": 9,
+            "total": 15,
+            "wilson95": [
+              0.357468,
+              0.801755
+            ]
+          },
+          "required_disclosure": {
+            "count": 23,
+            "total": 25,
+            "wilson95": [
+              0.750339,
+              0.97778
+            ]
+          },
+          "status_counts": {
+            "abstain": 5,
+            "answered": 38,
+            "clarify": 3,
+            "partial": 2
+          },
+          "strata": {},
+          "supported": {
+            "count": 34,
+            "total": 48,
+            "wilson95": [
+              0.568207,
+              0.817584
+            ]
+          },
+          "unlabelled_values": 1724,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 132
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 40,
+            "wilson95": [
+              0.0,
+              0.087622
+            ]
+          }
+        },
+        "S5": {
+          "bridge_coverage": {
+            "count": 72,
+            "total": 72,
+            "wilson95": [
+              0.949349,
+              1.0
+            ]
+          },
+          "bridge_lineage": {
+            "count": 278,
+            "total": 278,
+            "wilson95": [
+              0.98637,
+              1.0
+            ]
+          },
+          "citation_resolution": {
+            "count": 3335,
+            "total": 3335,
+            "wilson95": [
+              0.998849,
+              1.0
+            ]
+          },
+          "clusters": {
+            "count": 34,
+            "total": 48,
+            "wilson95": [
+              0.568207,
+              0.817584
+            ]
+          },
+          "correct_abstention": {
+            "count": 5,
+            "total": 5,
+            "wilson95": [
+              0.565518,
+              1.0
+            ]
+          },
+          "correct_bridges": {
+            "count": 72,
+            "total": 72,
+            "wilson95": [
+              0.949349,
+              1.0
+            ]
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 531,
+            "total": 531,
+            "wilson95": [
+              0.992818,
+              1.0
+            ]
+          },
+          "counts": {
+            "available": 2255,
+            "bridge_lineage": 278,
+            "bridge_values": 278,
+            "calculations": 3947,
+            "citations": 3335,
+            "correct": 531,
+            "correct_bridge_values": 72,
+            "covered": 531,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 542,
+            "labelled_bridge_values": 72,
+            "lineage": 2255,
+            "missing_errors": 11,
+            "objections": 0,
+            "period_errors": 0,
+            "published": 531,
+            "published_bridge_values": 72,
+            "resolved": 3335,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 531,
+            "total": 542,
+            "wilson95": [
+              0.964027,
+              0.98863
+            ]
+          },
+          "failures": {
+            "cells": 3,
+            "conditions": 9,
+            "disclosure": 2,
+            "kind": 1,
+            "leader": 1,
+            "metrics": 2,
+            "ranking": 6,
+            "status": 2,
+            "strength": 1,
+            "windows": 2
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 15,
+            "wilson95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "identity_pass": {
+            "count": 32,
+            "total": 32,
+            "wilson95": [
+              0.892821,
+              1.0
+            ]
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 39,
+              "total": 48,
+              "wilson95": [
+                0.680601,
+                0.898086
+              ]
+            },
+            "issuers": {
+              "count": 48,
+              "total": 48,
+              "wilson95": [
+                0.9259,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            },
+            "status": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            },
+            "windows": {
+              "count": 46,
+              "total": 48,
+              "wilson95": [
+                0.860243,
+                0.988498
+              ]
+            }
+          },
+          "leader": {
+            "count": 14,
+            "total": 15,
+            "wilson95": [
+              0.701835,
+              0.988133
+            ]
+          },
+          "lineage": {
+            "count": 2255,
+            "total": 2255,
+            "wilson95": [
+              0.998299,
+              1.0
+            ]
+          },
+          "ranking": {
+            "count": 9,
+            "total": 15,
+            "wilson95": [
+              0.357468,
+              0.801755
+            ]
+          },
+          "required_disclosure": {
+            "count": 23,
+            "total": 25,
+            "wilson95": [
+              0.750339,
+              0.97778
+            ]
+          },
+          "status_counts": {
+            "abstain": 5,
+            "answered": 38,
+            "clarify": 3,
+            "partial": 2
+          },
+          "strata": {},
+          "supported": {
+            "count": 34,
+            "total": 48,
+            "wilson95": [
+              0.568207,
+              0.817584
+            ]
+          },
+          "unlabelled_values": 1724,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 132
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 40,
+            "wilson95": [
+              0.0,
+              0.087622
+            ]
+          }
+        }
+      }
+    },
+    "shared": {
+      "correction": {
+        "harmful": [],
+        "repairs": [],
+        "revised": 0,
+        "withdrawals": []
+      },
+      "different_cells": [],
+      "paired": {
+        "S1_S2": {
+          "only_first": 8,
+          "only_second": 0,
+          "p_value": 0.0078125,
+          "pairs": 12
+        },
+        "S1_S4": {
+          "only_first": 8,
+          "only_second": 0,
+          "p_value": 0.0078125,
+          "pairs": 12
+        },
+        "S1_S5": {
+          "only_first": 8,
+          "only_second": 0,
+          "p_value": 0.0078125,
+          "pairs": 12
+        },
+        "S2_S4": {
+          "only_first": 0,
+          "only_second": 0,
+          "p_value": 1.0,
+          "pairs": 12
+        },
+        "S2_S5": {
+          "only_first": 0,
+          "only_second": 0,
+          "p_value": 1.0,
+          "pairs": 12
+        },
+        "S4_S5": {
+          "only_first": 0,
+          "only_second": 0,
+          "p_value": 1.0,
+          "pairs": 12
+        }
+      },
+      "systems": {
+        "S1": {
+          "bridge_coverage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "bridge_lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "citation_resolution": {
+            "count": 32,
+            "total": 32,
+            "wilson95": [
+              0.892821,
+              1.0
+            ]
+          },
+          "clusters": {
+            "count": 8,
+            "total": 12,
+            "wilson95": [
+              0.390622,
+              0.86188
+            ]
+          },
+          "correct_abstention": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_bridges": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 8,
+            "total": 8,
+            "wilson95": [
+              0.675592,
+              1.0
+            ]
+          },
+          "counts": {
+            "available": 8,
+            "citations": 32,
+            "claims": 8,
+            "correct": 8,
+            "covered": 8,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 12,
+            "lineage": 8,
+            "missing_errors": 4,
+            "objections": 0,
+            "period_errors": 0,
+            "published": 8,
+            "resolved": 32,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 8,
+            "total": 12,
+            "wilson95": [
+              0.390622,
+              0.86188
+            ]
+          },
+          "failures": {
+            "cells": 4,
+            "definition": 4,
+            "status": 4,
+            "windows": 4
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "identity_pass": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "issuers": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "status": {
+              "count": 8,
+              "total": 12,
+              "wilson95": [
+                0.390622,
+                0.86188
+              ]
+            },
+            "windows": {
+              "count": 8,
+              "total": 12,
+              "wilson95": [
+                0.390622,
+                0.86188
+              ]
+            }
+          },
+          "leader": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "lineage": {
+            "count": 8,
+            "total": 8,
+            "wilson95": [
+              0.675592,
+              1.0
+            ]
+          },
+          "ranking": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "required_disclosure": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "status_counts": {
+            "abstain": 4,
+            "answered": 8
+          },
+          "strata": {
+            "common": {
+              "count": 7,
+              "total": 10,
+              "wilson95": [
+                0.396778,
+                0.892209
+              ]
+            },
+            "net_sales": {
+              "count": 1,
+              "total": 2,
+              "wilson95": [
+                0.094531,
+                0.905469
+              ]
+            }
+          },
+          "supported": {
+            "count": 8,
+            "total": 12,
+            "wilson95": [
+              0.390622,
+              0.86188
+            ]
+          },
+          "unlabelled_values": 0,
+          "unsupported_per_100": 0.0,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 16
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          }
+        },
+        "S2": {
+          "bridge_coverage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "bridge_lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "citation_resolution": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "clusters": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "correct_abstention": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_bridges": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "counts": {
+            "available": 0,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 12,
+            "missing_errors": 12,
+            "objections": 0,
+            "period_errors": 0,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "failures": {
+            "cells": 12,
+            "metrics": 12,
+            "status": 12,
+            "windows": 12
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "identity_pass": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "issuers": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            },
+            "status": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            },
+            "windows": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            }
+          },
+          "leader": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "ranking": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "required_disclosure": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "status_counts": {
+            "abstain": 12
+          },
+          "strata": {
+            "common": {
+              "count": 0,
+              "total": 10,
+              "wilson95": [
+                0.0,
+                0.277533
+              ]
+            },
+            "net_sales": {
+              "count": 0,
+              "total": 2,
+              "wilson95": [
+                0.0,
+                0.65762
+              ]
+            }
+          },
+          "supported": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "unlabelled_values": 0,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 0
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          }
+        },
+        "S3": {
+          "status": "not run"
+        },
+        "S4": {
+          "bridge_coverage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "bridge_lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "citation_resolution": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "clusters": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "correct_abstention": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_bridges": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "counts": {
+            "available": 0,
+            "citations": 0,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 12,
+            "lineage": 0,
+            "missing_errors": 12,
+            "objections": 0,
+            "period_errors": 0,
+            "resolved": 0,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "failures": {
+            "cells": 12,
+            "metrics": 12,
+            "status": 12,
+            "windows": 12
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "identity_pass": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "issuers": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            },
+            "status": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            },
+            "windows": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            }
+          },
+          "leader": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "ranking": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "required_disclosure": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "status_counts": {
+            "abstain": 12
+          },
+          "strata": {
+            "common": {
+              "count": 0,
+              "total": 10,
+              "wilson95": [
+                0.0,
+                0.277533
+              ]
+            },
+            "net_sales": {
+              "count": 0,
+              "total": 2,
+              "wilson95": [
+                0.0,
+                0.65762
+              ]
+            }
+          },
+          "supported": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "unlabelled_values": 0,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 0
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          }
+        },
+        "S5": {
+          "bridge_coverage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "bridge_lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "citation_resolution": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "clusters": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "correct_abstention": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_bridges": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_gaps": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "correct_published": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "counts": {
+            "available": 0,
+            "citations": 0,
+            "decisions": 0,
+            "fallbacks": 0,
+            "formula_errors": 0,
+            "future_evidence": 0,
+            "labelled": 12,
+            "lineage": 0,
+            "missing_errors": 12,
+            "objections": 0,
+            "period_errors": 0,
+            "resolved": 0,
+            "retries": 0,
+            "revisions": 0,
+            "sign_errors": 0,
+            "substitutions": 0,
+            "unit_errors": 0,
+            "unsupported_claims": 0,
+            "value_errors": 0,
+            "withdrawals": 0
+          },
+          "coverage": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "failures": {
+            "cells": 12,
+            "metrics": 12,
+            "status": 12,
+            "windows": 12
+          },
+          "false_qualification": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "identity_pass": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "interpretation": {
+            "conditions": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "issuers": {
+              "count": 12,
+              "total": 12,
+              "wilson95": [
+                0.757506,
+                1.0
+              ]
+            },
+            "metrics": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            },
+            "status": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            },
+            "windows": {
+              "count": 0,
+              "total": 12,
+              "wilson95": [
+                0.0,
+                0.242494
+              ]
+            }
+          },
+          "leader": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "lineage": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "ranking": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "required_disclosure": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          },
+          "status_counts": {
+            "abstain": 12
+          },
+          "strata": {
+            "common": {
+              "count": 0,
+              "total": 10,
+              "wilson95": [
+                0.0,
+                0.277533
+              ]
+            },
+            "net_sales": {
+              "count": 0,
+              "total": 2,
+              "wilson95": [
+                0.0,
+                0.65762
+              ]
+            }
+          },
+          "supported": {
+            "count": 0,
+            "total": 12,
+            "wilson95": [
+              0.0,
+              0.242494
+            ]
+          },
+          "unlabelled_values": 0,
+          "unsupported_per_100": null,
+          "usage": {
+            "cost_usd": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_attempts": 0,
+            "tool_calls": 0
+          },
+          "verifier_objections": {
+            "count": 0,
+            "total": 0,
+            "wilson95": null
+          }
+        }
+      }
+    }
+  },
+  "version": "0.4.0"
+}
