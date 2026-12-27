@@ -13,7 +13,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from qfin_agent import __version__
+from qfin_agent.evals import INVESTIGATION_FROZEN_VERSION
 from qfin_agent.evidence import EvidenceStore
 from qfin_agent.evidence.bundle import BUNDLE, build_document, load_bundle
 from qfin_agent.evidence.models import Issuer
@@ -343,7 +343,7 @@ async def evaluate(
         store.close()
 
     summary = {
-        "code": __version__,
+        "code": INVESTIGATION_FROZEN_VERSION,
         "request_mode": mode,
         "provider": provider.model if provider else None,
         "limits": LIMITS,

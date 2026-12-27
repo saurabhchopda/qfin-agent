@@ -1,0 +1,1187 @@
+{
+  "run_id": "run-7150f9627c81c43b",
+  "parent_run_id": null,
+  "kind": "investigation",
+  "request": {
+    "question": "Apple's quarterly operating income fell. Did its operating margin also decline? Check the nine-month figure, explain the difference, and challenge the claim that lower R&D spending caused the quarterly result.",
+    "as_of": "2023-08-04T14:00:00Z",
+    "issuer": null,
+    "portfolio": null,
+    "portfolio_as_of": null,
+    "proposed_weight": null,
+    "policy": {
+      "max_position_weight": 0.15,
+      "max_gross_exposure": 1.0,
+      "max_drawdown_pct": 0.2
+    },
+    "commentary": "template",
+    "mode": "offline",
+    "feedback": true,
+    "max_calls": 24,
+    "max_tools": 24,
+    "concurrency": 3,
+    "deadline_s": 45.0
+  },
+  "interpretation": {
+    "status": "ok",
+    "issuer": {
+      "issuer_id": "AAPL",
+      "name": "Apple Inc.",
+      "ticker": "AAPL",
+      "aliases": [
+        "Apple"
+      ],
+      "cik": "0000320193",
+      "fictional": false
+    },
+    "metric": "operating_margin",
+    "months": 3,
+    "year_to_date": false,
+    "fiscal_year": null,
+    "fiscal_quarter": null,
+    "wants_explanation": true,
+    "message": "",
+    "options": []
+  },
+  "answer": {
+    "status": "answered",
+    "code": "improved",
+    "headline": "Operating margin improved by 29.98 basis points in the quarter ended 2023-07-01.",
+    "detail": "27.8162% to 28.1159% on a consolidated basis. Operating income changed -0.34% and net sales changed -1.40%.",
+    "options": []
+  },
+  "comparison": {
+    "metric": "operating_margin",
+    "months": 3,
+    "period_end": "2023-07-01",
+    "prior_period_end": "2022-06-25",
+    "scope": "consolidated",
+    "current_ratio": "0.2811594557257601134515935792266220032520",
+    "prior_ratio": "0.2781615014645788883665425089502043177955",
+    "change_bps": "29.97954261181225085051070276",
+    "direction": "improved",
+    "numerator_change_pct": "-0.3380135205408216328653146100",
+    "net_sales_change_pct": "-1.400691908050964934485709810",
+    "operands": [
+      {
+        "role": "current_numerator",
+        "concept": "operating_income",
+        "value": "22998",
+        "currency": "USD",
+        "scale": 1000000,
+        "months": 3,
+        "period_end": "2023-07-01",
+        "scope": "consolidated",
+        "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating income, 3 months ended 2023-07-01"
+      },
+      {
+        "role": "current_net_sales",
+        "concept": "net_sales",
+        "value": "81797",
+        "currency": "USD",
+        "scale": 1000000,
+        "months": 3,
+        "period_end": "2023-07-01",
+        "scope": "consolidated",
+        "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, net sales, 3 months ended 2023-07-01"
+      },
+      {
+        "role": "prior_numerator",
+        "concept": "operating_income",
+        "value": "23076",
+        "currency": "USD",
+        "scale": 1000000,
+        "months": 3,
+        "period_end": "2022-06-25",
+        "scope": "consolidated",
+        "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating income, 3 months ended 2022-06-25"
+      },
+      {
+        "role": "prior_net_sales",
+        "concept": "net_sales",
+        "value": "82959",
+        "currency": "USD",
+        "scale": 1000000,
+        "months": 3,
+        "period_end": "2022-06-25",
+        "scope": "consolidated",
+        "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, net sales, 3 months ended 2022-06-25"
+      }
+    ],
+    "formula": "10,000 x (22,998 / 81,797 - 23,076 / 82,959)"
+  },
+  "competing": [
+    {
+      "metric": "operating_margin",
+      "months": 9,
+      "period_end": "2023-07-01",
+      "prior_period_end": "2022-06-25",
+      "scope": "consolidated",
+      "current_ratio": "0.2972629830455397958384816210383713370571",
+      "prior_ratio": "0.3108106331078104555825131007094436883182",
+      "change_bps": "-135.4765006227065974403147967",
+      "direction": "declined",
+      "numerator_change_pct": "-7.627217245063092984144780680",
+      "net_sales_change_pct": "-3.417361974081306586188531870",
+      "operands": [
+        {
+          "role": "current_numerator",
+          "concept": "operating_income",
+          "value": "87332",
+          "currency": "USD",
+          "scale": 1000000,
+          "months": 9,
+          "period_end": "2023-07-01",
+          "scope": "consolidated",
+          "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "doc_id": "AAPL-0000320193-23-000077",
+          "locator": "Statement of operations, operating income, 9 months ended 2023-07-01"
+        },
+        {
+          "role": "current_net_sales",
+          "concept": "net_sales",
+          "value": "293787",
+          "currency": "USD",
+          "scale": 1000000,
+          "months": 9,
+          "period_end": "2023-07-01",
+          "scope": "consolidated",
+          "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "doc_id": "AAPL-0000320193-23-000077",
+          "locator": "Statement of operations, net sales, 9 months ended 2023-07-01"
+        },
+        {
+          "role": "prior_numerator",
+          "concept": "operating_income",
+          "value": "94543",
+          "currency": "USD",
+          "scale": 1000000,
+          "months": 9,
+          "period_end": "2022-06-25",
+          "scope": "consolidated",
+          "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "doc_id": "AAPL-0000320193-23-000077",
+          "locator": "Statement of operations, operating income, 9 months ended 2022-06-25"
+        },
+        {
+          "role": "prior_net_sales",
+          "concept": "net_sales",
+          "value": "304182",
+          "currency": "USD",
+          "scale": 1000000,
+          "months": 9,
+          "period_end": "2022-06-25",
+          "scope": "consolidated",
+          "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+          "doc_id": "AAPL-0000320193-23-000077",
+          "locator": "Statement of operations, net sales, 9 months ended 2022-06-25"
+        }
+      ],
+      "formula": "10,000 x (87,332 / 293,787 - 94,543 / 304,182)"
+    }
+  ],
+  "bridge": {
+    "steps": [
+      {
+        "label": "Gross margin as a share of sales",
+        "current_ratio": "0.4451630255388339425651307505165226108537",
+        "prior_ratio": "0.4325630733253775961619595221736038283972",
+        "contribution_bps": "125.9995221345634640317122834"
+      },
+      {
+        "label": "Operating expenses as a share of sales",
+        "current_ratio": "0.1640035698130738291135371712899006076017",
+        "prior_ratio": "0.1544015718607987077954170132233995106016",
+        "contribution_bps": "-96.01997952275121318120158067"
+      }
+    ],
+    "total_bps": "29.97954261181225085051070276",
+    "residual_bps": "3E-26",
+    "fact_ids": [
+      "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+      "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+      "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+      "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25",
+      "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+      "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+    ]
+  },
+  "narrative": null,
+  "commentary": null,
+  "evidence": [
+    {
+      "doc_id": "AAPL-0000320193-23-000077",
+      "issuer": "AAPL",
+      "form": "10-Q",
+      "title": "Apple Inc. Form 10-Q, fiscal Q3 2023",
+      "accession": "0000320193-23-000077",
+      "revision": 1,
+      "corrects": null,
+      "period_end": "2023-07-01",
+      "published_at": "2023-08-03T22:04:43Z",
+      "available_at": "2023-08-04T10:00:00Z",
+      "availability_basis": "reconstructed_public",
+      "availability_note": "EDGAR accepted the filing at 18:04:43 New York time on 2023-08-03, after the 17:30 cutoff, so first use is set to 06:00 the next business day. No system observed the arrival.",
+      "retrieved_at": "2026-12-25T07:28:08Z",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/R2.htm",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/aapl-20230701.htm",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/0000320193-23-000077-index.htm",
+        "https://s2.q4cdn.com/470004039/files/doc_earnings/2023/q3/filing/_10-Q-Q3-2023-As-Filed.pdf"
+      ],
+      "extraction": "bundled_normalized",
+      "content_sha256": "ae5459ba49827133f94dc7cc07f89dc42998e680f2dbc3002d366d441c73e3e0"
+    }
+  ],
+  "warnings": [],
+  "review_flags": [],
+  "policy": null,
+  "changed_rules": [],
+  "forecast": {
+    "status": "unavailable",
+    "reason": "No price history is stored for this issuer.",
+    "annualized_volatility_pct": null,
+    "horizon_sessions": 5,
+    "last_session": null,
+    "price_sha256": null,
+    "model_version": null,
+    "model_available_at": null,
+    "illustration": [],
+    "caveat": ""
+  },
+  "versions": {
+    "code": "0.3.0",
+    "run_schema": "run-1",
+    "corpus_sha256": "fba3be49d8ced6027b0832d4d932dd449e53f6a1404b16cbe9debc0c3c65bc65",
+    "prompt": null,
+    "language_model": null,
+    "volatility_model": null,
+    "policy": "policy-1-d76a8118"
+  },
+  "orders_placed": 0,
+  "investigation": {
+    "mode": "offline",
+    "request_version": "investigation-1",
+    "graph_version": "supervisor-1",
+    "tool_version": "filing-tools-1",
+    "snapshot": "3d90c57bfe75dc0d6314290b0459264e6534a6f4f93f558c121b5c428ffde88e",
+    "tasks": [
+      {
+        "task_id": "operating_margin-3m",
+        "role": "statements",
+        "purpose": "comparison",
+        "metric": "operating_margin",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "depends_on": [],
+        "premise": null
+      },
+      {
+        "task_id": "bridge-3m",
+        "role": "statements",
+        "purpose": "bridge",
+        "metric": "operating_margin",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "depends_on": [
+          "operating_margin-3m"
+        ],
+        "premise": null
+      },
+      {
+        "task_id": "cause-3m",
+        "role": "disclosure",
+        "purpose": "cause",
+        "metric": "operating_margin",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "depends_on": [
+          "operating_margin-3m"
+        ],
+        "premise": null
+      },
+      {
+        "task_id": "research-3m",
+        "role": "disclosure",
+        "purpose": "premise",
+        "metric": "research_and_development",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "depends_on": [],
+        "premise": "down"
+      },
+      {
+        "task_id": "operating_margin-9m",
+        "role": "statements",
+        "purpose": "comparison",
+        "metric": "operating_margin",
+        "months": 9,
+        "period_end": "2023-07-01",
+        "depends_on": [],
+        "premise": null
+      },
+      {
+        "task_id": "bridge-9m",
+        "role": "statements",
+        "purpose": "bridge",
+        "metric": "operating_margin",
+        "months": 9,
+        "period_end": "2023-07-01",
+        "depends_on": [
+          "operating_margin-9m"
+        ],
+        "premise": null
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "operating_margin-3m-v1",
+        "task_id": "operating_margin-3m",
+        "author": "statements",
+        "kind": "comparison",
+        "assertion": "Operating margin improved by 29.98 basis points in the quarter ended 2023-07-01.",
+        "subject": "AAPL",
+        "metric": "operating_margin",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "scope": "consolidated",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+        ],
+        "calculation_ids": [
+          "calc-56a4aa29f8c452a4"
+        ],
+        "rejects_premise": false
+      },
+      {
+        "claim_id": "bridge-3m-v1",
+        "task_id": "bridge-3m",
+        "author": "statements",
+        "kind": "bridge",
+        "assertion": "Accounting bridge for 3 months. Gross margin as a share of sales changed +126.00 bps, operating expenses as a share of sales +96.02 bps. Subtracting the expense change gives +29.98 bps using unrounded ratios.",
+        "subject": "AAPL",
+        "metric": "operating_margin",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "scope": "consolidated",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25"
+        ],
+        "calculation_ids": [
+          "calc-0f26f752e8b46848"
+        ],
+        "rejects_premise": false
+      },
+      {
+        "claim_id": "research-3m-v1",
+        "task_id": "research-3m",
+        "author": "disclosure",
+        "kind": "premise",
+        "assertion": "The spending premise is contradicted. R&D expense grew. Management reports “The growth in research and development (“R&D”) expense during the third quarter and first nine months of 2023 compared to the same periods in 2022 was driven primarily by increases in headcount-related expenses.”",
+        "subject": "AAPL",
+        "metric": "research_and_development",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "scope": "research and development",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077#p6"
+        ],
+        "calculation_ids": [],
+        "rejects_premise": true
+      },
+      {
+        "claim_id": "operating_margin-9m-v1",
+        "task_id": "operating_margin-9m",
+        "author": "statements",
+        "kind": "comparison",
+        "assertion": "Operating margin declined by 135.48 basis points in the 9 months ended 2023-07-01.",
+        "subject": "AAPL",
+        "metric": "operating_margin",
+        "months": 9,
+        "period_end": "2023-07-01",
+        "scope": "consolidated",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25"
+        ],
+        "calculation_ids": [
+          "calc-2c10a4e5cf1b485f"
+        ],
+        "rejects_premise": false
+      },
+      {
+        "claim_id": "bridge-9m-v1",
+        "task_id": "bridge-9m",
+        "author": "statements",
+        "kind": "bridge",
+        "assertion": "Accounting bridge for 9 months. Gross margin as a share of sales changed +19.35 bps, operating expenses as a share of sales +154.82 bps. Subtracting the expense change gives -135.48 bps using unrounded ratios.",
+        "subject": "AAPL",
+        "metric": "operating_margin",
+        "months": 9,
+        "period_end": "2023-07-01",
+        "scope": "consolidated",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25"
+        ],
+        "calculation_ids": [
+          "calc-f15e0e6db7ce7a29"
+        ],
+        "rejects_premise": false
+      }
+    ],
+    "calculations": {
+      "calc-56a4aa29f8c452a4": {
+        "metric": "operating_margin",
+        "months": 3,
+        "period_end": "2023-07-01",
+        "prior_period_end": "2022-06-25",
+        "scope": "consolidated",
+        "current_ratio": "0.2811594557257601134515935792266220032520",
+        "prior_ratio": "0.2781615014645788883665425089502043177955",
+        "change_bps": "29.97954261181225085051070276",
+        "direction": "improved",
+        "numerator_change_pct": "-0.3380135205408216328653146100",
+        "net_sales_change_pct": "-1.400691908050964934485709810",
+        "operands": [
+          {
+            "role": "current_numerator",
+            "concept": "operating_income",
+            "value": "22998",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 3,
+            "period_end": "2023-07-01",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, operating income, 3 months ended 2023-07-01"
+          },
+          {
+            "role": "current_net_sales",
+            "concept": "net_sales",
+            "value": "81797",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 3,
+            "period_end": "2023-07-01",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, net sales, 3 months ended 2023-07-01"
+          },
+          {
+            "role": "prior_numerator",
+            "concept": "operating_income",
+            "value": "23076",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 3,
+            "period_end": "2022-06-25",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, operating income, 3 months ended 2022-06-25"
+          },
+          {
+            "role": "prior_net_sales",
+            "concept": "net_sales",
+            "value": "82959",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 3,
+            "period_end": "2022-06-25",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, net sales, 3 months ended 2022-06-25"
+          }
+        ],
+        "formula": "10,000 x (22,998 / 81,797 - 23,076 / 82,959)"
+      },
+      "calc-0f26f752e8b46848": {
+        "steps": [
+          {
+            "label": "Gross margin as a share of sales",
+            "current_ratio": "0.4451630255388339425651307505165226108537",
+            "prior_ratio": "0.4325630733253775961619595221736038283972",
+            "contribution_bps": "125.9995221345634640317122834"
+          },
+          {
+            "label": "Operating expenses as a share of sales",
+            "current_ratio": "0.1640035698130738291135371712899006076017",
+            "prior_ratio": "0.1544015718607987077954170132233995106016",
+            "contribution_bps": "-96.01997952275121318120158067"
+          }
+        ],
+        "total_bps": "29.97954261181225085051070276",
+        "residual_bps": "3E-26",
+        "fact_ids": [
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+        ]
+      },
+      "calc-2c10a4e5cf1b485f": {
+        "metric": "operating_margin",
+        "months": 9,
+        "period_end": "2023-07-01",
+        "prior_period_end": "2022-06-25",
+        "scope": "consolidated",
+        "current_ratio": "0.2972629830455397958384816210383713370571",
+        "prior_ratio": "0.3108106331078104555825131007094436883182",
+        "change_bps": "-135.4765006227065974403147967",
+        "direction": "declined",
+        "numerator_change_pct": "-7.627217245063092984144780680",
+        "net_sales_change_pct": "-3.417361974081306586188531870",
+        "operands": [
+          {
+            "role": "current_numerator",
+            "concept": "operating_income",
+            "value": "87332",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 9,
+            "period_end": "2023-07-01",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, operating income, 9 months ended 2023-07-01"
+          },
+          {
+            "role": "current_net_sales",
+            "concept": "net_sales",
+            "value": "293787",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 9,
+            "period_end": "2023-07-01",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, net sales, 9 months ended 2023-07-01"
+          },
+          {
+            "role": "prior_numerator",
+            "concept": "operating_income",
+            "value": "94543",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 9,
+            "period_end": "2022-06-25",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, operating income, 9 months ended 2022-06-25"
+          },
+          {
+            "role": "prior_net_sales",
+            "concept": "net_sales",
+            "value": "304182",
+            "currency": "USD",
+            "scale": 1000000,
+            "months": 9,
+            "period_end": "2022-06-25",
+            "scope": "consolidated",
+            "fact_id": "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+            "doc_id": "AAPL-0000320193-23-000077",
+            "locator": "Statement of operations, net sales, 9 months ended 2022-06-25"
+          }
+        ],
+        "formula": "10,000 x (87,332 / 293,787 - 94,543 / 304,182)"
+      },
+      "calc-f15e0e6db7ce7a29": {
+        "steps": [
+          {
+            "label": "Gross margin as a share of sales",
+            "current_ratio": "0.4381439614414524808790041764952159217392",
+            "prior_ratio": "0.4362092431504822770578140718385703296053",
+            "contribution_bps": "19.34718290970203821190104657"
+          },
+          {
+            "label": "Operating expenses as a share of sales",
+            "current_ratio": "0.1408809783959126850405225554568445846821",
+            "prior_ratio": "0.1253986100426718214753009711291266412871",
+            "contribution_bps": "-154.8236835324086356522158433"
+          }
+        ],
+        "total_bps": "-135.4765006227065974403147967",
+        "residual_bps": "0E-25",
+        "fact_ids": [
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25"
+        ]
+      }
+    },
+    "verdicts": [
+      {
+        "claim_id": "operating_margin-3m-v1",
+        "status": "supported",
+        "reason": "Reopened eligible evidence and checked the requested period, scope and movement.",
+        "checked_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "claim_id": "bridge-3m-v1",
+        "status": "supported",
+        "reason": "Reopened eligible evidence and checked the requested period, scope and movement.",
+        "checked_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "claim_id": "research-3m-v1",
+        "status": "supported",
+        "reason": "Reopened eligible evidence and checked the requested period, scope and movement.",
+        "checked_ids": [
+          "AAPL-0000320193-23-000077#p6"
+        ]
+      },
+      {
+        "claim_id": "operating_margin-9m-v1",
+        "status": "supported",
+        "reason": "Reopened eligible evidence and checked the requested period, scope and movement.",
+        "checked_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "claim_id": "bridge-9m-v1",
+        "status": "supported",
+        "reason": "Reopened eligible evidence and checked the requested period, scope and movement.",
+        "checked_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25"
+        ]
+      }
+    ],
+    "accepted_ids": [
+      "operating_margin-3m-v1",
+      "bridge-3m-v1",
+      "research-3m-v1",
+      "operating_margin-9m-v1",
+      "bridge-9m-v1"
+    ],
+    "objections": [],
+    "revisions": [],
+    "sources": [
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating income, 3 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "operating income · 22,998 USD x 1,000,000 · 3 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, net sales, 3 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "net sales · 81,797 USD x 1,000,000 · 3 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating income, 3 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "operating income · 23,076 USD x 1,000,000 · 3 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, net sales, 3 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "net sales · 82,959 USD x 1,000,000 · 3 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, gross margin, 3 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "gross margin · 36,413 USD x 1,000,000 · 3 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, gross margin, 3 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "gross margin · 35,885 USD x 1,000,000 · 3 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating expenses, 3 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "operating expenses · 13,415 USD x 1,000,000 · 3 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating expenses, 3 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "operating expenses · 12,809 USD x 1,000,000 · 3 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077#p6",
+        "kind": "passage",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Apple Inc. Form 10-Q, fiscal Q3 2023, page 18 · Operating expenses: Research and Development",
+        "scope": "Research and development",
+        "text": "The growth in research and development (“R&D”) expense during the third quarter and first nine months of 2023 compared to the same periods in 2022 was driven primarily by increases in headcount-related expenses."
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating income, 9 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "operating income · 87,332 USD x 1,000,000 · 9 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, net sales, 9 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "net sales · 293,787 USD x 1,000,000 · 9 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating income, 9 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "operating income · 94,543 USD x 1,000,000 · 9 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, net sales, 9 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "net sales · 304,182 USD x 1,000,000 · 9 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, gross margin, 9 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "gross margin · 128,721 USD x 1,000,000 · 9 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, gross margin, 9 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "gross margin · 132,687 USD x 1,000,000 · 9 months ended 2022-06-25"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating expenses, 9 months ended 2023-07-01",
+        "scope": "consolidated",
+        "text": "operating expenses · 41,389 USD x 1,000,000 · 9 months ended 2023-07-01"
+      },
+      {
+        "evidence_id": "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25",
+        "kind": "cell",
+        "doc_id": "AAPL-0000320193-23-000077",
+        "locator": "Statement of operations, operating expenses, 9 months ended 2022-06-25",
+        "scope": "consolidated",
+        "text": "operating expenses · 38,144 USD x 1,000,000 · 9 months ended 2022-06-25"
+      }
+    ],
+    "events": [
+      {
+        "role": "supervisor",
+        "action": "assignment",
+        "detail": "Assigned comparison to statements for operating margin.",
+        "task_id": "operating_margin-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "supervisor",
+        "action": "assignment",
+        "detail": "Assigned bridge to statements for operating margin.",
+        "task_id": "bridge-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "supervisor",
+        "action": "assignment",
+        "detail": "Assigned cause to disclosure for operating margin.",
+        "task_id": "cause-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "supervisor",
+        "action": "assignment",
+        "detail": "Assigned premise to disclosure for research and development.",
+        "task_id": "research-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "supervisor",
+        "action": "assignment",
+        "detail": "Assigned comparison to statements for operating margin.",
+        "task_id": "operating_margin-9m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "supervisor",
+        "action": "assignment",
+        "detail": "Assigned bridge to statements for operating margin.",
+        "task_id": "bridge-9m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "statements",
+        "action": "tool",
+        "detail": "compare · operating_margin · 2023-07-01",
+        "task_id": "operating_margin-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "statements",
+        "action": "selection",
+        "detail": "Selected primary evidence.",
+        "task_id": "operating_margin-3m",
+        "claim_id": "operating_margin-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "role": "statements",
+        "action": "tool",
+        "detail": "bridge · operating_margin · 2023-07-01",
+        "task_id": "bridge-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "statements",
+        "action": "selection",
+        "detail": "Selected primary evidence.",
+        "task_id": "bridge-3m",
+        "claim_id": "bridge-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "role": "disclosure",
+        "action": "tool",
+        "detail": "search · operating margin change due to · 3 months ended 2023-07-01",
+        "task_id": "cause-3m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "disclosure",
+        "action": "tool",
+        "detail": "search · research and development expense R&D spending · 3 months ended 2023-07-01",
+        "task_id": "research-3m",
+        "claim_id": null,
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077#p6"
+        ]
+      },
+      {
+        "role": "disclosure",
+        "action": "selection",
+        "detail": "Selected primary evidence.",
+        "task_id": "research-3m",
+        "claim_id": "research-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077#p6"
+        ]
+      },
+      {
+        "role": "statements",
+        "action": "tool",
+        "detail": "compare · operating_margin · 2023-07-01",
+        "task_id": "operating_margin-9m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "statements",
+        "action": "selection",
+        "detail": "Selected primary evidence.",
+        "task_id": "operating_margin-9m",
+        "claim_id": "operating_margin-9m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "role": "statements",
+        "action": "tool",
+        "detail": "bridge · operating_margin · 2023-07-01",
+        "task_id": "bridge-9m",
+        "claim_id": null,
+        "evidence_ids": []
+      },
+      {
+        "role": "statements",
+        "action": "selection",
+        "detail": "Selected primary evidence.",
+        "task_id": "bridge-9m",
+        "claim_id": "bridge-9m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "tool",
+        "detail": "Reopen sources and check counterevidence.",
+        "task_id": "operating_margin-3m",
+        "claim_id": "operating_margin-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "verification",
+        "detail": "Supported. Reopened eligible evidence and checked the requested period, scope and movement.",
+        "task_id": "operating_margin-3m",
+        "claim_id": "operating_margin-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "tool",
+        "detail": "Reopen sources and check counterevidence.",
+        "task_id": "bridge-3m",
+        "claim_id": "bridge-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "verification",
+        "detail": "Supported. Reopened eligible evidence and checked the requested period, scope and movement.",
+        "task_id": "bridge-3m",
+        "claim_id": "bridge-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:3m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:3m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "tool",
+        "detail": "Reopen sources and check counterevidence.",
+        "task_id": "research-3m",
+        "claim_id": "research-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077#p6"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "verification",
+        "detail": "Supported. Reopened eligible evidence and checked the requested period, scope and movement.",
+        "task_id": "research-3m",
+        "claim_id": "research-3m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077#p6"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "tool",
+        "detail": "Reopen sources and check counterevidence.",
+        "task_id": "operating_margin-9m",
+        "claim_id": "operating_margin-9m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "verification",
+        "detail": "Supported. Reopened eligible evidence and checked the requested period, scope and movement.",
+        "task_id": "operating_margin-9m",
+        "claim_id": "operating_margin-9m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "tool",
+        "detail": "Reopen sources and check counterevidence.",
+        "task_id": "bridge-9m",
+        "claim_id": "bridge-9m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "action": "verification",
+        "detail": "Supported. Reopened eligible evidence and checked the requested period, scope and movement.",
+        "task_id": "bridge-9m",
+        "claim_id": "bridge-9m-v1",
+        "evidence_ids": [
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_income:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:net_sales:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:gross_margin:consolidated:9m:2022-06-25",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2023-07-01",
+          "AAPL-0000320193-23-000077:operating_expenses:consolidated:9m:2022-06-25"
+        ]
+      },
+      {
+        "role": "supervisor",
+        "action": "completion",
+        "detail": "Verified 5 findings.",
+        "task_id": null,
+        "claim_id": null,
+        "evidence_ids": []
+      }
+    ],
+    "unresolved": [
+      "cause-3m · No matching operating margin disclosure for this period."
+    ],
+    "contrary_ids": [
+      "AAPL-0000320193-23-000077#p6"
+    ],
+    "limitations": [
+      "Stored point-in-time evidence only. No live market observation.",
+      "The evidence does not establish management's explanation for the consolidated margin."
+    ]
+  }
+}
