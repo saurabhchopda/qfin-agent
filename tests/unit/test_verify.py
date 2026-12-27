@@ -361,6 +361,40 @@ def test_alignment_ranking_bridge_and_headline() -> None:
     } <= _failures(d, p, s)
 
 
+def test_between_company_bridge_uses_requested_period_even_when_margins_are_identical() -> None:
+    d, annual, s = _case()
+    d = replace(d, rankings=[], conclusion=Conclusion(kind="descriptive", headline="Margins", detail=""))
+    annual = replace(annual, intent=annual.intent.model_copy(update={"goal": "describe", "objective": None}))
+    latest = replace(
+        annual, intent=annual.intent.model_copy(update={"window": Window(kind="latest_quarter", quarters=4)})
+    )
+    bridge = d.bridges[0]
+    assert not _failures(d, annual, s)
+    assert _failures(d, latest, s) == {("bridge", bridge.total_node_id)}
+
+    start = ENDS[2] + timedelta(days=1)
+
+    def quarter_spread(key: str) -> Node:
+        spread = d.nodes[key]
+        ratios = []
+        for parent in spread.inputs:
+            ratio = d.nodes[parent]
+            # Each TTM operand is a four-quarter sum. Q4 alone gives the same ratio.
+            operands = [d.nodes[d.nodes[k].inputs[-1]] for k in ratio.inputs]
+            ratios.append(_node(d, "divide", ratio.value, "fraction", operands, start))
+        return _node(d, "change_bps", spread.value, "bps", ratios, start)
+
+    assert bridge.total_node_id
+    total = quarter_spread(bridge.total_node_id)
+    d.bridges[0] = bridge.model_copy(update={"total_node_id": total.node_id})
+    assert _failures(d, latest, s) == {("bridge", total.node_id)}  # Still uses annual costs.
+    row = bridge.rows[0]
+    quarterly = row.model_copy(update={"node_id": quarter_spread(row.node_id).node_id})
+    d.bridges[0] = d.bridges[0].model_copy(update={"rows": [quarterly]})
+    assert not _failures(d, latest, s)
+    assert _failures(d, annual, s) == {("bridge", total.node_id)}
+
+
 @pytest.mark.parametrize("fault", ["scope", "period", "direction", "amount", "verbatim", "line", "accession"])
 def test_quote_requires_source_scope_period_and_reconciliation(fault: str) -> None:
     quote = {"direction": QUOTE.replace("increased", "decreased"), "amount": QUOTE.replace("20%", "50%")}.get(

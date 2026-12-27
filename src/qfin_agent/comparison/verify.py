@@ -459,13 +459,16 @@ class _Replay:
         now, prior = self.args(total)
         issuer = b.subject
         current = self.plan.windows[issuer].quarter_ends[-1]
+        count = 4
         if b.kind == "over_time":
             _require(b.baseline == "ttm_prior", "Invalid baseline.")
             baseline, previous = issuer, self.prior(self.books[issuer], current)
         else:
             baseline, previous = b.baseline, self.plan.windows[b.baseline].quarter_ends[-1]
+            if self.plan.intent.window.kind == "latest_quarter":
+                count = 1
         for company, end, margin in [(issuer, current, now), (baseline, previous, prior)]:
-            self.level(self.books[company], "operating_margin", margin, end, 4, key)
+            self.level(self.books[company], "operating_margin", margin, end, count, key)
         _require(len({row.line for row in b.rows}) == len(b.rows), "Duplicate bridge line.")
         for row in b.rows:
             self.replay(row.node_id)
@@ -474,7 +477,12 @@ class _Replay:
             before, after = self.args(n)
             for ratio, margin, company in [(before, prior, baseline), (after, now, issuer)]:
                 _require(ratio.op == "divide" and ratio.inputs[1] == margin.inputs[1], "Wrong cost basis.")
-                self.flow(self.books[company], row.line, self.args(ratio)[0], margin.end, 4, key)
+                cost = self.args(ratio)[0]
+                _require(
+                    ratio.start == cost.start == margin.start and ratio.end == margin.end,
+                    "Cost and margin periods differ.",
+                )
+                self.flow(self.books[company], row.line, cost, margin.end, count, key)
         if b.other_node_id:
             self.replay(b.other_node_id)
             _require(self.draft.nodes[b.other_node_id].value == b.other_bps, "Incorrect residual.")
