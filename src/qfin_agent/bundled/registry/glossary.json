@@ -8,13 +8,18 @@
     ],
     "gross_margin": [
       "gross margin",
-      "gross profit margin"
+      "gross profit margin",
+      "gross profit as a share of sales",
+      "gross profit as a percentage of revenue"
     ],
     "operating_margin": [
       "operating margin",
       "operating margins",
       "operating profit margin",
-      "profitability from operations"
+      "profitability from operations",
+      "operating profit as a share of sales",
+      "operating income as a share of sales",
+      "operating profit as a percentage of revenue"
     ],
     "net_margin": [
       "net margin",
@@ -23,17 +28,22 @@
     "operating_cash_flow": [
       "operating cash flow",
       "cash from operations",
-      "cash flow from operations"
+      "cash flow from operations",
+      "generate from operations"
     ],
     "capital_expenditure": [
       "capital expenditure",
       "capital expenditures",
       "capex",
-      "capital spending"
+      "capital spending",
+      "spending on fixed assets",
+      "spending more on fixed assets",
+      "investment in fixed assets"
     ],
     "free_cash_flow": [
       "free cash flow",
-      "fcf"
+      "fcf",
+      "left after capex"
     ],
     "free_cash_flow_margin": [
       "free cash flow margin",
@@ -51,7 +61,9 @@
     "rnd_intensity": [
       "rnd intensity",
       "research and development intensity",
-      "r&d intensity"
+      "r&d intensity",
+      "spending on research as a share of sales",
+      "research spending as a share of sales"
     ],
     "current_ratio": [
       "current ratio",
@@ -60,11 +72,14 @@
     "inventory_turnover": [
       "inventory turnover",
       "inventory turns",
-      "stock turnover"
+      "stock turnover",
+      "sell through their average stock",
+      "turn over their inventory"
     ],
     "operating_working_capital": [
       "operating working capital",
-      "working capital"
+      "working capital",
+      "share of sales tied up in receivables plus stock less payables"
     ]
   },
   "lines": {

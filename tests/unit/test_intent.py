@@ -120,3 +120,14 @@ def test_fuzz():
     rng = random.Random(5)  # noqa: S311
     for _ in range(250):
         parse("".join(rng.choices(string.printable, k=rng.randint(3, 500))))
+
+
+def test_historical_instant_and_sell_through():
+    request = ComparisonRequest.model_validate(
+        {"question": "As of 2024-01-01, compare Apple and Microsoft on sales", "as_of": "2024-01-01T00:00:00Z"}
+    )
+    assert interpret(request, COMPANIES, GLOSSARY).status == "ok"
+    assert parse("How many times did Walmart and Costco sell through their average stock?").metrics == [
+        "inventory_turnover"
+    ]
+    assert parse("Should I sell Apple or Microsoft?").status == "unsupported"

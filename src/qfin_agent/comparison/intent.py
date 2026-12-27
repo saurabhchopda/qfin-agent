@@ -12,7 +12,7 @@ from qfin_agent.data.sessions import NEW_YORK
 from qfin_agent.financials.contracts import Entity
 from qfin_agent.financials.registry import METRICS, ROOT, Glossary
 
-_DATE = re.compile(r"\bas of\s+(\d{4}-\d\d-\d\d)\b", re.I)
+_DATE = re.compile(r"\b(?:as of|looking back to)\s+(\d{4}-\d\d-\d\d)\b", re.I)
 _JOIN = re.compile(r"\b(?:while|despite|and also|among (?:those|companies) (?:that|who))\b")
 _UP = re.compile(r"\b(?:rais\w*|increas\w*|ris(?:e|ing)|rose|higher|grew|grow(?:ing|th)?|improv\w*|expan\w*|up)\b")
 _DOWN = re.compile(r"\b(?:fell|falling|lower|declin\w*|decreas\w*|cut|reduc\w*|down|drop\w*)\b")
@@ -40,7 +40,7 @@ rank ranked ranking ranks readings reason reasons recent reduced reducing replay
 risen rising rose s same second separately show side smallest sources stronger strongest structure structures
 supports table tell than that the their them these they this time to total trailing trend trends ttm twelve
 undermine undermines up us using versus vs was weakens weaker were what which while who whose why widened window
-windows with worst would year you your yoy
+made much grown fast many times line assessment speaks shows windows with worst would year you your yoy
 """.split()  # noqa: SIM905
 )
 
@@ -137,7 +137,9 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
             ids = sorted(set(ids) | set(members))
             text = text.replace(group, " ")
     for day in _DATE.findall(raw):
-        if day != str(request.as_of.astimezone(NEW_YORK).date()):
+        if day != str(request.as_of.astimezone(NEW_YORK).date()) and not (
+            request.as_of.time() == time.min and day == str(request.as_of.date())
+        ):
             return clarify("The date in the question differs from the selected New York date.")
     financial = [i for i in ids if by_key[i].template == "financial"]
     if financial:
@@ -148,7 +150,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
             + ".",
         )
     for term, rule in glossary.unsupported.items():
-        if _phrase(text, term):
+        if _phrase(text.replace("sell through their average stock", " ") if term == "sell" else text, term):
             return refuse(term, rule.reason, rule.measurable)
     if named.unknown_companies:
         return clarify(f"Unknown company or term {named.unknown_companies[0]}.", sorted(by_key))
@@ -160,6 +162,8 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     if request.window:
         window = request.window
     phrases, rest = _phrases(text, glossary)
+    if "generate from operations" in text:
+        rest = rest.replace("how much cash", " ")
     metrics = list(dict.fromkeys(k for _, k in phrases))
     theme = next((k for k in glossary.themes if _phrase(text, k.replace("_", " "))), None)
     if theme:
@@ -183,7 +187,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     if join:
         constraint = text[join.end() :]
         targets = {k for pos, k in phrases if pos >= join.end()}
-        up, down = bool(_UP.search(constraint)), bool(_DOWN.search(constraint))
+        up, down = bool(_UP.search(constraint) or "spending more" in constraint), bool(_DOWN.search(constraint))
         if len(targets) != 1 or up == down:
             return clarify("Specify one measure and one direction for the condition.", metrics)
         conditions.append(Condition(metric_id=next(iter(targets)), direction="up" if up else "down"))
@@ -191,7 +195,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     changed = bool(_CHANGE.search(objective_text) or _UP.search(objective_text) or _DOWN.search(objective_text))
     if _RANK.search(objective_text) or join or theme == "operating_efficiency":
         goal = "rank_change" if changed and not re.search(r"\b(?:higher|lower)\b", objective_text) else "rank_level"
-    elif _EXPLAIN.search(text):
+    elif _EXPLAIN.search(text) or "break down" in text:
         goal = "explain_difference"
     objective = metrics[0] if goal.startswith("rank") and not theme else None
     if objective and join and not any(pos < join.start() for pos, _ in phrases):
@@ -226,5 +230,5 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
         conditions=conditions,
         window=window,
         reading=reading,
-        wants_explanation=bool(_EXPLAIN.search(text)),
+        wants_explanation=bool(_EXPLAIN.search(text) or "break down" in text or join),
     )
