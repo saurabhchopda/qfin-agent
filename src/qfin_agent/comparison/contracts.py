@@ -49,7 +49,7 @@ class ComparisonRequest(Record):
     metrics: list[str] = Field(default_factory=list, max_length=8)
     window: Window | None = None
     mode: Literal["offline", "model"] = "offline"
-    feedback: bool = True
+    feedback: bool = False
     commentary: bool = True
     max_calls: int = Field(16, ge=0, le=60)
     max_tools: int = Field(48, ge=8, le=160)

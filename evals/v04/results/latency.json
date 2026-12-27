@@ -1,0 +1,483 @@
+{
+  "setup": "Warm offline service with local SQLite and immutable files, including writes",
+  "cpus": 2,
+  "python": "3.12.3",
+  "platform": "Linux",
+  "peak_rss_kib": 159592,
+  "results": [
+    {
+      "scenario": 1,
+      "requests": 30,
+      "concurrency": 1,
+      "ms": {
+        "p50": 402.66,
+        "p95": 555.812
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 1.302,
+          "p95": 1.81
+        },
+        "check": {
+          "p50": 106.922,
+          "p95": 270.815
+        },
+        "compare": {
+          "p50": 19.308,
+          "p95": 26.833
+        },
+        "compose": {
+          "p50": 0.014,
+          "p95": 0.07
+        },
+        "dispatch": {
+          "p50": 0.031,
+          "p95": 0.103
+        },
+        "issuer": {
+          "p50": 5.267,
+          "p95": 7.74
+        },
+        "prepare": {
+          "p50": 158.108,
+          "p95": 233.433
+        },
+        "supervise": {
+          "p50": 0.296,
+          "p95": 0.474
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 1,
+      "requests": 30,
+      "concurrency": 2,
+      "ms": {
+        "p50": 952.23,
+        "p95": 1691.392
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 1.173,
+          "p95": 4.386
+        },
+        "check": {
+          "p50": 315.446,
+          "p95": 723.926
+        },
+        "compare": {
+          "p50": 21.086,
+          "p95": 230.526
+        },
+        "compose": {
+          "p50": 0.013,
+          "p95": 0.016
+        },
+        "dispatch": {
+          "p50": 0.033,
+          "p95": 0.173
+        },
+        "issuer": {
+          "p50": 5.885,
+          "p95": 25.346
+        },
+        "prepare": {
+          "p50": 428.918,
+          "p95": 799.72
+        },
+        "supervise": {
+          "p50": 19.479,
+          "p95": 117.031
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 2,
+      "requests": 30,
+      "concurrency": 1,
+      "ms": {
+        "p50": 281.711,
+        "p95": 429.102
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 0.666,
+          "p95": 1.346
+        },
+        "check": {
+          "p50": 70.335,
+          "p95": 146.83
+        },
+        "compare": {
+          "p50": 10.128,
+          "p95": 13.923
+        },
+        "compose": {
+          "p50": 0.014,
+          "p95": 0.016
+        },
+        "dispatch": {
+          "p50": 0.028,
+          "p95": 0.03
+        },
+        "issuer": {
+          "p50": 11.264,
+          "p95": 16.097
+        },
+        "prepare": {
+          "p50": 90.193,
+          "p95": 271.603
+        },
+        "supervise": {
+          "p50": 0.005,
+          "p95": 0.006
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 2,
+      "requests": 30,
+      "concurrency": 2,
+      "ms": {
+        "p50": 599.388,
+        "p95": 1365.336
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 0.729,
+          "p95": 2.684
+        },
+        "check": {
+          "p50": 177.161,
+          "p95": 521.988
+        },
+        "compare": {
+          "p50": 17.699,
+          "p95": 40.875
+        },
+        "compose": {
+          "p50": 0.013,
+          "p95": 0.037
+        },
+        "dispatch": {
+          "p50": 0.03,
+          "p95": 0.04
+        },
+        "issuer": {
+          "p50": 17.306,
+          "p95": 51.285
+        },
+        "prepare": {
+          "p50": 227.509,
+          "p95": 531.961
+        },
+        "supervise": {
+          "p50": 0.006,
+          "p95": 0.007
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 3,
+      "requests": 30,
+      "concurrency": 1,
+      "ms": {
+        "p50": 312.935,
+        "p95": 1211.031
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 1.011,
+          "p95": 2.254
+        },
+        "check": {
+          "p50": 81.69,
+          "p95": 382.617
+        },
+        "compare": {
+          "p50": 9.405,
+          "p95": 37.296
+        },
+        "compose": {
+          "p50": 0.014,
+          "p95": 0.02
+        },
+        "dispatch": {
+          "p50": 0.145,
+          "p95": 0.181
+        },
+        "issuer": {
+          "p50": 19.72,
+          "p95": 84.991
+        },
+        "prepare": {
+          "p50": 114.26,
+          "p95": 352.355
+        },
+        "supervise": {
+          "p50": 0.275,
+          "p95": 0.406
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 3,
+      "requests": 30,
+      "concurrency": 2,
+      "ms": {
+        "p50": 547.819,
+        "p95": 655.497
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 1.048,
+          "p95": 2.318
+        },
+        "check": {
+          "p50": 171.871,
+          "p95": 265.764
+        },
+        "compare": {
+          "p50": 9.104,
+          "p95": 15.06
+        },
+        "compose": {
+          "p50": 0.014,
+          "p95": 0.034
+        },
+        "dispatch": {
+          "p50": 0.14,
+          "p95": 0.175
+        },
+        "issuer": {
+          "p50": 19.628,
+          "p95": 23.59
+        },
+        "prepare": {
+          "p50": 195.854,
+          "p95": 294.59
+        },
+        "supervise": {
+          "p50": 38.128,
+          "p95": 128.276
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 3,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 4,
+      "requests": 30,
+      "concurrency": 1,
+      "ms": {
+        "p50": 217.079,
+        "p95": 347.323
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 0.964,
+          "p95": 1.181
+        },
+        "check": {
+          "p50": 68.014,
+          "p95": 145.718
+        },
+        "compare": {
+          "p50": 11.841,
+          "p95": 28.567
+        },
+        "compose": {
+          "p50": 0.014,
+          "p95": 0.015
+        },
+        "dispatch": {
+          "p50": 0.03,
+          "p95": 0.032
+        },
+        "issuer": {
+          "p50": 4.374,
+          "p95": 5.399
+        },
+        "prepare": {
+          "p50": 81.319,
+          "p95": 170.054
+        },
+        "supervise": {
+          "p50": 0.167,
+          "p95": 0.2
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 4,
+      "requests": 30,
+      "concurrency": 2,
+      "ms": {
+        "p50": 493.756,
+        "p95": 577.317
+      },
+      "node_ms": {
+        "challenge": {
+          "p50": 1.029,
+          "p95": 1.13
+        },
+        "check": {
+          "p50": 166.09,
+          "p95": 286.399
+        },
+        "compare": {
+          "p50": 12.776,
+          "p95": 20.06
+        },
+        "compose": {
+          "p50": 0.014,
+          "p95": 0.017
+        },
+        "dispatch": {
+          "p50": 0.031,
+          "p95": 0.035
+        },
+        "issuer": {
+          "p50": 4.701,
+          "p95": 9.572
+        },
+        "prepare": {
+          "p50": 179.26,
+          "p95": 263.388
+        },
+        "supervise": {
+          "p50": 11.702,
+          "p95": 24.742
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 4,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 5,
+      "requests": 30,
+      "concurrency": 1,
+      "ms": {
+        "p50": 1.379,
+        "p95": 2.703
+      },
+      "node_ms": {
+        "prepare": {
+          "p50": 0.75,
+          "p95": 0.932
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    },
+    {
+      "scenario": 5,
+      "requests": 30,
+      "concurrency": 2,
+      "ms": {
+        "p50": 2.828,
+        "p95": 4.342
+      },
+      "node_ms": {
+        "prepare": {
+          "p50": 0.752,
+          "p95": 2.548
+        }
+      },
+      "usage": {
+        "provider_attempts": 0,
+        "tool_calls": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": null
+      },
+      "cost": null,
+      "cache_requests": 0,
+      "cache_hits": 0
+    }
+  ]
+}

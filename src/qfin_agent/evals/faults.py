@@ -208,11 +208,15 @@ def inject(fault: str, draft: Draft, rng: Random, workflow: ComparisonWorkflow, 
         if a.position != 1 or b.position != 2:
             raise ValueError("Need two different ranks")
         rows = [b.model_copy(update={"position": 1}), a.model_copy(update={"position": 2}), *others]
+        from qfin_agent.comparison.entities import display_name
+
         swapped = table.model_copy(update={"rows": rows, "leader": b.issuer_id})
         conclusion = draft.conclusion.model_copy(
             update={
                 "leader": b.issuer_id,
-                "headline": draft.conclusion.headline.replace(f"{a.issuer_id} leads", f"{b.issuer_id} leads"),
+                "headline": draft.conclusion.headline.replace(
+                    f"{display_name(a.issuer_id)} leads", f"{display_name(b.issuer_id)} leads"
+                ),
             }
         )
         result = replace(draft, rankings=[swapped if t == table else t for t in draft.rankings], conclusion=conclusion)

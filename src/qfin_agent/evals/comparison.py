@@ -374,6 +374,7 @@ async def _comparison(system: str, case: Row, service: ComparisonService, waterm
     result: ComparisonRecord | Draft
     if system in {"S4", "S5"}:
         result, timing = await service.run(req, watermark)
+        service.records.save(result, timing)
         obs = Observation(system, result.status, usage=timing.usage)
         intent, windows = result.intent, result.windows
         events, checks, failures = result.events, result.checks, result.failures
@@ -770,8 +771,10 @@ def evaluate(split: str, systems: list[str], workspace: Path, output: Path, *, c
         raise ValueError("Unknown or duplicate system.")
     if check and (split != "dev" or set(selected) != set(OFFLINE)):
         raise ValueError("Check requires dev with S1, S2, S4 and S5.")
-    if split == "heldout" and not (DATA / split / "manifest.json").is_file():
-        raise ValueError("Held-out manifest is missing.")
+    if split == "heldout":
+        from qfin_agent.evals.seal import require_seal
+
+        require_seal(workspace)
     offline = [s for s in OFFLINE if s in selected]
     if not offline:
         raise ValueError("S3 requires a provider and cannot run offline.")

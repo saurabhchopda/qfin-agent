@@ -113,6 +113,10 @@ class ComparisonService:
             events = state["events"]
             checks = state["verification"].checks
             failures.extend(r.failure for k, r in sorted(state["results"].items()) if r.failure)
+            if state["corrected"] and state["excluded"]:
+                limits.append(
+                    "Verification excluded disputed inputs. Some sensitivity tests may no longer have enough quarters."
+                )
             if not draft.cells or any(c.status == "fail" for c in checks):
                 status = "abstain"
             elif failures or draft.conclusion.strength == "partial" or draft.conclusion.kind == "insufficient":

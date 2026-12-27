@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from qfin_agent.comparison.service import ComparisonService
 
 COMMANDS = (
+    "evaluate-comparisons",
     "compare",
     "ingest",
     "issuers",
@@ -421,7 +422,9 @@ def _add_comparisons(subparsers: argparse._SubParsersAction) -> None:
             parser.add_argument("--metric", action="append", default=[])
             parser.add_argument("--html", type=Path)
             parser.add_argument("--mode", choices=("offline", "model"), default="offline")
-            parser.add_argument("--no-feedback", action="store_true")
+            parser.add_argument(
+                "--feedback", action=argparse.BooleanOptionalAction, default=False, help="Allow one corrective pass"
+            )
             parser.add_argument("--no-commentary", action="store_true")
             parser.add_argument("--max-calls", type=int, default=16)
             parser.add_argument("--max-tools", type=int, default=48)
@@ -500,7 +503,7 @@ async def _compare(args: argparse.Namespace, service: ComparisonService) -> int:
                 issuers=args.issuer,
                 metrics=args.metric,
                 mode=args.mode,
-                feedback=not args.no_feedback,
+                feedback=args.feedback,
                 commentary=not args.no_commentary,
                 max_calls=args.max_calls,
                 max_tools=args.max_tools,
@@ -583,12 +586,47 @@ def _ingest(args: argparse.Namespace, service: ComparisonService) -> int:
     return 0
 
 
+def _evaluate_comparisons(args: argparse.Namespace) -> int:
+    import tempfile
+
+    from qfin_agent.evals import comparison, faults
+    from qfin_agent.evals.seal import require_seal
+
+    base = Path("evals/v04/results")
+    if args.split == "heldout":
+        require_seal(args.workspace)
+        output = args.output or base / "heldout"
+        if output.exists():
+            raise ValueError("Use a new output directory for a logged held-out attempt.")
+        if args.check or args.system:
+            raise ValueError("The held-out protocol runs all offline systems once.")
+        from qfin_agent.evals import commentary_study
+
+        ok = comparison.evaluate(args.split, [], args.workspace, output)
+        ok = commentary_study.evaluate(args.workspace, output) and ok
+    else:
+        output = args.output or (base if not args.system else Path("qfin-output/evaluation"))
+        with tempfile.TemporaryDirectory() as folder:
+            ok = comparison.evaluate("dev", args.system, Path(folder), output, check=args.check)
+        if not args.system:
+            ok = faults.evaluate(base if args.check else output, check=args.check) and ok
+    print("Comparison evaluation complete" if ok else "Comparison result mismatch", output)
+    return 0 if ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="qfin-agent", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_analyst(subparsers)
     _add_evaluate(subparsers)
+    evaluation = subparsers.add_parser("evaluate-comparisons", help="Replay comparative development studies")
+    evaluation.add_argument("--split", choices=["dev", "heldout"], default="dev")
+    evaluation.add_argument("--system", choices=["S1", "S2", "S3", "S4", "S5"], action="append", default=[])
+    evaluation.add_argument("--output", type=Path)
+    evaluation.add_argument("--check", action="store_true")
+    _add_workspace(evaluation)
+    evaluation.set_defaults(handler=_evaluate_comparisons)
     _add_comparisons(subparsers)
     _add_research(subparsers)
     return parser

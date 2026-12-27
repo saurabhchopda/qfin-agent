@@ -839,7 +839,7 @@
             "type": "number"
           },
           "feedback": {
-            "default": true,
+            "default": false,
             "title": "Feedback",
             "type": "boolean"
           },
@@ -1218,7 +1218,7 @@
             "type": "number"
           },
           "feedback": {
-            "default": true,
+            "default": false,
             "title": "Feedback",
             "type": "boolean"
           },

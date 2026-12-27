@@ -137,3 +137,21 @@ def test_historical_record_matches_database_without_future_filings(service, monk
     past, _ = asyncio.run(service.run(req, trimmed.watermark()))
     assert full.model_dump_json() == past.model_dump_json()
     trimmed.close()
+
+
+def test_correction_requires_opt_in_and_discloses_lost_inputs(service, monkeypatch):
+    assert not request().feedback
+    original = workflow.verify
+    attempts = []
+
+    def fault_once(draft, *args):
+        attempts.append(draft)
+        if len(attempts) == 1:
+            target = next(c for c in draft.cells if c.issuer_id == "MSFT" and c.basis == "quarter")
+            return Verification([], [ComparisonObjection(target.cell_id, "lineage", "excluded")])
+        return original(draft, *args)
+
+    monkeypatch.setattr(workflow, "verify", fault_once)
+    record, _ = asyncio.run(service.compare(request(feedback=True)))
+    assert len(attempts) == 2
+    assert any("sensitivity tests" in line for line in record.limitations)
