@@ -69,8 +69,8 @@ author-selected tuples in raw companyfacts and has no period, vintage or tag sel
 No product output supplies a label.
 
 For H-1 stratify 48 distinct numeric source cells by issuer and measure, cycling through
-nonempty issuer/measure groups in sorted order and taking the first unused cell by accession,
-statement, line and period per group each round. Use every fourth selected cell for a second
+issuers in sorted order. At each turn choose the least represented available measure
+(alphabetical tie break) and the first unused cell by accession, statement, line and period. Use every fourth selected cell for a second
 fresh session (12 repeats). Supply only the blank review CSV and SEC filing HTML to a fresh
 GPT-6.3 Astra session that wrote neither engine, verifier nor labels. Read printed statements,
 record statement name, row, column heading and number without inline XBRL, companyfacts,

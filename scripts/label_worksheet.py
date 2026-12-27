@@ -82,7 +82,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw", type=Path, help="Directory of cf_SYMBOL.json or cf_SYMBOL.json.gz")
     parser.add_argument("sheets", nargs="+", type=Path)
-    for path in (args := parser.parse_args()).sheets:
+    args = parser.parse_args()
+    for path in args.sheets:
         print(json.dumps({"sheet": path.name, "rows": worksheet(args.raw, path)}, default=str))
 
 

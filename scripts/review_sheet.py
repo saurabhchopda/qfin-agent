@@ -3,7 +3,7 @@
 import argparse
 import csv
 import sys
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 FIELDS = ("accession", "statement_name", "line_label", "period")
@@ -20,15 +20,24 @@ def sample(source: Path, count: int) -> list[tuple[str, ...]]:
                 raise ValueError("Incomplete filing coordinate")
             groups[group].append(coordinates)
 
-    queues = [deque(sorted(groups[key])) for key in sorted(groups)]
+    # Iterating sorted (issuer, metric) pairs directly can fill the sheet before
+    # even reaching the last issuer. Rotate through issuers first, then prefer
+    # the least represented available measure, breaking ties alphabetically.
+    issuers = sorted({issuer for issuer, _ in groups})
+    queues = {key: deque(sorted(items)) for key, items in groups.items()}
+    counts: Counter[str] = Counter()
     selected: list[tuple[str, ...]] = []
     while len(selected) < count:
         before = len(selected)
-        for queue in queues:
-            while queue:
-                item = queue.popleft()
-                if item not in selected:
-                    selected.append(item)
+        for issuer in issuers:
+            choices = sorted((counts[m], m) for (i, m), q in queues.items() if issuer == i and q)
+            for _, metric in choices:
+                queue = queues[issuer, metric]
+                while queue and queue[0] in selected:
+                    queue.popleft()
+                if queue:
+                    selected.append(queue.popleft())
+                    counts[metric] += 1
                     break
             if len(selected) == count:
                 break
