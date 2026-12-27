@@ -1,0 +1,156 @@
+[
+  {
+    "file": "cf_AAPL.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "sha256_uncompressed": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+    "bytes": 3859564,
+    "retrieved_at": "2026-12-27T06:38:09.882932+00:00"
+  },
+  {
+    "file": "cf_AMZN.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+    "sha256_uncompressed": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+    "bytes": 4554378,
+    "retrieved_at": "2026-12-27T06:38:14.048939+00:00"
+  },
+  {
+    "file": "cf_COST.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+    "sha256_uncompressed": "801dde1979d517ced9180c176c77af9a498ff80ef9706c2b9ba73d928b6c6654",
+    "bytes": 3731992,
+    "retrieved_at": "2026-12-27T06:38:04.545925+00:00"
+  },
+  {
+    "file": "cf_GOOGL.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+    "sha256_uncompressed": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+    "bytes": 3251685,
+    "retrieved_at": "2026-12-27T06:38:06.096927+00:00"
+  },
+  {
+    "file": "cf_META.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+    "sha256_uncompressed": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+    "bytes": 2810958,
+    "retrieved_at": "2026-12-27T06:38:01.208920+00:00"
+  },
+  {
+    "file": "cf_MSFT.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+    "sha256_uncompressed": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+    "bytes": 4938072,
+    "retrieved_at": "2026-12-27T06:38:12.122936+00:00"
+  },
+  {
+    "file": "cf_NVDA.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+    "sha256_uncompressed": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+    "bytes": 4146627,
+    "retrieved_at": "2026-12-27T06:38:02.806922+00:00"
+  },
+  {
+    "file": "cf_WMT.json.gz",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+    "sha256_uncompressed": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b",
+    "bytes": 3818425,
+    "retrieved_at": "2026-12-27T06:38:08.001930+00:00"
+  },
+  {
+    "file": "old_CIK0001326801-submissions-001.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001326801-submissions-001.json",
+    "sha256_uncompressed": "81f8c9c47b086f9df2c298fce982ea7b07d5e3c263c0260407b14253dbe7f7ae",
+    "bytes": 314848,
+    "retrieved_at": "2026-12-27T06:46:53.623679+00:00"
+  },
+  {
+    "file": "old_CIK0001652044-submissions-001.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001652044-submissions-001.json",
+    "sha256_uncompressed": "bf50564e193f2bf9bf3745189f1f8a6560345a0bcc1ada573a591eceb4d39eb6",
+    "bytes": 276200,
+    "retrieved_at": "2026-12-27T06:46:54.474680+00:00"
+  },
+  {
+    "file": "sub_AAPL.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+    "sha256_uncompressed": "221a81c10669d7a810d5ced67d05a99b87751a0ea497564b2c52ac51786ee0b6",
+    "bytes": 163474,
+    "retrieved_at": "2026-12-27T06:38:10.445933+00:00"
+  },
+  {
+    "file": "sub_AMZN.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+    "sha256_uncompressed": "718793cf61a484505c028d5d5fa3e0ae623a76f8e30f3b1a095fe36d00119d7b",
+    "bytes": 159820,
+    "retrieved_at": "2026-12-27T06:38:14.615939+00:00"
+  },
+  {
+    "file": "sub_COST.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0000909832.json",
+    "sha256_uncompressed": "592534b5347c176515005ce50e02699cfb9039a7601af8161a13259914ad5921",
+    "bytes": 157824,
+    "retrieved_at": "2026-12-27T06:38:05.172925+00:00"
+  },
+  {
+    "file": "sub_GOOGL.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+    "sha256_uncompressed": "40dc7622d2545b7a645035f5867aa15d5cf6cd3db45b7961d7a6eb9bf45da9c0",
+    "bytes": 151917,
+    "retrieved_at": "2026-12-27T06:38:06.732928+00:00"
+  },
+  {
+    "file": "sub_META.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+    "sha256_uncompressed": "f0fb6b99ab64b91b3694a9bf9941b1245e0fa54537502d4563eba8aa7d98ba55",
+    "bytes": 157191,
+    "retrieved_at": "2026-12-27T06:38:01.763921+00:00"
+  },
+  {
+    "file": "sub_MSFT.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+    "sha256_uncompressed": "79ffac766dceefdf0106ec4152e1b7d401cb804c791cf99c05abe3f59dbf1ff4",
+    "bytes": 186996,
+    "retrieved_at": "2026-12-27T06:38:12.687937+00:00"
+  },
+  {
+    "file": "sub_NVDA.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+    "sha256_uncompressed": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+    "bytes": 160306,
+    "retrieved_at": "2026-12-27T06:38:03.472923+00:00"
+  },
+  {
+    "file": "sub_WMT.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0000104169.json",
+    "sha256_uncompressed": "0ab1f7b07ca1c74f8d1abd6fbe426e6f7c04969063a2fd39d9a785c0e7193b94",
+    "bytes": 157804,
+    "retrieved_at": "2026-12-27T06:38:08.783931+00:00"
+  },
+  {
+    "file": "old_CIK0000104169-submissions-001.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0000104169-submissions-001.json",
+    "sha256_uncompressed": "bf9751575c2bd92cea43c3043d2cb5127886b8b539bb19b7b27da900626c2b1f",
+    "bytes": 312860,
+    "retrieved_at": "2026-12-27T07:03:04.765046+00:00"
+  },
+  {
+    "file": "old_CIK0000789019-submissions-001.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0000789019-submissions-001.json",
+    "sha256_uncompressed": "cf19bd1241f45ed6bc84799470f2226c1a8d04433f3a0b2f0aa89dcd84fa0ab7",
+    "bytes": 307457,
+    "retrieved_at": "2026-12-27T07:03:05.896048+00:00"
+  },
+  {
+    "file": "old_CIK0001018724-submissions-001.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001018724-submissions-001.json",
+    "sha256_uncompressed": "6ffcb5898153ee0284bc4c375f40aa95e78724fb3c797e07320cd1813c36e168",
+    "bytes": 316232,
+    "retrieved_at": "2026-12-27T07:03:06.765049+00:00"
+  },
+  {
+    "file": "old_CIK0001045810-submissions-001.json.gz",
+    "url": "https://data.sec.gov/submissions/CIK0001045810-submissions-001.json",
+    "sha256_uncompressed": "aab8ae613ab31aac84faf422444852cdc2a36add9bca5cd0ff4cd4ecb9bb41bc",
+    "bytes": 242974,
+    "retrieved_at": "2026-12-27T07:03:07.759051+00:00"
+  }
+]
