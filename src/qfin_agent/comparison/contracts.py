@@ -137,7 +137,7 @@ class Conclusion(Record):
     detail: str
 
 
-class Claim(Record):
+class ComparisonClaim(Record):
     claim_id: str
     kind: Literal["value", "ranking", "driver", "commentary", "interpretation"]
     text: str
@@ -145,6 +145,9 @@ class Claim(Record):
     cell_ids: list[str]
     passage_ids: list[str]
     status: Literal["supported", "related", "withdrawn"]
+
+
+Claim = ComparisonClaim
 
 
 class Challenge(Record):

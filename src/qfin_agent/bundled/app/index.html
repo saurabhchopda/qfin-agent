@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QFin · Comparative research</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app/app.css">
+  <script type="module" src="/app/app.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="#/compare" class="brand">QFin</a>
+    <nav aria-label="Workspace">
+      <a href="#/compare">Compare</a><a href="#/library">Library</a>
+      <a href="#/companies">Companies</a><a href="#/metrics">Metrics</a>
+    </nav>
+    <small id="through"></small>
+  </div></header>
+  <main>
+    <div id="problem" role="alert" class="error"></div>
+    <section id="compare">
+      <h1>Compare companies</h1>
+      <form>
+        <textarea id="question" aria-label="Research question" required minlength="3" maxlength="500" rows="3"></textarea>
+        <div class="toolbar">
+          <div class="chips" id="selected"></div>
+          <select id="add" aria-label="Add company"><option value="">+ Company</option></select>
+          <label>As of <input id="as-of" type="date" required></label>
+          <label><input type="checkbox" id="commentary" checked> Commentary</label>
+          <button class="primary" type="submit">Compare</button>
+          <button id="cancel" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+      <p role="status" id="status"></p>
+      <div class="actions" id="actions"></div>
+      <article id="result"></article>
+    </section>
+    <section id="browse" hidden></section>
+  </main>
+</body>
+</html>

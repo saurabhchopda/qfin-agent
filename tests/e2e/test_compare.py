@@ -113,3 +113,27 @@ def test_closed_menus(service, monkeypatch, answer):
     assert len(messages) == timing.usage.provider_attempts > 0
     assert all(req.question not in m and "http" not in m and "/" not in m for m in messages)
     assert answer not in record.model_dump_json()
+
+
+def test_historical_record_matches_database_without_future_filings(service, monkeypatch):
+    from qfin_agent.financials.bundle import load_snapshot
+    from qfin_agent.financials.store import FinancialStore
+
+    req = request(31)
+    full, _ = asyncio.run(service.run(req, service.store.watermark()))
+    trimmed = FinancialStore()
+    ingest = trimmed.ingest
+
+    def only_past(batch):
+        filings = [f for f in batch.filings if f.available_at <= req.as_of]
+        ids = {f.accession for f in filings}
+        facts = [f for f in batch.facts if f.accession in ids]
+        assert 0 < len(facts) < len(batch.facts)
+        return ingest(batch.model_copy(update={"filings": filings, "facts": facts}))
+
+    monkeypatch.setattr(trimmed, "ingest", only_past)
+    load_snapshot(trimmed)
+    monkeypatch.setattr(service, "store", trimmed)
+    past, _ = asyncio.run(service.run(req, trimmed.watermark()))
+    assert full.model_dump_json() == past.model_dump_json()
+    trimmed.close()

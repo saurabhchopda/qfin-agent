@@ -95,12 +95,15 @@ class PassageRow(Record):
     extractor_version: str = "mda-1"
 
 
-class Finding(Record):
+class FinancialFinding(Record):
     cik: int
     code: str
     severity: Literal["block", "warn", "info"]
     accession: str = ""
     detail: str
+
+
+Finding = FinancialFinding
 
 
 class Gap(Record):

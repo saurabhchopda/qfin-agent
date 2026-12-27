@@ -5,22 +5,31 @@ It has no login, so it binds to this machine by default and answers only local h
 
 from __future__ import annotations
 
+import asyncio
 import json
 from collections.abc import AsyncIterator, Awaitable, Callable, MutableMapping
 from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
 
 import structlog
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from qfin_agent import __version__
+from qfin_agent.comparison.catalog import IssuerSummary, MetricCoverage, coverage, issuers
+from qfin_agent.comparison.contracts import COMPARISON_SCHEMA, ComparisonRecord, ComparisonRequest, ComparisonSidecar
+from qfin_agent.comparison.intent import resolve_as_of
+from qfin_agent.comparison.records import ComparisonStore
+from qfin_agent.comparison.report import APP, to_html, to_markdown
+from qfin_agent.comparison.service import ComparisonService
+from qfin_agent.financials.registry import METRICS, MetricSpec
 from qfin_agent.llm import ChatProvider
 from qfin_agent.policy import PolicyConfig
 from qfin_agent.runs import (
@@ -73,6 +82,58 @@ class Health(_Body):
     code: str = __version__
     run_schema: str = SCHEMA_VERSION
     language_model: str | None
+    comparison_schema: str | None = COMPARISON_SCHEMA
+
+
+class ComparisonResponse(_Body):
+    source: Literal["fresh_run", "stored_output"]
+    record: ComparisonRecord
+    timing: ComparisonSidecar
+
+
+class ComparisonInput(ComparisonRequest):
+    @field_validator("as_of", mode="before")
+    @classmethod
+    def resolve_date(cls, value: object) -> object:
+        if isinstance(value, str):
+            return resolve_as_of(value, "")
+        return value
+
+
+class StoredSummary(_Body):
+    question: str
+    as_of: datetime
+    status: str
+    headline: str
+    kind: str
+
+
+class ComparisonSummary(StoredSummary):
+    comparison_id: str
+    issuers: list[str]
+    strength: str | None
+    mode: str
+
+
+class RunSummary(StoredSummary):
+    run_id: str
+
+
+def _page[T: StoredSummary](rows: dict[str, T], limit: int, before: str | None) -> list[T]:
+    keys = sorted(rows, key=lambda k: (rows[k].as_of, k), reverse=True)
+    if before is not None and before not in rows:
+        raise KeyError(before)
+    start = keys.index(before) + 1 if before else 0
+    return [rows[k] for k in keys[start : start + limit]]
+
+
+_ASSETS = {
+    name: APP / name for name in ("app.js", "app.css", "report.js", "charts.js", "api.js", "table.js", "trace.js")
+}
+_CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; "
+    "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 
 
 class _Guard:
@@ -128,7 +189,11 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.service = open_service(workspace, provider)
-        yield
+        app.state.comparisons = ComparisonService(workspace, provider)
+        try:
+            yield
+        finally:
+            app.state.comparisons.store.close()
 
     problems: dict[int | str, dict[str, Any]] = {code: {"model": Problem} for code in (404, 413, 422, 500)}
     app = FastAPI(
@@ -156,6 +221,10 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
 
     @app.exception_handler(KeyError)
     async def missing(request: Request, _exc: KeyError) -> JSONResponse:
+        if request.url.path.startswith("/v1/comparisons"):
+            return _problem(request, 404, "comparison_not_found", "No stored comparison has that ID.")
+        if request.url.path.startswith("/v1/issuers"):
+            return _problem(request, 404, "issuer_not_found", "No stored issuer has that CIK.")
         return _problem(request, 404, "run_not_found", "No stored run has that ID.")
 
     @app.exception_handler(ValueError)
@@ -190,7 +259,112 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
         runs.save(child)
         return RunResponse(source="fresh_run", record=child)
 
+    slots = asyncio.Semaphore(2)
+    records = ComparisonStore(workspace / "comparisons")
+    summaries: dict[str, ComparisonSummary] = {}
+    previous: dict[str, RunSummary] = {}
+
+    @app.post(
+        "/v1/comparisons",
+        response_model=ComparisonResponse,
+        responses={429: {"model": Problem}, 403: {"model": Problem}},
+    )
+    async def compare(body: ComparisonInput, request: Request) -> ComparisonResponse | JSONResponse:
+        origin = request.headers.get("origin")
+        if request.headers.get("sec-fetch-site") == "cross-site" or (
+            origin and origin != str(request.base_url).rstrip("/")
+        ):
+            return _problem(request, 403, "cross_site", "Only same-origin requests are allowed.")
+        if slots.locked():
+            return _problem(request, 429, "busy", "Two comparisons are running. Try again shortly.")
+        async with slots:
+            service: ComparisonService = app.state.comparisons
+            req = ComparisonRequest.model_validate(body.model_dump())
+            if req.mode == "offline":
+                record, timing = await asyncio.to_thread(lambda: asyncio.run(service.compare(req)))
+            else:
+                record, timing = await service.compare(req)
+            return ComparisonResponse(source="fresh_run", record=record, timing=timing)
+
+    @app.get("/v1/comparisons")
+    def comparisons(limit: int = Query(20, ge=1, le=100), before: str | None = None) -> list[ComparisonSummary]:
+        page = {}
+        for key in records.list_ids():
+            if key not in summaries:
+                r = records.load(key)
+                summaries[key] = ComparisonSummary(
+                    comparison_id=key,
+                    question=r.request.question,
+                    as_of=r.request.as_of,
+                    issuers=r.intent.issuers,
+                    status=r.status,
+                    kind=r.conclusion.kind,
+                    strength=r.conclusion.strength,
+                    headline=r.conclusion.headline,
+                    mode=r.mode,
+                )
+            page[key] = summaries[key]
+        return _page(page, limit, before)
+
+    @app.get("/v1/runs")
+    def list_runs(limit: int = Query(20, ge=1, le=100), before: str | None = None) -> list[RunSummary]:
+        page = {}
+        for key in runs.list_ids():
+            if key not in previous:
+                r = runs.load(key)
+                previous[key] = RunSummary(
+                    run_id=key,
+                    question=r.request.question,
+                    as_of=r.request.as_of,
+                    status=r.answer.status,
+                    kind=r.kind,
+                    headline=r.answer.headline,
+                )
+            page[key] = previous[key]
+        return _page(page, limit, before)
+
+    @app.get("/v1/comparisons/{comparison_id}")
+    def stored_comparison(comparison_id: str) -> ComparisonResponse:
+        return ComparisonResponse(
+            source="stored_output", record=records.load(comparison_id), timing=records.timing(comparison_id)
+        )
+
+    @app.get("/v1/comparisons/{comparison_id}/report.md", response_class=PlainTextResponse)
+    def markdown_report(comparison_id: str) -> Response:
+        return Response(to_markdown(records.load(comparison_id)), media_type="text/markdown")
+
+    @app.get("/v1/comparisons/{comparison_id}/report.html", response_class=HTMLResponse)
+    def html_report(comparison_id: str) -> Response:
+        return HTMLResponse(
+            to_html(records.load(comparison_id)),
+            headers={"Content-Disposition": f'attachment; filename="{comparison_id}.html"'},
+        )
+
+    @app.get("/v1/issuers")
+    def companies(as_of: str | None = None) -> list[IssuerSummary]:
+        return issuers(app.state.comparisons, resolve_as_of(as_of, ""))
+
+    @app.get("/v1/issuers/{cik}/coverage")
+    def metric_coverage(cik: int, as_of: str | None = None) -> MetricCoverage:
+        return coverage(app.state.comparisons, str(cik), resolve_as_of(as_of, ""))
+
+    @app.get("/v1/metrics")
+    def metrics() -> list[MetricSpec]:
+        return list(METRICS.values())
+
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def workspace_page() -> Response:
+        return HTMLResponse((APP / "index.html").read_text(), headers={"Content-Security-Policy": _CSP})
+
+    @app.get("/app/{file}", include_in_schema=False)
+    def assets(file: str) -> Response:
+        if file not in _ASSETS:
+            raise HTTPException(404, "Unknown asset.")
+        return Response(
+            _ASSETS[file].read_bytes(), media_type="text/css" if file.endswith(".css") else "text/javascript"
+        )
+
+    @app.get("/archive", response_class=HTMLResponse, include_in_schema=False)
     async def view() -> Response:
         return HTMLResponse(render_view(workspace))
 

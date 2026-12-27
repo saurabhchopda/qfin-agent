@@ -9,6 +9,7 @@ import sys
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from qfin_agent import __version__
 from qfin_agent.config import configure_logging, get_settings
@@ -18,7 +19,14 @@ from qfin_agent.report import to_markdown
 from qfin_agent.runs import AnalysisRequest, InvestigationRequest, RunRecord, RunStore
 from qfin_agent.sec import SecError
 
+if TYPE_CHECKING:
+    from qfin_agent.comparison.service import ComparisonService
+
 COMMANDS = (
+    "compare",
+    "ingest",
+    "issuers",
+    "coverage",
     "investigate",
     "evaluate-investigations",
     "demo",
@@ -334,11 +342,28 @@ def _scenario(args: argparse.Namespace) -> int:
 
 
 def _show(args: argparse.Namespace) -> int:
+    if args.run_id.startswith("cmp-"):
+        from qfin_agent.comparison.records import ComparisonStore
+        from qfin_agent.comparison.report import to_markdown as markdown
+
+        record = ComparisonStore(args.workspace / "comparisons").load(args.run_id)
+        print(record.model_dump_json() if args.json else markdown(record))
+        return 0
     _print_run("stored_output", RunStore(args.workspace / "runs").load(args.run_id), args.json)
     return 0
 
 
 def _verify(args: argparse.Namespace) -> int:
+    if args.run_id.startswith("cmp-"):
+        from qfin_agent.comparison.service import ComparisonService
+
+        service = ComparisonService(args.workspace)
+        try:
+            result = asyncio.run(service.reproduce(args.run_id))
+            print(args.run_id, result)
+            return int(result == "mismatch")
+        finally:
+            service.store.close()
     from qfin_agent.workspace import open_service, reproduce
 
     runs = RunStore(args.workspace / "runs")
@@ -371,12 +396,200 @@ def _view(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_comparisons(subparsers: argparse._SubParsersAction) -> None:
+    for command in ("compare", "ingest", "issuers", "coverage"):
+        parser = subparsers.add_parser(
+            command,
+            help={
+                "compare": "Compare reported financial measures",
+                "ingest": "Load SEC statements and optional commentary",
+                "issuers": "List stored companies",
+                "coverage": "Inspect metric availability",
+            }[command],
+        )
+        _add_workspace(parser)
+        parser.add_argument("--json", action="store_true")
+        if command != "ingest":
+            parser.add_argument("--as-of")
+        if command == "coverage":
+            parser.add_argument("issuer")
+        if command in {"compare", "ingest"}:
+            parser.add_argument("--issuer", action="append", default=[])
+        if command == "compare":
+            parser.add_argument("question", nargs="?")
+            parser.add_argument("--demo", action="store_true")
+            parser.add_argument("--metric", action="append", default=[])
+            parser.add_argument("--html", type=Path)
+            parser.add_argument("--mode", choices=("offline", "model"), default="offline")
+            parser.add_argument("--no-feedback", action="store_true")
+            parser.add_argument("--no-commentary", action="store_true")
+            parser.add_argument("--max-calls", type=int, default=16)
+            parser.add_argument("--max-tools", type=int, default=48)
+        if command == "ingest":
+            parser.add_argument("--cik", type=int, action="append", default=[])
+            parser.add_argument("--since")
+            parser.add_argument("--commentary", action="store_true")
+            parser.add_argument("--from-raw", action="store_true")
+            parser.add_argument("--discard-html", action="store_true")
+        parser.set_defaults(handler=_comparative)
+
+
+def _comparative(args: argparse.Namespace) -> int:
+    from qfin_agent.comparison.catalog import coverage, issuers
+    from qfin_agent.comparison.intent import resolve_as_of
+    from qfin_agent.comparison.service import ComparisonService
+
+    service = ComparisonService(
+        args.workspace, _provider() if args.command == "compare" and not args.demo and args.mode == "model" else None
+    )
+    try:
+        if args.command == "compare":
+            return asyncio.run(_compare(args, service))
+        if args.command == "ingest":
+            return _ingest(args, service)
+        cutoff = resolve_as_of(args.as_of, "")
+        if args.command == "issuers":
+            companies = issuers(service, cutoff)
+            if args.json:
+                print(json.dumps([e.model_dump(mode="json") for e in companies]))
+            else:
+                for e in companies:
+                    print(
+                        e.issuer_id,
+                        e.cik,
+                        e.name,
+                        e.latest_quarter,
+                        e.filing_count,
+                        "filings",
+                        e.passage_count,
+                        "passages",
+                    )
+        else:
+            report = coverage(service, args.issuer, cutoff)
+            if args.json:
+                print(report.model_dump_json())
+            else:
+                print(report.issuer_id, report.as_of.isoformat())
+                for cell in report.cells:
+                    print(cell.metric_id, cell.end, cell.gap.detail if cell.gap else "available")
+                for finding in report.findings:
+                    print(finding.code, finding.detail)
+                print("Unmapped tags", ", ".join(report.unmapped_tags))
+        return 0
+    finally:
+        service.store.close()
+
+
+async def _compare(args: argparse.Namespace, service: ComparisonService) -> int:
+    from qfin_agent.comparison.contracts import ComparisonRequest
+    from qfin_agent.comparison.demo import scenarios
+    from qfin_agent.comparison.intent import resolve_as_of
+    from qfin_agent.comparison.report import to_html
+    from qfin_agent.comparison.report import to_markdown as markdown
+
+    if args.demo:
+        requests = [req for i, req in enumerate(scenarios()) if i != 1]
+    else:
+        if not (args.question or args.metric):
+            raise ValueError("Provide a comparison question, --metric or --demo.")
+        question = args.question or "Compare"
+        requests = [
+            ComparisonRequest(
+                question=question,
+                as_of=resolve_as_of(args.as_of, question),
+                issuers=args.issuer,
+                metrics=args.metric,
+                mode=args.mode,
+                feedback=not args.no_feedback,
+                commentary=not args.no_commentary,
+                max_calls=args.max_calls,
+                max_tools=args.max_tools,
+            )
+        ]
+    outputs = []
+    for req in requests:
+        record, _ = await service.compare(req)
+        outputs.append(record.model_dump(mode="json"))
+        if not args.json:
+            if args.demo:
+                print(record.conclusion.headline, record.conclusion.detail, record.comparison_id)
+            else:
+                print(markdown(record))
+        if len(outputs) == 1 and (args.html or args.demo):
+            target = args.html or args.workspace / "comparison.html"
+            target.write_text(to_html(record), encoding="utf-8")
+            if not args.json:
+                print("Export", target)
+    if args.json:
+        print(json.dumps(outputs if args.demo else outputs[0]))
+    return 0
+
+
+def _ingest(args: argparse.Namespace, service: ComparisonService) -> int:
+    from datetime import date
+
+    import structlog
+
+    from qfin_agent.comparison.catalog import lookup
+    from qfin_agent.financials.disclosures import disclosure_batch
+    from qfin_agent.financials.edgar import SINCE, ArchiveClient, DataClient
+    from qfin_agent.financials.ingest import RawClient, company_batch, save_raw
+    from qfin_agent.runs import _write_atomic, canonical, digest
+
+    keys = [*args.cik, *(lookup(service, key).cik for key in args.issuer)]
+    if not keys or any(not 0 < k < 10**10 for k in keys):
+        raise ValueError("Supply --issuer or a valid --cik.")
+    since = date.fromisoformat(args.since) if args.since else SINCE
+    raw = args.workspace / "raw"
+    cache = args.workspace / "sec-cache"
+    contact = None if args.from_raw else get_settings().sec_user_agent
+    client = None if args.from_raw else DataClient(contact, cache)
+    archive = ArchiveClient(contact, cache) if args.commentary and not args.from_raw else None
+    results = []
+    log = structlog.get_logger(__name__)
+    for key in dict.fromkeys(keys):
+        log.info("ingest_start", cik=key)
+        batch, sources = company_batch(client or RawClient(raw, key), key, service.concepts, since)
+        if client:
+            for source in sources:
+                save_raw(raw, source)
+            _write_atomic(raw / f"CIK{key:010d}.json", canonical(batch.objects))
+        if args.commentary:
+            discussion = disclosure_batch(archive, raw, key, batch.filings, discard_html=args.discard_html)
+            batch = batch.model_copy(
+                update={
+                    "passages": discussion.passages,
+                    "objects": batch.objects + discussion.objects,
+                    "input_sha256": digest([batch.input_sha256, *[o.sha256 for o in discussion.objects]]),
+                    "findings": batch.findings + discussion.findings,
+                }
+            )
+        result = service.store.ingest(batch)
+        log.info("ingest_end", cik=key, **result.model_dump(exclude={"unmapped_tags"}))
+        results.append({"cik": key, **result.model_dump()})
+        if not args.json:
+            print(
+                key,
+                result.status,
+                result.filings,
+                "filings",
+                result.facts_new,
+                "new facts",
+                result.passages,
+                "passages",
+            )
+    if args.json:
+        print(json.dumps(results))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="qfin-agent", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
     _add_analyst(subparsers)
     _add_evaluate(subparsers)
+    _add_comparisons(subparsers)
     _add_research(subparsers)
     return parser
 
