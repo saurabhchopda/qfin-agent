@@ -11,6 +11,7 @@ from qfin_agent import __version__
 from qfin_agent.comparison.alignment import Coverage, align, plan
 from qfin_agent.comparison.budget import RunBudget
 from qfin_agent.comparison.contracts import (
+    CheckResult,
     ComparisonEvent,
     ComparisonIntent,
     ComparisonPlan,
@@ -19,6 +20,7 @@ from qfin_agent.comparison.contracts import (
     ComparisonSidecar,
     ComparisonVersions,
     Conclusion,
+    Draft,
     IssuerFailure,
 )
 from qfin_agent.comparison.intent import interpret
@@ -33,6 +35,16 @@ from qfin_agent.llm import ChatProvider, OpenAIProvider
 from qfin_agent.runs import digest, new_trace_id
 
 logger = structlog.get_logger(__name__)
+
+
+def outcome(draft: Draft, intent: ComparisonIntent, checks: list[CheckResult], failed: bool) -> str:
+    """Status follows usable figures. A table of gaps is not an answer."""
+    usable = any(c.value is not None and c.metric_id in intent.metrics for c in draft.cells)
+    if not usable or any(c.status == "fail" for c in checks):
+        return "abstain"
+    if failed or draft.conclusion.strength == "partial" or draft.conclusion.kind == "insufficient":
+        return "partial"
+    return "answered"
 
 
 class ComparisonService:
@@ -117,22 +129,7 @@ class ComparisonService:
                 limits.append(
                     "Verification excluded disputed inputs. Some sensitivity tests may no longer have enough quarters."
                 )
-            if not draft.cells or any(c.status == "fail" for c in checks):
-                status = "abstain"
-            elif not any(c.value is not None and c.metric_id in intent.metrics for c in draft.cells):
-                status = "abstain"
-                draft = replace(
-                    draft,
-                    conclusion=Conclusion(
-                        kind="insufficient",
-                        headline="No requested measure is available for comparison.",
-                        detail="See the gaps for each company and period.",
-                    ),
-                )
-            elif failures or draft.conclusion.strength == "partial" or draft.conclusion.kind == "insufficient":
-                status = "partial"
-            else:
-                status = "answered"
+            status = outcome(draft, intent, checks, bool(failures))
             if intent.wants_explanation and not any(c.status == "supported" for c in draft.claims):
                 if not request.commentary:
                     limits.append("Commentary was disabled.")

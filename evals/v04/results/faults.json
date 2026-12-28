@@ -1039,6 +1039,7 @@
       "harm": false,
       "id": "d2-012",
       "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
         "lineage - Calculation does not replay."
       ],
       "repair": false,
@@ -1153,6 +1154,7 @@
       "harm": false,
       "id": "d2-019",
       "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
         "lineage - Calculation does not replay."
       ],
       "repair": false,
@@ -1172,6 +1174,7 @@
       "harm": false,
       "id": "d2-020",
       "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
         "lineage - Calculation does not replay."
       ],
       "repair": false,
@@ -1267,6 +1270,7 @@
       "harm": false,
       "id": "d2-025",
       "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
         "lineage - Calculation does not replay."
       ],
       "repair": false,
@@ -1305,6 +1309,7 @@
       "harm": false,
       "id": "d2-030",
       "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
         "lineage - Calculation does not replay."
       ],
       "repair": false,

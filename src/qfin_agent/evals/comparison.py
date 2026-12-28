@@ -26,7 +26,7 @@ from qfin_agent.comparison.contracts import (
     Draft,
     IssuerWindow,
 )
-from qfin_agent.comparison.service import ComparisonService
+from qfin_agent.comparison.service import ComparisonService, outcome
 from qfin_agent.comparison.workflow import ComparisonState, ComparisonWorkflow
 from qfin_agent.evals.experiment import mcnemar
 from qfin_agent.evals.single_agent import single_agent
@@ -403,11 +403,7 @@ async def _comparison(system: str, case: Row, service: ComparisonService, waterm
         events = state["events"]
         checks = state["verification"].checks if "verification" in state else []
         failures = plan.failures + [r.failure for r in state["results"].values() if r.failure]
-        status = "answered"
-        if not result.cells or any(c.status == "fail" for c in checks):
-            status = "abstain"
-        elif failures or result.conclusion.strength == "partial" or result.conclusion.kind == "insufficient":
-            status = "partial"
+        status = outcome(result, intent, checks, bool(failures))
         obs = Observation(system, status, usage=budget.usage())
     _observe(obs, intent, windows, result, case.get("issuer"))
     _evidence(obs, result, service, req, watermark)

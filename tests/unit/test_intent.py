@@ -3,7 +3,7 @@ import string
 
 import pytest
 
-from qfin_agent.comparison.contracts import ComparisonRequest
+from qfin_agent.comparison.contracts import ComparisonRequest, Window
 from qfin_agent.comparison.intent import interpret, resolve_as_of
 from qfin_agent.financials.contracts import Entity
 from qfin_agent.financials.registry import load_glossary
@@ -163,3 +163,24 @@ def test_named_objective_is_independent_of_structured_selection_order():
 
 def test_ambiguous_previous_quarter_cannot_default_to_eight_quarters():
     assert parse("Compare operating margin for Microsoft and Meta for the previous quarter").status == "clarify"
+
+
+@pytest.mark.parametrize(
+    ("scope", "kind"),
+    [("last four quarters", "two_ttm"), ("last eight quarters", "ttm"), ("latest fiscal year", "latest_quarter")],
+)
+def test_selected_window_cannot_override_the_period_in_the_question(scope, kind):
+    question = f"Compare operating margin for Microsoft and Meta over the {scope}"
+    intent = parse(question, window=Window(kind=kind))
+    assert intent.status == "clarify"
+    assert not intent.options  # Offering the windows again would repeat the conflict.
+    assert parse(question, window=parse(question).window).status == "ok"
+
+
+def test_choosing_an_offered_window_resolves_an_unsupported_period():
+    question = "Compare operating margin for Microsoft and Meta for the previous quarter"
+    assert "ttm" in parse(question).options
+    chosen = Window(kind="ttm", quarters=4)
+    intent = parse(question, window=chosen)
+    assert intent.status == "ok"
+    assert intent.window == chosen

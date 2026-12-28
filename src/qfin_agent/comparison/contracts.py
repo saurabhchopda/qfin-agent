@@ -363,14 +363,6 @@ class ComparisonPlan:
 
 
 @dataclass(frozen=True)
-class IssuerTask:
-    issuer_id: str
-    cik: int
-    window: IssuerWindow
-    metrics: list[str]
-
-
-@dataclass(frozen=True)
 class IssuerResult:
     issuer_id: str
     panel: Panel | None

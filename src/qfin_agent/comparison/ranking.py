@@ -140,6 +140,17 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
     strength: Literal["stable", "partial"] = "partial" if partial else "stable"
     scope = " among comparable companies only" if partial else ""
     if not rankings:
+        usable = {c.issuer_id for c in cells if c.value is not None and c.metric_id in intent.metrics}
+        if len(usable) < 2:
+            return Conclusion(
+                kind="insufficient",
+                strength="partial",
+                headline="Fewer than two companies have figures for the requested measures."
+                if usable
+                else "No requested measure is available for comparison.",
+                detail="See the gaps for each company and period.",
+            )
+        partial = partial or bool(set(intent.issuers) - usable)
         return Conclusion(
             kind="descriptive",
             strength="partial" if partial else None,

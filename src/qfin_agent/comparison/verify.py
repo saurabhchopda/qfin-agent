@@ -254,8 +254,36 @@ class _Replay:
         if self.rows.keys() != self.draft.facts.keys() or self.rows.keys() - eligible:
             self.fail("eligible", "LEAKAGE", "Evidence outside the eligible snapshot.")
 
-        # A draft can carry data outside the graph that will be replayed. Never
-        # publish unverified cards, even when their claimed timestamps look safe.
+        self.passage_sources()
+        self.unlinked()
+
+    def passage_sources(self) -> None:
+        """Check the cards that no active claim will check. Withdrawn quotes stay in the record."""
+        active = {
+            key
+            for claim in self.draft.claims
+            if claim.kind == "commentary" and claim.status != "withdrawn"
+            for key in claim.passage_ids
+        }
+        for key, card in self.draft.passages.items():
+            if key in active:
+                continue
+            cik = self.ciks.get(card.issuer_id, 0)
+            args = self.plan.as_of, self.plan.watermark
+            source = {p.passage_id: p for p in self.store.passages(cik, [card.accession], *args)}.get(key)
+            ref = {f.accession: f for f in self.store.filings(cik, *args)}.get(card.accession)
+            if (
+                not source
+                or not ref
+                or card.passage_id != key
+                or source.headings != card.headings
+                or card.text not in source.text
+                or (card.form, card.available_at, card.period_end) != (ref.form, ref.available_at, ref.period_end)
+            ):
+                self.fail("eligible", "LEAKAGE", "Passage differs from the eligible snapshot.")
+
+    def unlinked(self) -> None:
+        """Reject anything the replay below will not reach. It would be published without a check."""
         available = [c for c in self.draft.cells if c.status == "available"]
         pending = [c.node_id for c in available if c.node_id]
         pending.extend(key for cell in available for key in _weekly_roots(cell))
@@ -273,18 +301,10 @@ class _Replay:
             pending.extend(node.inputs)
             if node.op == "fact" and node.fact_id:
                 facts.add(node.fact_id)
-        passages = {
-            key
-            for claim in self.draft.claims
-            if claim.kind == "commentary" and claim.status != "withdrawn"
-            for key in claim.passage_ids
-        }
-        if (
-            reached != self.draft.nodes.keys()
-            or facts != self.draft.facts.keys()
-            or passages != self.draft.passages.keys()
-        ):
-            self.fail("eligible", "LEAKAGE", "Unlinked evidence or lineage in draft.")
+        cited = {key for claim in self.draft.claims for key in claim.passage_ids}
+        extra = (self.draft.nodes.keys() - reached) | (self.draft.facts.keys() - facts)
+        for key in sorted(extra | (self.draft.passages.keys() - cited)):
+            self.fail("lineage", key, "Evidence is not linked to a published value or quote.")
 
     def leaf(self, node: Node) -> str:
         key = node.fact_id or ""

@@ -36,8 +36,8 @@ example, open the [generated comparison](comparison-example.md) and trace an ope
 
 A model can select from constrained menus or raise a commentary objection. It cannot write
 a numeric cell, choose the winner, or approve arithmetic. The offline path needs no provider.
-Default ceilings are 16 model attempts including retries, 48 tools, three concurrent branches
-and a 60-second deadline. The graph allocates shares before fan-out and reserves capacity for
+Default ceilings are 16 model attempts including retries, 48 tools, three concurrent provider
+calls and a 60-second deadline. The graph allocates shares before fan-out and reserves capacity for
 review. Timeouts and invalid responses trigger logged fallbacks. Two HTTP comparisons may
 be active at once. Extra requests receive HTTP 429.
 

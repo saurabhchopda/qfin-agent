@@ -178,6 +178,22 @@ def test_unavailable_measure_does_not_count_as_answered(service):
     assert record.conclusion.kind == "insufficient"
 
 
+def test_one_company_with_figures_is_not_a_comparison(service):
+    q = "Compare inventory turnover for Microsoft and Costco"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "partial"
+    assert record.conclusion.kind == "insufficient"
+    assert {c.issuer_id for c in record.cells if c.value is not None} == {"COST"}
+
+
+def test_company_without_any_requested_figure_makes_a_descriptive_answer_partial(service):
+    q = "Compare inventory turnover for Microsoft, Amazon and Apple"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")))
+    assert not record.failures
+    assert record.status == "partial"
+    assert (record.conclusion.kind, record.conclusion.strength) == ("descriptive", "partial")
+
+
 def test_untrusted_issuer_in_clarification_cannot_add_markdown_or_html(service):
     name = '<img src="https://invalid.example/pixel">![x](https://invalid.example/pixel)'
     record, _ = asyncio.run(

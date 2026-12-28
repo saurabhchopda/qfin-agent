@@ -22,6 +22,10 @@ _RANK = re.compile(
     r"\b(?:highest|largest|most|least|biggest|greatest|lowest|stronger|best|worst|rank|ranked|leader|leads?|fastest|"
     r"smallest|better|higher|lower)\b"
 )
+_PERIOD = re.compile(
+    r"\b(?:(?:4|four|8|eight) (?:comparable |aligned )?quarters|(?:latest|last|most recent) quarter|fiscal year|ttm)\b|"
+    r"trailing twelve months"
+)
 _FALLBACK = ["capital_expenditure", "capex_intensity", "operating_margin", "free_cash_flow_margin"]
 _NEUTRAL = frozenset(
     """\
@@ -64,6 +68,7 @@ def _phrase(text: str, phrase: str) -> re.Match[str] | None:
 
 
 def _window(text: str) -> Window | None:
+    """Read a stated period. None means the period is not supported."""
     if re.search(r"\b(?:previous|prior) quarter\b", text):
         return None
     count = re.search(
@@ -159,10 +164,13 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     if not 2 <= len(ids) <= 5:
         return clarify("Choose two to five companies. For one company use ask.", sorted(by_key))
     window = _window(text)
+    if request.window:
+        # A selection can settle an unsupported period, but cannot replace one that was understood.
+        if window and _PERIOD.search(text) and window.kind != request.window.kind:
+            return clarify("The period in the question differs from the selected window. Change one of them.")
+        window = request.window
     if window is None:
         return clarify("Choose a supported reporting window.", ["two_ttm", "ttm", "latest_quarter", "fiscal_year"])
-    if request.window:
-        window = request.window
     phrases, rest = _phrases(text, glossary)
     if window.kind == "latest_quarter":
         rest = re.sub(r"\b(?:versus|vs|compared (?:with|to)) a year ago\b", " ", rest)

@@ -18,7 +18,6 @@ from qfin_agent.comparison.contracts import (
     IssuerWindow,
 )
 from qfin_agent.comparison.ranking import conclude, rankings_for
-from qfin_agent.comparison.ranking import rank as rank
 from qfin_agent.financials.contracts import Basis, Cell, FactRow, FilingRef, Gap, Node
 from qfin_agent.financials.metrics import NodeBuilder, amount, compute
 from qfin_agent.financials.panel import FinancialPanel

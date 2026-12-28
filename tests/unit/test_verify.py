@@ -572,6 +572,20 @@ def test_no_detached_evidence_even_if_backdated(orphan: str) -> None:
         leaf = _leaf(d, ref.model_copy(update={"available_at": FILED}), forged, "revenue")
         if orphan == "fact":
             del d.nodes[leaf.node_id]
+    failures = _failures(d, p, s)
+    if orphan == "node":  # Genuine filing inputs, so remove the graph without reporting a cutoff breach.
+        assert {check for check, _ in failures} == {"lineage"}
+    else:
+        assert ("eligible", "LEAKAGE") in failures
+
+
+def test_withdrawn_quote_keeps_its_verified_passage_and_the_table() -> None:
+    d, p, s = _case()
+    d.claims[:] = [c.model_copy(update={"status": "withdrawn"}) if c.kind == "commentary" else c for c in d.claims]
+    assert d.passages
+    assert not _failures(d, p, s)
+    key, card = next(iter(d.passages.items()))
+    d.passages[key] = card.model_copy(update={"text": "Never filed."})
     assert ("eligible", "LEAKAGE") in _failures(d, p, s)
 
 
@@ -606,4 +620,4 @@ def test_per_week_growth_must_replay_its_own_root_and_underlying_amounts() -> No
     assert _failures(d, p, s) == {("lineage", c.cell_id)}
     d.nodes[weekly.node_id] = weekly
     d.cells[-1] = c.model_copy(update={"flags": []})
-    assert ("eligible", "LEAKAGE") in _failures(d, p, s)
+    assert ("lineage", weekly.node_id) in _failures(d, p, s)
