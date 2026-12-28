@@ -105,6 +105,11 @@ included Adobe R&D because its tag was missing. After checking the statement, ad
 one local tag brought the [development rerun](evals/v04/RUNS.md) to 36/36 bridge figures
 and 34/60 supported cases. Inspect the concept map for new companies.
 
+Later reviews changed how questions are read and what the verifier checks. The held-out
+study was not rerun, so its scores describe the earlier code. Ambiguous questions now ask
+for clarification, but unusual wording can still be misread. Check the reading shown with
+each answer.
+
 The [blind sample](evals/v04/results/review/first.jsonl) matched 48/48 printed values
 (95% Wilson interval 92.6%–100%). An additional fresh session agreed on 12/12 repeats.
 These readings were checked by a separate model session, not by a person. Both the
