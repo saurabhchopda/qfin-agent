@@ -119,6 +119,16 @@ class ComparisonService:
                 )
             if not draft.cells or any(c.status == "fail" for c in checks):
                 status = "abstain"
+            elif not any(c.value is not None and c.metric_id in intent.metrics for c in draft.cells):
+                status = "abstain"
+                draft = replace(
+                    draft,
+                    conclusion=Conclusion(
+                        kind="insufficient",
+                        headline="No requested measure is available for comparison.",
+                        detail="See the gaps for each company and period.",
+                    ),
+                )
             elif failures or draft.conclusion.strength == "partial" or draft.conclusion.kind == "insufficient":
                 status = "partial"
             else:

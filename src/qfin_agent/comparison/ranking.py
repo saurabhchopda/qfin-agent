@@ -204,7 +204,14 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
     best = by_id[winners[0].cell_id or ""]
     name = display_name(winners[0].issuer_id)
     headline = f"{name} leads{scope}."
-    if best.basis in {"change", "yoy"} and ranking.order == "max" and best.value is not None and best.value <= 0:
+    decline = any(c.metric_id == intent.objective and c.direction == "down" for c in intent.conditions)
+    if (
+        not decline
+        and best.basis in {"change", "yoy"}
+        and ranking.order == "max"
+        and best.value is not None
+        and best.value <= 0
+    ):
         headline = f"No qualifying company gained in the available data. {name} has the highest signed change{scope}."
     return Conclusion(
         kind="leader",

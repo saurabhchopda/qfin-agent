@@ -64,6 +64,8 @@ def _phrase(text: str, phrase: str) -> re.Match[str] | None:
 
 
 def _window(text: str) -> Window | None:
+    if re.search(r"\b(?:previous|prior) quarter\b", text):
+        return None
     count = re.search(
         r"\b(?:last|past|latest|previous|over)\s+(?:the\s+)?(\w+)\s+(?:comparable |aligned )?quarters?\b", text
     )
@@ -176,7 +178,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
             return refuse("metric", "Unknown metric. Choose a registered formula.", list(METRICS))
         if set(metrics) - set(request.metrics):
             return clarify("The requested metrics conflict with the selection.", list(METRICS))
-        metrics = list(dict.fromkeys(request.metrics))
+        metrics = list(dict.fromkeys([*metrics, *request.metrics]))
     if not metrics:
         return clarify("Which measures should be compared?", list(METRICS))
     # A suffix is as material as a prefix. Reject remaining unreviewed content on either side.
@@ -194,9 +196,13 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
             return clarify("Specify one measure and one direction for the condition.", metrics)
         conditions.append(Condition(metric_id=next(iter(targets)), direction="up" if up else "down"))
     goal: Literal["rank_change", "rank_level", "explain_difference", "describe"] = "describe"
-    changed = bool(_CHANGE.search(objective_text) or _UP.search(objective_text) or _DOWN.search(objective_text))
+    # Comparative adjectives specify ordering. The noun "growth" still requires a change.
+    change_text = re.sub(r"\b(?:higher|lower)\b", " ", objective_text)
+    changed = bool(_CHANGE.search(change_text) or _UP.search(change_text) or _DOWN.search(change_text))
     if _RANK.search(objective_text) or join or theme == "operating_efficiency":
-        goal = "rank_change" if changed and not re.search(r"\b(?:higher|lower)\b", objective_text) else "rank_level"
+        if not theme and len({k for pos, k in phrases if pos < len(objective_text)}) > 1:
+            return clarify("Choose one ranking objective or compare levels without ranking.", metrics)
+        goal = "rank_change" if changed else "rank_level"
     elif _EXPLAIN.search(text) or "break down" in text:
         goal = "explain_difference"
     objective = metrics[0] if goal.startswith("rank") and not theme else None
@@ -205,7 +211,13 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     order: Literal["min", "max"] = (
         "min" if re.search(r"\b(lowest|least|lower|smallest|worst)\b", objective_text) else "max"
     )
-    if objective and goal == "rank_change" and re.search(r"\bimprov(?:ed|ement|ing)\b", objective_text):
+    if objective and goal == "rank_change" and _DOWN.search(change_text):
+        if _UP.search(change_text):
+            return clarify("Specify whether to rank increases or decreases.", metrics)
+        # The largest decline is the smallest signed change. A rise cannot win a decline screen.
+        order = "max" if re.search(r"\b(?:least|smallest)\b", objective_text) else "min"
+        conditions.insert(0, Condition(metric_id=objective, direction="down"))
+    elif objective and goal == "rank_change" and re.search(r"\bimprov(?:ed|ement|ing)\b", objective_text):
         conditions.insert(0, Condition(metric_id=objective, direction="up"))
     scope = {
         "two_ttm": "latest four quarters versus the preceding four",

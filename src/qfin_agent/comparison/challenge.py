@@ -59,12 +59,15 @@ def _sensitivity(plan: ComparisonPlan, draft: Draft) -> list[Challenge]:
             )
         )
     breadth = [c for c in series if c.issuer_id == leader and c.basis == "yoy" and c.value is not None]
-    if len(breadth) == 4 and sum(c.value is not None and c.value > 0 for c in breadth) < 3:
+    decline = any(c.metric_id == metric and c.direction == "down" for c in intent.conditions)
+    consistent = sum((c.value < 0 if decline else c.value > 0) for c in breadth if c.value is not None)
+    if len(breadth) == 4 and consistent < 3:
+        direction = "decline" if decline else "improve"
         found.append(
             Challenge(
                 test="same_quarter_breadth",
                 severity="qualifies",
-                finding=f"{leader} did not improve in at least three of the four same-quarter comparisons.",
+                finding=f"{leader} did not {direction} in at least three of the four same-quarter comparisons.",
                 cell_ids=[c.cell_id for c in breadth],
             )
         )

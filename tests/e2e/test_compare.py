@@ -155,3 +155,35 @@ def test_correction_requires_opt_in_and_discloses_lost_inputs(service, monkeypat
     record, _ = asyncio.run(service.compare(request(feedback=True)))
     assert len(attempts) == 2
     assert any("sensitivity tests" in line for line in record.limitations)
+
+
+@pytest.mark.parametrize("wording", ["fell the most", "had the largest decrease", "fell the least"])
+def test_declines_rank_signed_changes_and_require_a_decline(service, wording):
+    q = f"Whose operating margin {wording}, Microsoft or Meta?"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "answered"
+    assert record.conclusion.leader == "META"
+    assert record.rankings[0].order == ("max" if "least" in wording else "min")
+    assert "gained" not in record.conclusion.headline
+    assert all("did not improve" not in item.finding for item in record.challenges)
+    assert next(r for r in record.rankings[0].rows if r.issuer_id == "MSFT").qualifies is False
+
+
+def test_unavailable_measure_does_not_count_as_answered(service):
+    q = "Compare inventory turnover for Microsoft and Alphabet"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "abstain"
+    assert record.cells
+    assert all(c.gap for c in record.cells)
+    assert record.conclusion.kind == "insufficient"
+
+
+def test_untrusted_issuer_in_clarification_cannot_add_markdown_or_html(service):
+    name = '<img src="https://invalid.example/pixel">![x](https://invalid.example/pixel)'
+    record, _ = asyncio.run(
+        service.compare(ComparisonRequest(question="Compare revenues", issuers=[name], as_of="2026-12-27T23:59:00Z"))
+    )
+    assert record.status == "clarify"
+    markdown = to_markdown(record)
+    assert "<img" not in markdown.replace(r"\<img", "")
+    assert "![" not in markdown

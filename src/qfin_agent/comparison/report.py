@@ -48,9 +48,9 @@ def to_markdown(record: ComparisonRecord) -> str:
 
     outcome = record.conclusion
     lines = [
-        f"# {outcome.headline}",
+        f"# {_plain(outcome.headline)}",
         "",
-        outcome.detail,
+        _plain(outcome.detail),
         "",
         f"**{record.status}** · {outcome.strength or outcome.kind} · as of {record.request.as_of.isoformat()}",
         "",

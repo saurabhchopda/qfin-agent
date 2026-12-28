@@ -131,7 +131,9 @@ docker run --rm --network none --read-only --tmpfs /data:uid=10001 --cap-drop AL
 Run `uv run qfin-agent investigate --demo` and visit the [archive](http://localhost:8000/archive).
 The [Apple example](docs/example.md) separates the quarter from the nine-month result and
 checks management's R&D explanation. Existing investigation, forecast, scenario and replay
-commands remain available. Earlier records keep their original identifiers.
+commands remain available. Earlier records keep their original identifiers. Use `show`
+for playback. Running `verify` on a 0.2 or 0.3 record reports a difference because the
+recomputed record includes the current code version.
 
 ## Earlier experiments and compatibility
 

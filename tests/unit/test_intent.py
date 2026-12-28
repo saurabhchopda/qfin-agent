@@ -140,3 +140,26 @@ def test_year_ago_is_a_quarterly_comparison_only():
     assert intent.window.kind == "latest_quarter"
     assert parse(question.replace("a year ago", "five years ago")).status != "ok"
     assert parse(question.replace("in the latest quarter ", "")).status != "ok"
+
+
+@pytest.mark.parametrize(("word", "order"), [("higher", "max"), ("lower", "min")])
+def test_growth_is_a_change_even_with_level_comparatives(word, order):
+    intent = parse(f"Which of Apple or Microsoft has {word} revenue growth?")
+    assert intent.goal == "rank_change"
+    assert intent.order == order
+    assert not intent.conditions
+
+
+def test_incompatible_rankings_need_clarification():
+    intent = parse("Who has the highest operating margin and the lowest capital expenditure, Meta or Microsoft?")
+    assert intent.status == "clarify"
+
+
+def test_named_objective_is_independent_of_structured_selection_order():
+    intent = parse(FLAGSHIP, metrics=["capital_expenditure", "operating_margin"])
+    assert intent.objective == "operating_margin"
+    assert [c.metric_id for c in intent.conditions] == ["operating_margin", "capital_expenditure"]
+
+
+def test_ambiguous_previous_quarter_cannot_default_to_eight_quarters():
+    assert parse("Compare operating margin for Microsoft and Meta for the previous quarter").status == "clarify"
