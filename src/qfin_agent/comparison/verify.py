@@ -111,6 +111,17 @@ class _Ledger:
                         return cutoff + _DAY, pair
         raise _Invalid(f"No eligible quarter for {key} ending {end}.")
 
+    def latest_revenue_quarter(self, cutoff: date) -> date:
+        ends = sorted((end for key, end in self.starts if key == "revenue" and end <= cutoff), reverse=True)
+        for end in ends:
+            try:
+                _, facts = self.quarter("revenue", end)
+            except _Invalid:
+                continue
+            if all(r.fact_id not in self.conflicts for r in facts):
+                return end
+        raise _Invalid("No usable revenue quarter.")
+
     def roll(self, key: str, start: date, end: date) -> tuple[FactRow, ...]:
         """Return FY alone at year end, otherwise FY minus prior YTD plus current YTD."""
         if annual := self.series[key, start, end]:
@@ -176,6 +187,10 @@ def _calculate(node: Node, args: list[Node]) -> Decimal:
     raise _Invalid("Unexpected calculation or unit.")
 
 
+def _weekly_roots(cell: Cell) -> list[str]:
+    return [f.removeprefix("per_week_growth:") for f in cell.flags if f.startswith("per_week_growth:")]
+
+
 class _Replay:
     def __init__(self, draft: Draft, plan: ComparisonPlan, store: FinancialStore, concepts: ConceptMap):
         self.draft = draft
@@ -236,8 +251,40 @@ class _Replay:
         if any(t > cutoff for t in timestamps):
             self.fail("eligible", "LEAKAGE", "Evidence became public after the cutoff.")
         eligible = {key for book in self.books.values() for key in book.by_id}
-        if self.rows.keys() - eligible:
+        if self.rows.keys() != self.draft.facts.keys() or self.rows.keys() - eligible:
             self.fail("eligible", "LEAKAGE", "Evidence outside the eligible snapshot.")
+
+        # A draft can carry data outside the graph that will be replayed. Never
+        # publish unverified cards, even when their claimed timestamps look safe.
+        available = [c for c in self.draft.cells if c.status == "available"]
+        pending = [c.node_id for c in available if c.node_id]
+        pending.extend(key for cell in available for key in _weekly_roots(cell))
+        for bridge in self.draft.bridges:
+            pending.extend(k for k in (bridge.total_node_id, bridge.other_node_id) if k)
+            pending.extend(row.node_id for row in bridge.rows)
+        reached: set[str] = set()
+        facts: set[str] = set()
+        while pending:
+            key = pending.pop()
+            if key in reached or key not in self.draft.nodes:
+                continue
+            reached.add(key)
+            node = self.draft.nodes[key]
+            pending.extend(node.inputs)
+            if node.op == "fact" and node.fact_id:
+                facts.add(node.fact_id)
+        passages = {
+            key
+            for claim in self.draft.claims
+            if claim.kind == "commentary" and claim.status != "withdrawn"
+            for key in claim.passage_ids
+        }
+        if (
+            reached != self.draft.nodes.keys()
+            or facts != self.draft.facts.keys()
+            or passages != self.draft.passages.keys()
+        ):
+            self.fail("eligible", "LEAKAGE", "Unlinked evidence or lineage in draft.")
 
     def leaf(self, node: Node) -> str:
         key = node.fact_id or ""
@@ -401,12 +448,28 @@ class _Replay:
                 node.op == ("growth" if METRICS[metric].unit == "USD" else "change_bps"), "Incorrect change formula."
             )
             now, prior = self.args(node)
-            _require((now.op == "scale") == (prior.op == "scale"), "Inconsistent per-week adjustment.")
+            _require(now.op != "scale" and prior.op != "scale", "Reported change must use unadjusted amounts.")
             _require(node.start == (prior.start or prior.end), "Wrong change start.")
             self.level(book, metric, now, c.end, count, c.cell_id)
             self.level(book, metric, prior, prior_end, count, c.cell_id)
         else:
             self.level(book, metric, node, c.end, count, c.cell_id)
+        weekly = _weekly_roots(c)
+        if weekly:
+            _require(len(weekly) == 1 and node.op == "growth", "Invalid per-week growth reference.")
+            self.replay(weekly[0])
+            growth = self.draft.nodes[weekly[0]]
+            _require(
+                (growth.op, growth.unit, growth.start, growth.end) == ("growth", "fraction", node.start, node.end),
+                "Incorrect per-week growth period or unit.",
+            )
+            for adjusted, raw in zip(self.args(growth), self.args(node), strict=True):
+                _require(
+                    adjusted.op == "scale"
+                    and adjusted.inputs == [raw.node_id]
+                    and (adjusted.start, adjusted.end) == (raw.start, raw.end),
+                    "Per-week growth must scale both reported periods.",
+                )
         for f in sorted(leaves):
             if self.draft.facts[f].concept == "revenue":
                 try:
@@ -434,10 +497,26 @@ class _Replay:
                     w.issuer_id == issuer and len(ends) == len(w.weeks) == self.plan.intent.window.quarters,
                     "Incorrect window length.",
                 )
+                cutoff = self.plan.as_of.date()
+                fresh_end = self.books[issuer].latest_revenue_quarter(cutoff)
                 _require(
-                    0 <= (self.plan.as_of.date() - ends[-1]).days <= 200 and (ends[-1] - min(latest)).days <= 45,
+                    ends[-1] <= fresh_end and (cutoff - fresh_end).days <= 200 and (ends[-1] - min(latest)).days <= 45,
                     "Stale or incomparable quarter end.",
                 )
+                if self.plan.intent.window.kind == "fiscal_year":
+                    book = self.books[issuer]
+                    annual_ends = {
+                        end
+                        for (key, start, end), rows in book.series.items()
+                        if key == "revenue"
+                        and start
+                        and 350 <= (end - start).days + 1 <= 380
+                        and end <= cutoff
+                        and any(r.form in {"10-K", "10-K/A"} for r in rows)
+                    }
+                    _require(bool(annual_ends) and ends[-1] == max(annual_ends), "Wrong fiscal year end.")
+                else:
+                    _require((cutoff - ends[-1]).days <= 200, "Stale selected window.")
                 for index, end in enumerate(ends):
                     start, _ = self.books[issuer].quarter("revenue", end)
                     _require(
@@ -590,37 +669,104 @@ def _rankings(draft: Draft, plan: ComparisonPlan) -> None:
         )
 
 
-_NUMBER = re.compile(r"(?<!\w)([+\u2212-]?)\$?(\d[\d,]*(?:\.\d+)?)\s*(%|bps?\b|billion\b|bn\b|[x\u00d7]\b)?", re.I)
+_NUMBER = re.compile(
+    r"(?<!\w)(?P<sign>[+\u2212-]?)(?P<currency>\$|USD\s+)?"
+    r"(?P<number>\d+(?:,\d{3})*(?:\.\d+)?)\s*"
+    r"(?P<unit>%|\u00d7|(?:percent|bps?|basis points?|[kmbt]|mn|bn|thousand|million|billion|trillion|"
+    r"dollars?|USD|x|times|days?|weeks?)\b)?",
+    re.I,
+)
+_MONEY_SCALE = {
+    "k": 3,
+    "thousand": 3,
+    "m": 6,
+    "mn": 6,
+    "million": 6,
+    "b": 9,
+    "bn": 9,
+    "billion": 9,
+    "t": 12,
+    "trillion": 12,
+    "dollar": 0,
+    "dollars": 0,
+    "usd": 0,
+}
+_DATE = re.compile(r"(?<![\d$])\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?)?(?!\w)")
 
 
-def _numbers(text: str, cells: list[Cell], *, headline: bool = False) -> bool:
-    # A headline has implicit citations to the ranking. Claims have explicit citations.
+def _numbers(
+    text: str,
+    cells: list[Cell],
+    plan: ComparisonPlan,
+    *,
+    headline: bool = False,
+    test: str = "",
+    bridges: list[CostBridge] | None = None,
+) -> bool:
+    # Separate calendar references, filing forms and sensitivity counts from financial amounts.
+    for stamp in _DATE.findall(text):
+        try:
+            if date.fromisoformat(stamp[:10]) > plan.as_of.date():
+                return False
+        except ValueError:
+            return False
+    text = _DATE.sub(" ", text)
+    text = re.sub(r"\b(?:8-K|10-[KQ])(?:/A)?\b", " ", text)
+    if test in {"drop_one_quarter", "same_quarter_breadth"}:
+        text = re.sub(r"\b[0-4]\s*(?:of|/)\s*(?:4|four)\b", " ", text)
+    if test == "extra_week":
+        text = re.sub(r"\b53(?:rd |-)week\b", " ", text)
     for match in _NUMBER.finditer(text):
-        sign, digits, suffix = match.groups()
-        value = Decimal(digits.replace(",", "")) * (-1 if sign in ("\u2212", "-") else 1)
-        unit = {
-            "%": "fraction",
-            "bps": "bps",
-            "bp": "bps",
-            "bn": "USD",
-            "billion": "USD",
-            "x": "times",
-            "\u00d7": "times",
-        }.get((suffix or "").lower())
-        if "$" in match[0]:
-            unit = "USD"
+        value = Decimal(match["number"].replace(",", ""))
+        if match["sign"] in ("\u2212", "-"):
+            value = -value
+        suffix = (match["unit"] or "").lower()
+        if match["currency"] and suffix and suffix not in _MONEY_SCALE:
+            return False
+        if suffix in ("day", "days"):
+            ends = [w.quarter_ends[-1] for w in plan.windows.values() if w.quarter_ends]
+            if not ends or value not in {(max(ends) - min(ends)).days, *(w.skew_days for w in plan.windows.values())}:
+                return False
+            continue
+        if suffix in ("week", "weeks"):
+            if not any(value in [*w.weeks, sum(w.weeks[-4:]), sum(w.weeks[:4])] for w in plan.windows.values()):
+                return False
+            continue
+        if suffix in ("%", "percent"):
+            unit, scale, places = "fraction", Decimal(100), Decimal("0.01")
+        elif suffix in ("bps", "bp", "basis point", "basis points"):
+            unit, scale, places = "bps", Decimal(1), Decimal("0.1")
+        elif suffix in _MONEY_SCALE or match["currency"]:
+            unit, scale, places = "USD", Decimal(1).scaleb(-_MONEY_SCALE.get(suffix, 0)), Decimal("0.1")
+        else:
+            unit, scale, places = "times", Decimal(1), Decimal("0.01")
+        if (test, unit, value) in {
+            ("single_source_step", "fraction", 150),
+            ("non_operating_income", "times", Decimal("0.8")),
+            ("unmapped_item", "bps", 5),
+        }:
+            continue
+        if (
+            unit == "bps"
+            and bridges
+            and test in {"unmapped_item", "single_source_step"}
+            and any(
+                amount.quantize(places, rounding=ROUND_HALF_UP) == value
+                for b in bridges
+                for amount in [b.total_bps, b.other_bps, *(r.contribution_bps for r in b.rows)]
+            )
+        ):
+            continue
         candidates = cells
         if headline:
             named = [c for c in cells if text[: match.start()].rstrip().endswith(c.issuer_id)]
             candidates = named or cells
-        for cell in candidates:
-            if cell.value is None or (unit and cell.unit != unit):
-                continue
-            scale = {"fraction": Decimal(100), "USD": Decimal("1e-9")}.get(cell.unit, Decimal(1))
-            places = Decimal("0.1") if cell.unit in ("USD", "bps") else Decimal("0.01")
-            if (cell.value * scale).quantize(places, rounding=ROUND_HALF_UP) == value:
-                break
-        else:
+        if not any(
+            c.value is not None
+            and c.unit == unit
+            and (c.value * scale).quantize(places, rounding=ROUND_HALF_UP) == value
+            for c in candidates
+        ):
             return False
     return True
 
@@ -796,8 +942,18 @@ def verify(
             for r in ranking.rows
             if r.qualifies and r.cell_id in a.cells
         ]
-        if not _numbers(draft.conclusion.headline, ranked or draft.cells, headline=True):
+        if not _numbers(draft.conclusion.headline, ranked or draft.cells, plan, headline=True):
             a.fail("text_numbers", "headline", "Headline contains an unsupported number.")
+        if not _numbers(draft.conclusion.detail, draft.cells, plan, headline=True):
+            a.fail("text_numbers", "headline", "Conclusion detail contains an unsupported number.")
+        for ranking in draft.rankings:
+            cited = [a.cells[r.cell_id] for r in ranking.rows if r.cell_id in a.cells]
+            if not _numbers(ranking.definition, cited, plan, headline=True):
+                a.fail("text_numbers", "ranking", "Ranking definition contains an unsupported number.")
+        for challenge in draft.challenges:
+            cited = [a.cells[k] for k in challenge.cell_ids if k in a.cells]
+            if not _numbers(challenge.finding, cited, plan, test=challenge.test, bridges=draft.bridges):
+                a.fail("text_numbers", "headline", f"Unsupported number in {challenge.test} finding.")
         commentary = False
         for claim in draft.claims:
             if claim.status == "withdrawn":
@@ -811,7 +967,7 @@ def verify(
             elif (
                 not claim.cell_ids
                 or any(k not in a.cells for k in claim.cell_ids)
-                or not _numbers(claim.text, [a.cells[k] for k in claim.cell_ids])
+                or not _numbers(claim.text, [a.cells[k] for k in claim.cell_ids], plan)
             ):
                 a.fail("text_numbers", claim.claim_id, "Unsupported claim or number.")
         if not commentary:

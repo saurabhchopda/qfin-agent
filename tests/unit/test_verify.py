@@ -2,13 +2,14 @@
 
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from hashlib import sha256
 
 import pytest
 
 from qfin_agent.comparison.contracts import (
     BridgeRow,
+    Challenge,
     Claim,
     ComparisonIntent,
     ComparisonPlan,
@@ -291,7 +292,15 @@ def test_derived_quarter_compares_exact_vintages(fault: str) -> None:
     d, p, s = _case()
     # A different series with no reported Q4. The long leg was subsequently
     # repeated or restated. Only a compatible short leg can unlock a recast.
-    d = replace(d, cells=[], rankings=[], bridges=[], conclusion=Conclusion(kind="descriptive", headline="", detail=""))
+    d = replace(
+        d,
+        cells=[],
+        nodes={},
+        facts={},
+        rankings=[],
+        bridges=[],
+        conclusion=Conclusion(kind="descriptive", headline="", detail=""),
+    )
     p = replace(p, intent=p.intent.model_copy(update={"goal": "describe"}))
     ref1 = _ref("A", FILED, "old")
     ref2 = _ref("A", FILED + timedelta(days=3), "new")
@@ -386,10 +395,17 @@ def test_between_company_bridge_uses_requested_period_even_when_margins_are_iden
 
     assert bridge.total_node_id
     total = quarter_spread(bridge.total_node_id)
+    del d.nodes[bridge.total_node_id]
     d.bridges[0] = bridge.model_copy(update={"total_node_id": total.node_id})
     assert _failures(d, latest, s) == {("bridge", total.node_id)}  # Still uses annual costs.
     row = bridge.rows[0]
     quarterly = row.model_copy(update={"node_id": quarter_spread(row.node_id).node_id})
+    for ratio_id in d.nodes.pop(row.node_id).inputs:
+        cost_sum = d.nodes.pop(ratio_id).inputs[0]
+        for old in d.nodes.pop(cost_sum).inputs[:-1]:
+            fact = d.nodes.pop(old).fact_id
+            assert fact
+            del d.facts[fact]
     d.bridges[0] = d.bridges[0].model_copy(update={"rows": [quarterly]})
     assert not _failures(d, latest, s)
     assert _failures(d, annual, s) == {("bridge", total.node_id)}
@@ -483,7 +499,7 @@ def test_roll_forward_across_fiscal_year(difference: int) -> None:
     d = replace(
         d,
         cells=[cell],
-        facts={k: f for k, f in d.facts.items() if f.issuer_id == "A"},
+        facts={k: f for k, f in d.facts.items() if k in {q.fact_id for q in quarters}},
         nodes={n.node_id: n for n in [*quarters, root]},
         rankings=[],
         bridges=[],
@@ -492,3 +508,102 @@ def test_roll_forward_across_fiscal_year(difference: int) -> None:
         conclusion=Conclusion(kind="descriptive", headline="Revenue", detail=""),
     )
     assert _failures(d, p, s) == ({("roll_forward", cell.cell_id)} if difference else set())
+
+
+@pytest.mark.parametrize("field", ["headline", "detail", "definition", "finding"])
+@pytest.mark.parametrize("text", ["Fabricated 987654 bps.", "Fabricated 30.00 million.", "Wrong 30.00 basis points."])
+def test_invalid_published_numbers(field: str, text: str) -> None:
+    d, p, s = _case()
+    if field == "definition":
+        d.rankings[0] = d.rankings[0].model_copy(update={field: text})
+    elif field == "finding":
+        d.challenges.append(
+            Challenge(test="period_skew", severity="informs", finding=text, cell_ids=[d.cells[0].cell_id])
+        )
+    else:
+        d = replace(d, conclusion=d.conclusion.model_copy(update={field: text}))
+    assert ("text_numbers", "ranking" if field == "definition" else "headline") in _failures(d, p, s)
+
+
+def test_calendar_dates_and_period_skew_are_not_financial_values() -> None:
+    d, p, s = _case()
+    d = replace(d, conclusion=d.conclusion.model_copy(update={"detail": f"Results as of {CUTOFF.isoformat()}."}))
+    d.challenges.append(
+        Challenge(
+            test="period_skew", severity="informs", finding="Both periods end on 2024-12-31, 0 days apart.", cell_ids=[]
+        )
+    )
+    assert not _failures(d, p, s)
+    d.challenges[0] = d.challenges[0].model_copy(update={"finding": "Periods end 999 days apart."})
+    assert ("text_numbers", "headline") in _failures(d, p, s)
+
+
+def test_fiscal_year_freshness_requires_a_recent_eligible_revenue_quarter() -> None:
+    d, p, s = _case()
+    p = replace(
+        p,
+        as_of=datetime(2025, 9, 30, tzinfo=UTC),
+        intent=p.intent.model_copy(update={"window": Window(kind="fiscal_year", quarters=4)}),
+    )
+    for issuer in ["A", "B"]:
+        end = date(2025, 6, 30)
+        filing = _ref(issuer, datetime(2025, 8, 1, tzinfo=UTC), issuer + "-q").model_copy(
+            update={"period_end": end, "form": "10-Q"}
+        )
+        revenue = _raw(filing, "Revenues", 125, date(2025, 4, 1), end)
+        s.ingest(IngestBatch(filings=[filing], facts=[revenue]))
+    assert _failures(d, p, s) == {("alignment", "A"), ("alignment", "B")}
+    assert not _failures(d, replace(p, watermark=s.watermark()), s)
+
+
+@pytest.mark.parametrize("orphan", ["fact", "leaf", "passage", "node"])
+def test_no_detached_evidence_even_if_backdated(orphan: str) -> None:
+    d, p, s = _case()
+    if orphan == "passage":
+        card = next(iter(d.passages.values()))
+        d.passages["invented"] = card.model_copy(update={"passage_id": "invented"})
+    elif orphan == "node":
+        _node(d, "sum", Decimal(100), "USD", [next(iter(d.nodes.values()))])
+    else:
+        ref = _ref("A", CUTOFF + timedelta(days=2), "future")
+        raw = _raw(ref, "Revenues", 123456)
+        s.ingest(IngestBatch(filings=[ref], facts=[raw]))
+        forged = raw.model_copy(update={"fact_id": "f-invented"})
+        leaf = _leaf(d, ref.model_copy(update={"available_at": FILED}), forged, "revenue")
+        if orphan == "fact":
+            del d.nodes[leaf.node_id]
+    assert ("eligible", "LEAKAGE") in _failures(d, p, s)
+
+
+def test_per_week_growth_must_replay_its_own_root_and_underlying_amounts() -> None:
+    d, p, s = _case()
+    revenue = d.nodes[d.nodes[d.cells[0].node_id or ""].inputs[1]]
+    raw = [d.nodes[revenue.inputs[i]] for i in (-1, 0)]
+    with localcontext() as ctx:
+        ctx.prec = 40
+        adjusted = [
+            _node(d, "scale", amount.value / 13, "USD", [amount], amount.start or START, amount.end) for amount in raw
+        ]
+    growth = _node(d, "growth", Decimal(0), "fraction", raw)
+    weekly = _node(d, "growth", Decimal(0), "fraction", adjusted)
+    c = Cell(
+        cell_id=f"A.revenue.endpoint.{END}",
+        issuer_id="A",
+        metric_id="revenue",
+        basis="endpoint",
+        start=START,
+        end=END,
+        status="available",
+        value=Decimal(0),
+        unit="fraction",
+        node_id=growth.node_id,
+        gap=None,
+        flags=[f"per_week_growth:{weekly.node_id}"],
+    )
+    d.cells.append(c)
+    assert not _failures(d, p, s)
+    d.nodes[weekly.node_id] = weekly.model_copy(update={"value": Decimal(967531)})
+    assert _failures(d, p, s) == {("lineage", c.cell_id)}
+    d.nodes[weekly.node_id] = weekly
+    d.cells[-1] = c.model_copy(update={"flags": []})
+    assert ("eligible", "LEAKAGE") in _failures(d, p, s)
