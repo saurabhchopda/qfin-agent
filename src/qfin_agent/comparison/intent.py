@@ -4,6 +4,7 @@ import json
 import re
 from collections.abc import Sequence
 from datetime import UTC, date, datetime, time
+from itertools import pairwise
 from typing import Literal
 
 from qfin_agent.comparison.contracts import ComparisonIntent, ComparisonRequest, Condition, Unsupported, Window
@@ -22,8 +23,9 @@ _FALLING = (
 _UP = re.compile(rf"\b(?:{_RISING}|higher)\b")
 _DOWN = re.compile(rf"\b(?:{_FALLING}|lower)\b")
 _MOVE = re.compile(rf"\b(?:{_RISING}|{_FALLING}|chang(?:e|es|ed))\b")
-_AMOUNT_OF_CHANGE = re.compile(
-    r"growth|(?:increase|decrease|decline|rise|fall|gain|drop|cut|reduction|improvement|change)s?|expansion"
+_NOUN = (
+    r"(?:growth(?: rates?)?|(?:increase|decrease|decline|rise|fall|gain|drop|cut|reduction|improvement|change)s?|"
+    r"expansion)"
 )
 _EXPLAIN = re.compile(r"\b(?:explain\w*|why|drove|drivers?|reasons?|commentary|management|attribut\w*|bridge)\b")
 _CHANGE = re.compile(r"\bchang(?:e|es|ed)\b")
@@ -38,12 +40,27 @@ _SIZE = re.compile(rf"\b(?:{_HIGH}|{_LOW})\b")
 _RANK = re.compile(
     rf"\b(?:{_HIGH}|{_LOW}|rank|ranks|ranked|leader|leads?|(?<!what )led(?! to)|(?:is|comes) last (?:on|in|by|for))\b"
 )
-# These can follow a verb. "Grew the most" ranks growth, while "grew to the largest" does not.
-_ADVERB = re.compile(r"most|least|fastest|faster|slowest|slower")
-# A new clause. A size on one side does not describe a change on the other.
-_CLAUSE = re.compile(r"\b(?:and|but|with|who|whose|which|what|how|why|that|if|has|have|had|did|does|do|tell|to)\b|[;:]")
+_ADVERB = r"(?:most|least|fastest|faster|slowest|slower)"
+_SPLIT = re.compile(r"\b(?:and|but|or|who|whose|which|what|how|why|if)\b|[,:]")
+# "µ" stands for a measure. A change is ranked only when it is said of the measure itself.
+_AT = r"(?: (?:at|of|for|in)\b(?: (?:and|or|both)\b|,| )*)?"
+_NOUN_OF = re.compile(
+    rf"µ(?: year over year| yoy)? {_NOUN}\b|\b{_NOUN}{_AT} (?:in|of) (?:(?:the|its|their) )*µ"
+    rf"|µ{_AT} (?:has|had) (?:the |a )?(?:{_HIGH}|{_LOW}) {_NOUN}\b"
+)
+_VERB_OF = re.compile(
+    rf"\b(?:{_RISING}|{_FALLING}|changed)(?: (?:the )?{_ADVERB})?(?: (?:the|its|their))* µ"
+    rf"|µ{_AT}(?:,? or\b,?)?(?: (?:is|are|has|have|had|was|were|did|been|also))*"
+    rf" (?:{_RISING}|{_FALLING}|chang(?:e|es|ed))\b"
+)
+# "Which grew fastest?" and "who had the strongest growth?" rely on a measure named before.
+_ELLIPSIS = re.compile(
+    rf"\b(?:{_RISING}|{_FALLING}|changed)(?: (?:the|it|its))* {_ADVERB}\b|\b{_ADVERB} (?:{_RISING}|{_FALLING})\b"
+    rf"|\b(?:{_HIGH}|{_LOW}) {_NOUN}\b|\b(?:by|on) {_NOUN}\b"
+)
+_OTHER_SUBJECT = re.compile(rf"\b(?:{_HIGH}|{_LOW}) (?:drivers?|reasons?|counter ?evidence|evidence|challenges?)\b")
 _EARLIER = re.compile(
-    r"\b(?:year over year|yoy|(?:versus|vs|against|compared (?:with|to)|than(?: in| over)?) (?:the )?"
+    r"\b(?:year over year|yoy|(?:versus|vs|against|compared (?:with|to)|than(?: in| over)?) (?:(?:the|its|their) )?"
     r"(?:a year ago|previous|prior|preceding|last)|than (?:it|they) (?:was|were))\b"
 )
 _SWEEP = re.compile(
@@ -55,6 +72,8 @@ _IDIOM = re.compile(
     r"chang(?:e|es|ed) (?:the|that|this|your) (?:conclusion|result|answer|ranking|judge?ment|assessment))\b"
 )
 _PLACES = [
+    (re.compile(rf"\b(?:at|by) (?:the|a) {_HIGH} rate\b"), "the fastest"),
+    (re.compile(rf"\b(?:at|by) (?:the|a) {_LOW} rate\b"), "the slowest"),
     (re.compile(r"\bfirst to last\b"), "highest to lowest"),
     (re.compile(r"\blast to first\b"), "lowest to highest"),
     (re.compile(r"\brank(?:s|ed)? first\b"), "highest"),
@@ -155,43 +174,64 @@ def _window(text: str) -> tuple[list[str], list[str]]:
 type _Reading = tuple[Literal["rank_change", "rank_level"], Literal["min", "max"], Condition | None]
 
 
-def _sized(text: str, size: re.Match[str], moves: list[re.Match[str]]) -> re.Match[str] | None:
-    """Find the change that a size word describes. Words that only share its sentence do not count."""
-    near = []
-    for move in moves:
-        before = size.end() <= move.start()
-        gap = text[size.end() : move.start()] if before else text[move.end() : size.start()]
-        noun = bool(_AMOUNT_OF_CHANGE.fullmatch(move[0]))
-        joined = not _CLAUSE.search(gap)
-        plain = joined and not re.search(r"\bor\b|,", gap)
-        if before:
-            # "Largest increase in", "highest operating margin growth", "fastest growing".
-            linked = plain and (noun or not gap.strip())
-        else:
-            # "Grew the most", "growth is highest".
-            linked = (joined and bool(_ADVERB.fullmatch(size[0]))) or (plain and noun)
-        if linked:
-            near.append((len(gap), move.start(), move))
-    return min(near)[2] if near else None
+def _changes(text: str, *, ranked: bool, sized: bool, adjective: bool) -> bool | str:
+    """Decide whether the text ranks a change. Return a question if a level and a change are both possible."""
+    separate = "The question asks about a level and a change. Ask for one of them."
+    moves = list(_MOVE.finditer(text))
+    if not moves:
+        return False
+    for one, two in pairwise(moves):
+        if not _SPLIT.search(text[one.end() : two.start()]):
+            return "Ask for the change in a measure, not for a change in its growth."
+    nouns, verbs = (list(pattern.finditer(text)) for pattern in (_NOUN_OF, _VERB_OF))
+    # "The highest revenue" is a level, whatever is said about it next.
+    verbs = [m for m in verbs if not re.search(rf"\b(?:{_HIGH}|{_LOW}) $", text[: m.start()]) or m[0][0] != "µ"]
+    if re.search(rf"\b(?:did|does) (?!.*\bhave\b).*\b(?:{_HIGH}|{_LOW}) µ (?!growth){_NOUN}\b", text):
+        return separate
+    attached = {i for m in [*nouns, *verbs] for i in range(*m.span()) if text[i] == "µ"}
+    alone = text.count("µ") - len(attached)
+    if attached:
+        if alone or re.search(rf"\bto (?:(?:the|its|their) )?(?:{_HIGH}|{_LOW})\b", text):
+            return separate
+        # "Both grew revenue. Which is larger?" could mean either one.
+        led = re.search(rf"\b(?:leads?|led|rank\w*) (?:in|on|by) (?:{_RISING}|{_FALLING})\b", text)
+        if not nouns and (adjective or (ranked and not sized and not led)):
+            return separate
+        return True
+    found = _ELLIPSIS.search(text)
+    if not found:
+        return separate
+    others = text[: found.start()] + " " + text[found.end() :]
+    if "µ" in text and (_RANK.search(others) or (ranked and not sized)):
+        return separate
+    return True
 
 
 def _order(text: str, objective: str, earlier: str = "") -> _Reading | str:
     """Read direction, size and change separately. Return a question when they do not determine a ranking."""
     past = _EARLIER.search(text)  # Before spaces collapse. A removed name after "than" compares companies.
-    text = " ".join(text.split())
+    text = " ".join(re.sub(r"\s's\b", " ", text).split())
     for pattern, place in _PLACES:
         text = pattern.sub(place, text)
-    if re.search(r"\b(?:each|most of|how many)\b", text):
+    if re.search(
+        r"\b(?:each|most of|how many|which of)\b[^,]*\b(?:quarters?|years?|months?|periods?)\b"
+        r"|\bhow many times (?:did|has|was)\b",
+        text,
+    ):
         return "Rankings compare one period for each company. Ask for the highest or the lowest in that period."
+    if _OTHER_SUBJECT.search(text) or re.search(r"\bwhich cost\b", text):
+        return "Rankings compare companies. Ask which company is highest or lowest, or ask for an explanation."
+    ranked = bool(_RANK.search(text))
     sweep = _SWEEP.search(text)
     start = next((word for word in sweep.groups() if word), "") if sweep else ""
     text = _SWEEP.sub(" ", text)
     for pattern in [*_PERIODS.values(), _OTHER_PERIOD]:
         text = pattern.sub(" ", text)
+    text = " ".join(text.split())
     if re.search(r"\b(?:first|second|last)\b", text):
         return "Ask for the highest or the lowest. The table shows every other place."
-    sizes = list(_SIZE.finditer(text))
-    words = [{"high": "highest", "low": "lowest"}.get(start, start)] * bool(start) + [m[0] for m in sizes]
+    sizes = [m[0] for m in _SIZE.finditer(text)]
+    words = [{"high": "highest", "low": "lowest"}.get(start, start)] * bool(start) + sizes
     high, low = (any(re.fullmatch(side, w) for w in words) for side in (_HIGH, _LOW))
     if high and low:
         return "Choose either the highest or the lowest."
@@ -200,24 +240,18 @@ def _order(text: str, objective: str, earlier: str = "") -> _Reading | str:
     ):
         return "Ask which company is highest or lowest. The answer shows the difference."
     order: Literal["min", "max"] = "min" if low else "max"
+    adjective = any(not re.fullmatch(_ADVERB, w) for w in sizes)
+    changes = _changes(text, ranked=ranked, sized=bool(sizes), adjective=adjective)
+    if isinstance(changes, str):
+        return changes
     moves = list(_MOVE.finditer(text))
-    separate = "The question asks about a level and a change. Ask for one of them."
-    if not moves:
+    if not changes and _MOVE.search(earlier):
         # "Compare revenue growth. Who leads?" takes the change from the sentence before.
+        earlier = " ".join(earlier.split())
         moves = list(_MOVE.finditer(earlier))
-        if any(not _AMOUNT_OF_CHANGE.fullmatch(m[0]) for m in moves):
-            return separate
-    elif sizes:
-        linked = [_sized(text, size, moves) for size in sizes]
-        main = linked[0]
-        if main is None or any(m is not main for m in linked):
-            return separate
-        for other in moves:
-            gap = text[min(other.end(), main.end()) : max(other.start(), main.start())]
-            if other is not main and not re.search(r"\bor\b", gap) and not _CLAUSE.search(gap):
-                return "Ask for the change in a measure, not for a change in its growth."
-    elif _RANK.search(text) and any(not _AMOUNT_OF_CHANGE.fullmatch(m[0]) for m in moves):
-        return separate
+        plain = {m[0] for m in moves} == {"growth"} and not _EXPLAIN.search(earlier)
+        if not plain or _changes(earlier, ranked=False, sized=False, adjective=False) is not True:
+            return "The question asks about a level and a change. Ask for one of them."
     moving = " ".join(m[0] for m in moves)
     up, down = bool(_UP.search(moving)), bool(_DOWN.search(moving))
     if up and down:
@@ -236,20 +270,21 @@ def _order(text: str, objective: str, earlier: str = "") -> _Reading | str:
         return "rank_change", order, None
     if sizes and re.search(r"\btrends?\b", text):
         return "A trend can be up or down. Ask for the highest level, the largest increase or the largest decrease."
-    if past and re.search(r"\b(?:higher|lower|larger|smaller|bigger|greater|better|weaker|stronger)\b", text):
+    comparative = re.search(r"\b(?:higher|lower|larger|smaller|bigger|greater|better|weaker|stronger)\b", text)
+    if past and (comparative or re.search(r"\b(?:previous|prior|preceding) period\b", past.string)):
         return "Comparing with an earlier period is a change. Ask for the largest increase or the largest decrease."
     return "rank_level", order, None
 
 
-def _ranking(text: str, measures: Sequence[int], objective: str) -> _Reading | str:
+def _ranking(text: str, objective: str) -> _Reading | str:
     """Read the ranking from the sentence that asks for it. Other sentences may not say something else."""
     sentences = [m.span() for m in re.finditer(r"[^.?!;]+", text)]
     asked = [s for s in sentences if _SIZE.search(text, *s)]
+    asked = [s for s in asked if not _OTHER_SUBJECT.search(text, *s)] or asked
     asked = asked or [s for s in sentences if _RANK.search(text, *s)] or sentences
     readings: list[_Reading] = []
     for lo, hi in asked:
-        named = any(lo <= at < hi for at in measures)
-        reading = _order(text[lo:hi], objective, "" if named else text[:lo])
+        reading = _order(text[lo:hi], objective, "" if "µ" in text[lo:hi] else text[:lo])
         if isinstance(reading, str):
             return reading
         readings.append(reading)
@@ -266,7 +301,8 @@ def _ranking(text: str, measures: Sequence[int], objective: str) -> _Reading | s
     return first
 
 
-def _phrases(text: str, glossary: Glossary) -> tuple[list[tuple[int, str]], str]:
+def _phrases(text: str, glossary: Glossary) -> tuple[list[tuple[int, str]], str, str]:
+    """Return the measures, the text without them, and the text with each replaced by a mark."""
     phrases = [(p, k) for k, items in glossary.metrics.items() for p in items]
     found = []
     rest = text
@@ -274,10 +310,13 @@ def _phrases(text: str, glossary: Glossary) -> tuple[list[tuple[int, str]], str]
         while match := _phrase(rest, phrase):
             found.append((match.start(), key))
             rest = rest[: match.start()] + " " * len(phrase) + rest[match.end() :]
-    if m := _phrase(rest, "margins"):
-        found.extend([(m.start(), "gross_margin"), (m.end(), "operating_margin")])
-        rest = rest.replace("margins", " ")
-    return sorted(found), rest
+    while m := _phrase(rest, "margins"):
+        found.extend([(m.start(), "gross_margin"), (m.start() + 1, "operating_margin")])
+        rest = rest[: m.start()] + " " * len("margins") + rest[m.end() :]
+    marked = [" " if a != b else a for a, b in zip(text, rest, strict=True)]
+    for at, _ in found:
+        marked[min(at, len(marked) - 1)] = "µ"
+    return sorted(found), rest, "".join(marked)
 
 
 def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: Glossary) -> ComparisonIntent:
@@ -365,7 +404,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     else:
         quarters: Literal[4, 8] = 4 if period in {"ttm", "latest_quarter"} else 8
         window = Window.model_validate({"kind": period or "two_ttm", "quarters": quarters})
-    phrases, rest = _phrases(text, glossary)
+    phrases, rest, marked = _phrases(text, glossary)
     if window.kind == "latest_quarter":
         rest = re.sub(r"\b(?:versus|vs|compared (?:with|to)) a year ago\b", " ", rest)
     rest = rest.replace("12 months", "months")
@@ -374,7 +413,9 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     metrics = list(dict.fromkeys(k for _, k in phrases))
     theme = next((k for k in glossary.themes if _phrase(text, k.replace("_", " "))), None)
     if theme:
-        rest = rest.replace(theme.replace("_", " "), " ")
+        name = theme.replace("_", " ")
+        rest = rest.replace(name, " ")
+        marked = marked.replace(name, "µ" + " " * (len(name) - 1))
         metrics = list(dict.fromkeys([*glossary.themes[theme], *metrics]))
     if request.metrics:
         if set(request.metrics) - METRICS.keys():
@@ -390,14 +431,16 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
         if word not in _NEUTRAL and word not in {"4", "8"}:
             return refuse(word, f"Cannot account for “{word}” in the consolidated measures.", _FALLBACK)
     explained = bool(_EXPLAIN.search(text) or re.search(r"\bbreak(?:ing)? down\b", text))
-    text = _IDIOM.sub(lambda m: " " * len(m[0]), text)
+    text, marked = (_IDIOM.sub(lambda m: " " * len(m[0]), t) for t in (text, marked))
     join = _JOIN.search(text)
     objective_text = text[: join.start()] if join else text
     conditions = []
     if join:
         constraint = text[join.end() :]
-        if re.match(r"\s{2,}(?!or\b|and\b)\w", constraint):
+        if re.match(r"\s{2,}(?:'s\b|(?!or\b|and\b)\w)", constraint):
             return clarify("A condition applies to every company. Remove the company from the condition.", metrics)
+        if re.match(r"\s*(?:did|does|do|is|are|was|has|have|how|what|why|who|which)\b", constraint):
+            return clarify("Ask one question at a time.", metrics)
         targets = {k for pos, k in phrases if pos >= join.end()}
         up, down = bool(_UP.search(constraint) or "spending more" in constraint), bool(_DOWN.search(constraint))
         if len(targets) != 1 or up == down:
@@ -416,7 +459,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
             return clarify("Which measure should be ranked?", metrics)
         if not theme and len(named_first or metrics) > 1:
             return clarify("Choose one ranking objective or compare levels without ranking.", metrics)
-        ranked = _ranking(objective_text, [pos for pos, _ in phrases], metrics[0])
+        ranked = _ranking(marked[: len(objective_text)], metrics[0])
         if isinstance(ranked, str):
             return clarify(ranked)
         goal, order, implied = ranked

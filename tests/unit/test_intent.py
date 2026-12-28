@@ -493,3 +493,69 @@ def test_direct_wording_is_still_understood(question, goal, order):
 
 def test_break_down_still_explains():
     assert parse("Break down operating margin for Microsoft and Meta").goal == "explain_difference"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        # The measure stands on its own beside a change, so either could be ranked.
+        "Rank Microsoft and Meta by revenue and explain the change",
+        "Rank Microsoft and Meta by revenue, highest first, and explain the growth",
+        "Compare Microsoft and Meta by revenue, largest first, and tell me how much it grew",
+        "Rank Microsoft and Meta by revenue and tell me which is growing fastest",
+        "Who leads on revenue, and what was the growth, Microsoft or Meta?",
+        "Who leads on revenue and revenue growth, Microsoft or Meta?",
+        "Compare revenue for Microsoft and Meta and explain the growth. Who is highest?",
+        "Show revenue and revenue growth for Microsoft and Meta. Which is bigger?",
+        "What drove the increase in revenue at Microsoft and Meta? Which is larger?",
+        "Who had the highest revenue during the period of growth, Microsoft or Meta?",
+        "Which growing company made the most revenue, Microsoft or Meta?",
+        "Explain the fall in operating margin at Alphabet and Meta. Who has the lowest?",
+        "Who has the lowest operating margin as a result of the decline, Alphabet or Meta?",
+        "How much did the lowest operating margin fall, Alphabet or Meta?",
+        "Did the company with the highest revenue increase it, Microsoft or Meta?",
+        "How many times did Microsoft increase capex the most versus Meta?",
+        # A change in growth.
+        "Rank Alphabet and Meta by improvement in revenue growth",
+        "Which company improved revenue growth while raising capex, Alphabet or Meta?",
+        "Who leads on revenue growth improvement, Alphabet or Meta?",
+        # The size describes something other than a company.
+        "What was the biggest driver of operating margin decline at Microsoft and Meta?",
+        "Which cost line reduced operating margin the most at Microsoft and Meta?",
+        "Which of the last eight quarters had the highest revenue at Microsoft and Meta?",
+        # An earlier period.
+        "Whose revenue is higher than its previous four quarters, Microsoft or Meta?",
+        "Whose revenue is highest versus the prior period, Microsoft or Meta?",
+        # Conditions that name a company or ask a second question.
+        "Who grew revenue the most despite Microsoft's capex increase, Meta or Alphabet?",
+        "Who has the highest operating margin, Microsoft or Meta, and also did capex fall?",
+    ],
+)
+def test_a_measure_beside_a_change_is_ambiguous(question):
+    assert parse(question).status == "clarify"
+
+
+@pytest.mark.parametrize(
+    ("question", "goal", "metric"),
+    [
+        ("Who grew revenue at the highest rate, Microsoft or Meta?", "rank_change", "revenue"),
+        ("Which grew revenue at a higher rate, Microsoft or Meta?", "rank_change", "revenue"),
+        ("On revenue growth, which is better, Microsoft or Meta?", "rank_change", "revenue"),
+        ("Compare revenue growth for Microsoft and Meta and tell me who is highest", "rank_change", "revenue"),
+        ("Was the increase in capex at Microsoft or Meta larger?", "rank_change", "capital_expenditure"),
+        ("Is revenue growth at Microsoft or Meta higher?", "rank_change", "revenue"),
+        ("What is the revenue growth of Microsoft and Meta, and which is higher?", "rank_change", "revenue"),
+        ("How fast did Microsoft and Meta grow revenue, and who was fastest?", "rank_change", "revenue"),
+        ("How much faster is Meta growing revenue than Microsoft?", "rank_change", "revenue"),
+        ("Did operating margin at Alphabet or Meta fall the most?", "rank_change", "operating_margin"),
+        ("Compare revenue for Microsoft and Meta and tell me which grew fastest", "rank_change", "revenue"),
+        ("Compare revenue for Microsoft and Meta. Who had the strongest growth?", "rank_change", "revenue"),
+        ("Rank each company by operating margin: Microsoft, Meta and Alphabet", "rank_level", "operating_margin"),
+        ("Show each company's revenue and tell me who is highest: Microsoft, Meta", "rank_level", "revenue"),
+        ("How many times larger is Microsoft's revenue than Costco's?", "rank_level", "revenue"),
+        ("Who has the highest net margin, Apple or Meta? What is the strongest evidence?", "rank_level", "net_margin"),
+    ],
+)
+def test_plain_growth_and_level_questions_are_answered(question, goal, metric):
+    intent = parse(question)
+    assert (intent.status, intent.goal, intent.objective) == ("ok", goal, metric)
