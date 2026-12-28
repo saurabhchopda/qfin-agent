@@ -11,3 +11,13 @@ The [input manifest](heldout/manifest.json) pins the raw bytes and local evidenc
 No local tags were added. The legacy parser could not build a JPM income statement.
 Its name and the bank questions remain in the test. All other new firms have legacy
 documents. Live comparisons and neural retrieval were not run.
+
+## Attempt 2 · development only
+
+Input commit 0ab942007d4097d0dba1708cf4989abb2ac1ee3e. The first study is complete. Both samples are development data
+from this point. The first attempt missed Adobe's software R&D tag in H1-045. After checking
+the printed statement, we replayed the same raw responses for Adobe in a separate workspace
+with [one local addition](heldout/adobe.local.json). The same frozen code, questions,
+keys, scoring and systems ran on the new input. No further labels were collected or changed.
+The original [first results](results/heldout/summary.json) remain the held-out estimate.
+The [adapted results](results/adapted/summary.json) measure sensitivity to that change.
