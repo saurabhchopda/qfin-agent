@@ -106,3 +106,13 @@ def test_two_slots(app_client, monkeypatch):
         finally:
             release.set()
         assert all(f.result().status_code == 200 for f in pending)
+
+
+def test_calculation_fault_is_not_reported_as_a_missing_record(app_client, monkeypatch):
+    async def broken(*_args):
+        raise KeyError("internal detail")
+
+    monkeypatch.setattr(app_client.app.state.comparisons, "compare", broken)
+    response = app_client.post("/v1/comparisons", json={"question": "Which one?", "as_of": "2026-10-01"})
+    assert response.status_code == 500
+    assert "internal detail" not in response.text

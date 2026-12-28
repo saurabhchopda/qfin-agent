@@ -8,6 +8,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal, localcontext
 from typing import TYPE_CHECKING, get_args
+from urllib.parse import quote
 
 from qfin_agent.comparison.contracts import (
     CheckName,
@@ -20,7 +21,7 @@ from qfin_agent.comparison.contracts import (
     Ranking,
     Verification,
 )
-from qfin_agent.financials.contracts import Cell, FactRow, Node, fact_id, node_id
+from qfin_agent.financials.contracts import Cell, FactRow, FilingRef, Node, fact_id, node_id
 from qfin_agent.financials.registry import METRICS, ROOT, ConceptMap, load_concepts, load_glossary
 
 if TYPE_CHECKING:
@@ -122,6 +123,17 @@ class _Ledger:
                 return end
         raise _Invalid("No usable revenue quarter.")
 
+    def annual_ends(self, cutoff: date) -> set[date]:
+        return {
+            end
+            for (key, start, end), rows in self.series.items()
+            if key == "revenue"
+            and start
+            and 350 <= (end - start).days + 1 <= 380
+            and end <= cutoff
+            and any(r.form in {"10-K", "10-K/A"} for r in rows)
+        }
+
     def roll(self, key: str, start: date, end: date) -> tuple[FactRow, ...]:
         """Return FY alone at year end, otherwise FY minus prior YTD plus current YTD."""
         if annual := self.series[key, start, end]:
@@ -187,6 +199,11 @@ def _calculate(node: Node, args: list[Node]) -> Decimal:
     raise _Invalid("Unexpected calculation or unit.")
 
 
+def _url(ref: FilingRef) -> str:
+    folder = f"https://www.sec.gov/Archives/edgar/data/{ref.cik}/{ref.accession.replace('-', '')}/"
+    return folder + quote(ref.primary_document or f"{ref.accession}-index.html", safe="")
+
+
 def _weekly_roots(cell: Cell) -> list[str]:
     return [f.removeprefix("per_week_growth:") for f in cell.flags if f.startswith("per_week_growth:")]
 
@@ -203,6 +220,11 @@ class _Replay:
             if issuer in plan.windows
         }
         self.rows = store.facts_by_id(set(draft.facts) | {n.fact_id for n in draft.nodes.values() if n.fact_id})
+        self.refs = {
+            f.accession: f
+            for issuer in self.books
+            for f in store.filings(self.ciks[issuer], plan.as_of, plan.watermark)
+        }
         self.concepts = concepts
         self.checked: dict[str, frozenset[str]] = {}
         self.problems: dict[tuple[CheckName, str], str] = {}
@@ -279,6 +301,7 @@ class _Replay:
                 or source.headings != card.headings
                 or card.text not in source.text
                 or (card.form, card.available_at, card.period_end) != (ref.form, ref.available_at, ref.period_end)
+                or card.url != _url(ref)
             ):
                 self.fail("eligible", "LEAKAGE", "Passage differs from the eligible snapshot.")
 
@@ -323,6 +346,9 @@ class _Replay:
             and row.tag in self.concepts.concepts[card.concept].tags
             and all(getattr(row, attr) == getattr(card, attr) for attr in FactRow.model_fields if attr != "cik"),
             "Fact card differs from source.",
+        )
+        _require(
+            row.accession in self.refs and card.url == _url(self.refs[row.accession]), "Link differs from the filing."
         )
         return key
 
@@ -383,11 +409,7 @@ class _Replay:
     def level(self, book: _Ledger, metric: str, node: Node, end: date, count: int, subject: str) -> None:
         spec = METRICS[metric]
         _require(node.end == end and node.unit == spec.unit, "Wrong metric period or unit.")
-        if node.op == "scale":
-            (amount,) = self.args(node)
-            _require(amount.start == node.start and node.unit == "USD", "Wrong per-week basis.")
-            node = amount
-            _require(node.end == end and node.op != "scale", "Wrong per-week amount.")
+        _require(node.op != "scale", "A per-week amount is only a sensitivity.")
 
         def flow(key: str, amount: Node) -> None:
             _require(amount.start == node.start, "Mismatched flow periods.")
@@ -509,7 +531,11 @@ class _Replay:
         return end
 
     def alignment(self) -> None:
-        latest = [w.quarter_ends[-1] for w in self.plan.windows.values() if w.quarter_ends]
+        last = {k: w.quarter_ends[-1] for k, w in self.plan.windows.items() if w.quarter_ends}
+        latest = list(last.values())
+        annual = {k: self.books[k].annual_ends(self.plan.as_of.date()) for k in last if k in self.books}
+        # In a fiscal comparison the slowest company sets the common year. It can itself be excluded.
+        anchored = bool(self.plan.failures) or any(v == max(annual.get(k) or {v}) for k, v in last.items())
         for issuer, w in self.plan.windows.items():
             ends = w.quarter_ends
             try:
@@ -524,17 +550,13 @@ class _Replay:
                     "Stale or incomparable quarter end.",
                 )
                 if self.plan.intent.window.kind == "fiscal_year":
-                    book = self.books[issuer]
-                    annual_ends = {
-                        end
-                        for (key, start, end), rows in book.series.items()
-                        if key == "revenue"
-                        and start
-                        and 350 <= (end - start).days + 1 <= 380
-                        and end <= cutoff
-                        and any(r.form in {"10-K", "10-K/A"} for r in rows)
-                    }
-                    _require(bool(annual_ends) and ends[-1] == max(annual_ends), "Wrong fiscal year end.")
+                    newest = annual[issuer]
+                    _require(
+                        ends[-1] in newest
+                        and (ends[-1] == max(newest) or w.newer_quarter_excluded == max(newest))
+                        and anchored,
+                        "Wrong fiscal year end.",
+                    )
                 else:
                     _require((cutoff - ends[-1]).days <= 200, "Stale selected window.")
                 for index, end in enumerate(ends):
@@ -714,6 +736,11 @@ _MONEY_SCALE = {
 _DATE = re.compile(r"(?<![\d$])\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?)?(?!\w)")
 
 
+def _named(text: str, plan: ComparisonPlan) -> list[str]:
+    keys = "|".join(re.escape(k) for k in sorted(plan.intent.issuers, key=len, reverse=True))
+    return re.findall(rf"(?<![\w.])(?:{keys})(?!\w)", text)
+
+
 def _numbers(
     text: str,
     cells: list[Cell],
@@ -779,8 +806,9 @@ def _numbers(
             continue
         candidates = cells
         if headline:
-            named = [c for c in cells if text[: match.start()].rstrip().endswith(c.issuer_id)]
-            candidates = named or cells
+            # A figure belongs to the company named most recently before it.
+            named = _named(text[: match.start()], plan)
+            candidates = [c for c in cells if c.issuer_id == named[-1]] if named else cells
         if not any(
             c.value is not None
             and c.unit == unit
@@ -789,6 +817,11 @@ def _numbers(
         ):
             return False
     return True
+
+
+def _plain(text: str, plan: ComparisonPlan) -> bool:
+    """Accept only dates and the registered inventory threshold in text that cites no value."""
+    return _numbers(text.replace("at least 1% of positive trailing revenue", " "), [], plan)
 
 
 _SEGMENTS = json.loads((ROOT / "segment_terms.json").read_text("utf-8"))
@@ -857,6 +890,7 @@ def _commentary(a: _Replay, claim: Claim) -> None:
             and card.issuer_id == issuer
             and ref.form in _FORMS
             and (card.form, card.available_at, card.period_end) == (ref.form, ref.available_at, ref.period_end)
+            and card.url == _url(ref)
             and ref.period_end in plan.windows[issuer].quarter_ends[-4:],
             "Wrong issuer, filing or period.",
         )
@@ -966,6 +1000,19 @@ def verify(
             a.fail("text_numbers", "headline", "Headline contains an unsupported number.")
         if not _numbers(draft.conclusion.detail, draft.cells, plan, headline=True):
             a.fail("text_numbers", "headline", "Conclusion detail contains an unsupported number.")
+        named = _named(draft.conclusion.headline, plan)
+        if named[:1] != ([draft.conclusion.leader] if draft.conclusion.leader else []):
+            a.fail("text_numbers", "headline", "Headline names a different leader.")
+        # These texts explain a result or a missing value. They never need an amount of their own.
+        for ranking in draft.rankings:
+            if not all(_plain(r.reason, plan) for r in ranking.rows):
+                a.fail("text_numbers", "ranking", "Ranking reason contains an unsupported number.")
+        for cell in draft.cells:
+            if cell.gap and (_weekly_roots(cell) or not _plain(cell.gap.detail, plan)):
+                a.fail("text_numbers", cell.cell_id, "Missing value carries an unsupported number or flag.")
+        for key, node in draft.nodes.items():
+            if not _plain(node.label, plan):
+                a.fail("text_numbers", key, "Calculation label contains an unsupported number.")
         for ranking in draft.rankings:
             cited = [a.cells[r.cell_id] for r in ranking.rows if r.cell_id in a.cells]
             if not _numbers(ranking.definition, cited, plan, headline=True):

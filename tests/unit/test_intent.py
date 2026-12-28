@@ -184,3 +184,87 @@ def test_choosing_an_offered_window_resolves_an_unsupported_period():
     intent = parse(question, window=chosen)
     assert intent.status == "ok"
     assert intent.window == chosen
+
+
+@pytest.mark.parametrize(
+    ("words", "goal", "order", "direction"),
+    [
+        # Levels. A stated sweep takes its direction from the first word.
+        ("has the highest", "rank_level", "max", None),
+        ("has the lowest", "rank_level", "min", None),
+        ("has the weaker", "rank_level", "min", None),
+        # The smallest decline is the highest signed change, whichever word says small.
+        ("had the largest decline in", "rank_change", "min", "down"),
+        ("had the worst decline in", "rank_change", "min", "down"),
+        ("had the smallest decrease in", "rank_change", "max", "down"),
+        ("had the lowest decrease in", "rank_change", "max", "down"),
+        ("had the lower drop in", "rank_change", "max", "down"),
+        ("had the slowest decline in", "rank_change", "max", "down"),
+        # A small increase is still an increase. Growth is a signed rate.
+        ("had the smallest increase in", "rank_change", "min", "up"),
+        ("had the least improvement in", "rank_change", "min", "up"),
+        ("had the largest increase in", "rank_change", "max", None),
+        ("had the slowest growth in", "rank_change", "min", None),
+        ("had the faster growth in", "rank_change", "max", None),
+    ],
+)
+def test_direction_size_and_change_are_read_separately(words, goal, order, direction):
+    intent = parse(f"Which company {words} operating margin, Microsoft or Meta?")
+    assert intent.status == "ok"
+    assert (intent.goal, intent.order) == (goal, order)
+    assert [c.direction for c in intent.conditions] == ([direction] if direction else [])
+
+
+@pytest.mark.parametrize(
+    ("sweep", "order"),
+    [("from highest to lowest", "max"), ("lowest to highest", "min"), ("from best to worst", "max")],
+)
+def test_sorted_lists_use_the_stated_direction(sweep, order):
+    assert parse(f"Rank Microsoft and Meta by operating margin {sweep}").order == order
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Whose operating margin changed the least, Microsoft or Meta?",
+        "Who had the largest change in operating margin, Microsoft or Meta?",
+        "Which has the highest and which has the lowest operating margin, Microsoft or Meta?",
+        "Which has the stronger financial performance, Microsoft or Meta?",
+        "Which of Microsoft or Meta has a higher operating margin than last year?",
+        "Which of Microsoft or Meta has a higher operating margin than last quarter?",
+        "Who had the highest operating margin last year, Microsoft or Meta?",
+        "Who had the highest operating margin in the first quarter, Microsoft or Meta?",
+        "Compare operating margin for Microsoft and Meta this quarter",
+        "Compare operating margin for Microsoft and Meta for the previous fiscal year",
+        "Compare operating margin for Microsoft and Meta over the latest quarter and the last eight quarters",
+        "Who improved operating margin the most over the last four months, Microsoft or Meta?",
+    ],
+)
+def test_ambiguous_size_or_period_needs_clarification(question):
+    assert parse(question).status == "clarify"
+
+
+@pytest.mark.parametrize(
+    ("period", "kind"),
+    [
+        ("over the last twelve months", "ttm"),
+        ("in the most recent quarter", "latest_quarter"),
+        ("for the last fiscal year", "fiscal_year"),
+        ("over the last eight comparable quarters", "two_ttm"),
+        ("over the latest four quarters against the prior four", "ttm"),
+    ],
+)
+def test_supported_periods_are_still_understood(period, kind):
+    intent = parse(f"Which has the highest operating margin {period}, Microsoft or Meta?")
+    assert (intent.status, intent.window.kind, intent.order) == ("ok", kind, "max")
+
+
+def test_comparison_with_a_peer_in_the_latest_quarter_is_not_a_change():
+    intent = parse("Is the operating margin higher at Microsoft than Meta last quarter?")
+    assert (intent.goal, intent.window.kind) == ("rank_level", "latest_quarter")
+
+
+def test_several_selected_measures_do_not_choose_an_objective():
+    question = "Who has the highest, Microsoft or Meta?"
+    assert parse(question, metrics=["revenue", "operating_margin"]).status == "clarify"
+    assert parse(question, metrics=["operating_margin"]).objective == "operating_margin"

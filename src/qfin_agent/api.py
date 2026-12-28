@@ -221,6 +221,9 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
 
     @app.exception_handler(KeyError)
     async def missing(request: Request, _exc: KeyError) -> JSONResponse:
+        if request.url.path == "/v1/comparisons":
+            # Nothing was looked up by ID here, so this is a fault in the calculation.
+            return _problem(request, 500, "internal", "The request failed. The log has details.")
         if request.url.path.startswith("/v1/comparisons"):
             return _problem(request, 404, "comparison_not_found", "No stored comparison has that ID.")
         if request.url.path.startswith("/v1/issuers"):

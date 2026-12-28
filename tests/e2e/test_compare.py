@@ -1,14 +1,18 @@
 import asyncio
 import json
 import random
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from qfin_agent.comparison import workflow
 from qfin_agent.comparison.contracts import ComparisonObjection, ComparisonRequest, Verification
+from qfin_agent.comparison.entities import display_name
 from qfin_agent.comparison.report import to_html, to_markdown
 from qfin_agent.comparison.service import ComparisonService
+from qfin_agent.financials.contracts import Gap
+from qfin_agent.financials.metrics import NodeBuilder
 
 
 def request(index=1, **opts):
@@ -203,3 +207,91 @@ def test_untrusted_issuer_in_clarification_cannot_add_markdown_or_html(service):
     markdown = to_markdown(record)
     assert "<img" not in markdown.replace(r"\<img", "")
     assert "![" not in markdown
+
+
+@pytest.mark.parametrize("period", ["in the latest quarter", "over the last eight quarters"])
+def test_pre_opening_costs_do_not_break_a_historical_comparison(service, period):
+    q = f"Who has the highest operating margin, Walmart or Costco, {period}?"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2021-07-28T23:59:00Z")))
+    assert record.status == "answered"
+    # The latest-quarter bridge compares two companies, and only one reports this line.
+    assert any(row.line == "pre_opening" for b in record.bridges for row in b.rows) == ("eight" in period)
+
+
+def test_fiscal_years_align_to_the_last_year_both_companies_reported(service):
+    q = "Who has the highest operating margin, Meta or Alphabet, for the latest fiscal year?"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-02-01T23:59:00Z")))
+    assert record.status == "answered"
+    assert {str(w.quarter_ends[-1]) for w in record.windows} == {"2024-12-31"}
+    assert [w.issuer_id for w in record.windows if w.newer_quarter_excluded] == ["META"]
+
+
+@pytest.mark.parametrize(
+    ("question", "kind"),
+    [
+        ("Compare R&D intensity and inventory turnover for Meta and Walmart", "insufficient"),
+        ("Compare operating margin and inventory turnover for Microsoft and Alphabet", "descriptive"),
+    ],
+)
+def test_companies_need_a_measure_in_common(service, question, kind):
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=question, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "partial"
+    assert (record.conclusion.kind, record.conclusion.strength) == (kind, "partial")
+
+
+def _tamper(draft, field):
+    conclusion, rank = draft.conclusion, draft.rankings[0]
+    leader, other = (r.issuer_id for r in rank.rows[:2])
+    if field == "leader":
+        text = conclusion.headline.replace(f"({leader}) leads", f"({other}) leads")
+        return replace(draft, conclusion=conclusion.model_copy(update={"headline": text}))
+    if field == "attribution":
+        value = conclusion.headline.split(leader + " ")[1].split(" versus")[0]
+        text = f"{display_name(leader)} leads. {other}'s operating margin is {value}."
+        return replace(draft, conclusion=conclusion.model_copy(update={"headline": text}))
+    if field == "reason":
+        rows = [r.model_copy(update={"reason": "Fabricated 987654 bps."}) for r in rank.rows]
+        return replace(draft, rankings=[rank.model_copy(update={"rows": rows})])
+    if field == "url":
+        cards = {k: f.model_copy(update={"url": "https://invalid.example/x"}) for k, f in draft.facts.items()}
+        return replace(draft, facts=cards)
+    if field == "label":
+        key = next(k for k, n in draft.nodes.items() if n.op != "fact")
+        node = draft.nodes[key].model_copy(update={"label": "Fabricated 987654 bps"})
+        return replace(draft, nodes=draft.nodes | {key: node})
+    gap = Gap(code="NOT_REPORTED", concept="revenue", period_end=draft.cells[0].end, detail="Fabricated 987654 bps.")
+    if field == "flag":
+        gap = gap.model_copy(update={"detail": "None."})
+    cell = draft.cells[0].model_copy(update={"status": "gap", "value": None, "node_id": None, "gap": gap})
+    if field == "flag":
+        cell = cell.model_copy(update={"flags": [f"per_week_growth:{draft.cells[1].node_id}"]})
+    return replace(draft, cells=[cell, *draft.cells[1:]])
+
+
+@pytest.mark.parametrize("field", ["leader", "attribution", "reason", "url", "label", "gap", "flag"])
+def test_published_text_and_links_are_verified(service, monkeypatch, field):
+    original = workflow.challenge
+    monkeypatch.setattr(workflow, "challenge", lambda *args: _tamper(original(*args), field))
+    q = "Who had the highest operating margin, Meta, Microsoft or Alphabet?"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "abstain"
+    assert "987654" not in record.model_dump_json()
+    assert "invalid.example" not in record.model_dump_json()
+
+
+def test_weekly_amount_cannot_replace_a_trailing_amount(service, monkeypatch):
+    original = workflow.challenge
+
+    def swap(*args):
+        draft = original(*args)
+        cell = next(c for c in draft.cells if c.issuer_id == "AAPL" and c.basis == "ttm")
+        graph = NodeBuilder()
+        graph.nodes.update(draft.nodes)
+        key = graph.combine("scale", [cell.node_id], "Revenue", "USD", cell.start, cell.end)
+        weekly = cell.model_copy(update={"node_id": key, "value": graph.nodes[key].value})
+        return replace(draft, cells=[weekly if c == cell else c for c in draft.cells], nodes=graph.nodes)
+
+    monkeypatch.setattr(workflow, "challenge", swap)
+    q = "Compare revenue for Apple and Costco"
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "abstain"

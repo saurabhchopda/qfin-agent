@@ -61,6 +61,11 @@ def _ref(issuer: str, when: datetime = FILED, accession: str = "") -> FilingRef:
     )
 
 
+def _url(ref: FilingRef) -> str:
+    folder = f"https://www.sec.gov/Archives/edgar/data/{ref.cik}/{ref.accession.replace('-', '')}"
+    return f"{folder}/{ref.primary_document or ref.accession + '-index.html'}"
+
+
 def _raw(ref: FilingRef, tag: str, value: int, start: date = START, end: date = END) -> RawFact:
     amount = Decimal(value)
     key = fact_id(ref.accession, tag, "USD", start, end, amount)
@@ -93,7 +98,7 @@ def _leaf(d: Draft, ref: FilingRef, raw: RawFact, concept: str) -> Node:
         form=ref.form,
         filed_on=ref.filed_on,
         available_at=ref.available_at,
-        url="",
+        url=_url(ref),
         **raw.model_dump(exclude={"cik"}),
     )
     return _node(d, "fact", raw.value, "USD", [], raw.start or START, raw.end, raw.fact_id)
@@ -203,7 +208,7 @@ def _case(
                 headings=[heading],
                 text=quote,
                 available_at=FILED,
-                url="",
+                url=_url(ref),
             )
             d.claims.append(
                 Claim(

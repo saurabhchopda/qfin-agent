@@ -140,17 +140,19 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
     strength: Literal["stable", "partial"] = "partial" if partial else "stable"
     scope = " among comparable companies only" if partial else ""
     if not rankings:
-        usable = {c.issuer_id for c in cells if c.value is not None and c.metric_id in intent.metrics}
-        if len(usable) < 2:
+        figures = {(c.metric_id, c.issuer_id) for c in cells if c.value is not None and c.metric_id in intent.metrics}
+        usable = {issuer for _, issuer in figures}
+        shared = [m for m in intent.metrics if sum(k == m for k, _ in figures) >= 2]
+        if not shared:
             return Conclusion(
                 kind="insufficient",
                 strength="partial",
-                headline="Fewer than two companies have figures for the requested measures."
+                headline="No requested measure has figures for two companies."
                 if usable
                 else "No requested measure is available for comparison.",
                 detail="See the gaps for each company and period.",
             )
-        partial = partial or bool(set(intent.issuers) - usable)
+        partial = partial or bool(set(intent.issuers) - usable) or len(shared) < len(intent.metrics)
         return Conclusion(
             kind="descriptive",
             strength="partial" if partial else None,

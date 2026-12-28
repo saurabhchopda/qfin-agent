@@ -49,6 +49,7 @@ def _bridge_inputs(panel: FinancialPanel, margin: Cell, graph: NodeBuilder, *, t
     if isinstance(revenue, Gap) or graph.nodes[revenue].value <= 0:
         return None
     costs = {}
+    rows = {r.fact_id: r for r in panel.rows}
     for line in _LINES:
         expense = amount(line, panel, margin.end, graph, trailing=trailing)
         if isinstance(expense, Gap):
@@ -57,8 +58,8 @@ def _bridge_inputs(panel: FinancialPanel, margin: Cell, graph: NodeBuilder, *, t
             income = amount("operating_income", panel, margin.end, graph, trailing=trailing)
             if isinstance(income, Gap):
                 continue
-            filings = {graph.rows[f].accession for f in _leaves(graph.nodes, income)}
-            if any(graph.rows[f].accession not in filings for f in _leaves(graph.nodes, expense)):
+            filings = {rows[f].accession for f in _leaves(graph.nodes, income)}
+            if any(rows[f].accession not in filings for f in _leaves(graph.nodes, expense)):
                 continue
         costs[line] = graph.combine(
             "divide", [expense, revenue], line.replace("_", " ") + " / revenue", "fraction", margin.start, margin.end
