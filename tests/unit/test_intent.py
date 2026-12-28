@@ -4,7 +4,7 @@ import string
 import pytest
 
 from qfin_agent.comparison.contracts import ComparisonRequest, Window
-from qfin_agent.comparison.intent import interpret, resolve_as_of
+from qfin_agent.comparison.intent import _DOWN, _NEUTRAL, _UP, interpret, resolve_as_of
 from qfin_agent.financials.contracts import Entity
 from qfin_agent.financials.registry import load_glossary
 
@@ -268,3 +268,154 @@ def test_several_selected_measures_do_not_choose_an_objective():
     question = "Who has the highest, Microsoft or Meta?"
     assert parse(question, metrics=["revenue", "operating_margin"]).status == "clarify"
     assert parse(question, metrics=["operating_margin"]).objective == "operating_margin"
+
+
+@pytest.mark.parametrize(
+    ("words", "order", "direction"),
+    [
+        ("Whose operating margin has grown the most", "max", None),
+        ("Whose operating margin has risen the most", "max", None),
+        ("Whose operating margin has risen the least", "min", "up"),
+        ("Whose operating margin rises the most", "max", None),
+        ("Whose operating margin is up the least", "min", "up"),
+        ("Who had the largest fall in operating margin", "min", "down"),
+        ("Who had the smallest fall in operating margin", "max", "down"),
+        ("Whose operating margin falls the most", "min", "down"),
+        ("Whose operating margin has fallen the most", "min", "down"),
+        ("Who is cutting operating margin the most", "min", "down"),
+        ("Who had the largest reduction in operating margin", "min", "down"),
+        ("Whose operating margin decreases the least", "max", "down"),
+        ("Which had the highest operating margin growth rate", "max", None),
+    ],
+)
+def test_every_form_of_a_direction_word_is_a_change(words, order, direction):
+    intent = parse(words + ", Microsoft or Meta?")
+    assert (intent.status, intent.goal, intent.order) == ("ok", "rank_change", order)
+    assert [c.direction for c in intent.conditions] == ([direction] if direction else [])
+
+
+def test_no_accepted_direction_word_is_ignored():
+    stems = {
+        _UP: ("rais", "increas", "ris", "rose", "gain", "grow", "grew", "expan", "widen", "improv", "higher"),
+        _DOWN: ("fall", "fell", "declin", "decreas", "cut", "reduc", "drop", "lower", "down"),
+    }
+    for pattern, words in stems.items():
+        accepted = {w for w in _NEUTRAL if w.startswith(words)}
+        assert accepted
+        assert not {w for w in accepted if not pattern.search(w)}
+
+
+@pytest.mark.parametrize(
+    ("words", "order"),
+    [
+        ("Which has the larger", "max"),
+        ("Which has the bigger", "max"),
+        ("Which has greater", "max"),
+        ("Which has the smaller", "min"),
+        ("Which has the weakest", "min"),
+        ("Which led on", "max"),
+        ("Which ranks first on", "max"),
+        ("Who is ranked last on", "min"),
+        ("Which is last on", "min"),
+        ("Look up the lowest", "min"),
+    ],
+)
+def test_size_and_position_words(words, order):
+    intent = parse(words + " operating margin, Microsoft or Meta?")
+    assert (intent.status, intent.goal, intent.order) == ("ok", "rank_level", order)
+
+
+@pytest.mark.parametrize(
+    ("sweep", "order"),
+    [("from high to low", "max"), ("from low to high", "min"), ("from last to first", "min"), ("lowest first", "min")],
+)
+def test_position_sweeps(sweep, order):
+    assert parse(f"Rank Microsoft and Meta by operating margin {sweep}").order == order
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Who has the second highest operating margin, Microsoft, Meta or Alphabet?",
+        "Who is second best on operating margin, Microsoft, Meta or Alphabet?",
+        "Who had the highest operating margin in the previous period, Microsoft or Meta?",
+        "Who had the highest operating margin in the first period, Microsoft or Meta?",
+        "Who had the highest quarterly revenue, Apple or Alphabet?",
+        "Who had the highest operating margin in the first four quarters, Microsoft or Meta?",
+        "Who had the highest operating margin in the first four of the last eight quarters, Microsoft or Meta?",
+        "Who had the highest operating margin in the first fiscal year, Microsoft or Meta?",
+        "Who had the highest operating margin this fiscal year, Microsoft or Meta?",
+        "Who has the highest revenue, Microsoft or Meta? Is it growing?",
+        "Who has the lowest operating margin, Microsoft or Meta? Has it declined?",
+        "Who has the highest operating margin, Microsoft or Meta? Explain what drove the increase.",
+        "Which has the strongest operating margin trend, Apple or Microsoft?",
+        "Who had the largest difference in operating margin, Apple or Microsoft?",
+        "Revenue for Microsoft and Meta. Who is highest? Who is growing fastest?",
+        "Which improved operating efficiency the most, Microsoft or Meta?",
+        "How has operating efficiency changed at Microsoft and Meta?",
+        "Which has the best operating efficiency while increasing capex, Microsoft or Meta?",
+        "Which has stronger operating efficiency and capex, Microsoft or Meta?",
+        "Who had the highest operating margin while capex increased the least, Microsoft or Meta?",
+    ],
+)
+def test_words_that_cannot_be_honoured_need_clarification(question):
+    assert parse(question).status == "clarify"
+
+
+@pytest.mark.parametrize(
+    ("question", "goal", "order"),
+    [
+        ("Compare revenue for Microsoft and Meta. Which grew fastest?", "rank_change", "max"),
+        ("Compare Microsoft and Meta on revenue growth. Who leads?", "rank_change", "max"),
+        ("Compare Microsoft and Meta on capex. Tell me which has the lowest.", "rank_level", "min"),
+        ("Who improved net margin the most, Microsoft or Meta? Explain what drove the increase.", "rank_change", "max"),
+        ("Who has the highest net margin, Microsoft or Meta? What would change that conclusion?", "rank_level", "max"),
+        ("Who has the highest net margin, Microsoft or Meta? Show up to eight quarters.", "rank_level", "max"),
+    ],
+)
+def test_ranking_is_read_from_the_sentence_that_asks_for_it(question, goal, order):
+    intent = parse(question)
+    assert (intent.status, intent.goal, intent.order) == ("ok", goal, order)
+
+
+def test_at_least_is_not_a_size():
+    assert parse("Compare net margin for Meta and Microsoft, at least over the last four quarters").goal == "describe"
+
+
+@pytest.mark.parametrize(
+    ("scope", "kind"),
+    [
+        ("this quarter", "fiscal_year"),
+        ("this year", "latest_quarter"),
+        ("in the latest quarter and the last eight quarters", "latest_quarter"),
+        ("this fiscal year", "ttm"),
+    ],
+)
+def test_selected_window_must_fit_the_words(scope, kind):
+    question = f"Who has the highest operating margin {scope}, Meta or Alphabet?"
+    assert parse(question, window=Window(kind=kind)).status == "clarify"
+
+
+@pytest.mark.parametrize("question", ["for the previous quarter", "this fiscal year", "in the previous period"])
+def test_every_offered_window_is_accepted(question):
+    question = f"Who had the highest operating margin {question}, Microsoft or Meta?"
+    options = parse(question).options
+    assert options
+    for kind in options:
+        assert parse(question, window=Window(kind=kind)).status == "ok"
+
+
+@pytest.mark.parametrize(
+    ("period", "kind"),
+    [
+        ("last 12 months", "ttm"),
+        ("trailing 12 months", "ttm"),
+        ("most recent fiscal quarter", "latest_quarter"),
+        ("most recent quarter", "latest_quarter"),
+        ("latest fiscal year versus the previous year", "fiscal_year"),
+        ("latest four quarters versus the preceding four", "ttm"),
+    ],
+)
+def test_common_periods_in_an_unranked_question(period, kind):
+    intent = parse(f"Compare net margin and capex for Microsoft and Meta over the {period}")
+    assert (intent.status, intent.goal, intent.window.kind) == ("ok", "describe", kind)

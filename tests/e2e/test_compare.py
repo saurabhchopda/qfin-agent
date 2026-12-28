@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from qfin_agent.comparison import service as comparison_service
 from qfin_agent.comparison import workflow
 from qfin_agent.comparison.contracts import ComparisonObjection, ComparisonRequest, Verification
 from qfin_agent.comparison.entities import display_name
@@ -239,6 +240,13 @@ def test_companies_need_a_measure_in_common(service, question, kind):
     assert (record.conclusion.kind, record.conclusion.strength) == (kind, "partial")
 
 
+_HEADLINES = {
+    "company name": "Microsoft (MSFT) leads. Meta's operating margin is 47.10%.",
+    "other company first": "Meta leads ahead of Microsoft (MSFT) with 47.10%.",
+    "figure first": "At 32.86%, Microsoft (MSFT) leads.",
+}
+
+
 def _tamper(draft, field):
     conclusion, rank = draft.conclusion, draft.rankings[0]
     leader, other = (r.issuer_id for r in rank.rows[:2])
@@ -249,6 +257,20 @@ def _tamper(draft, field):
         value = conclusion.headline.split(leader + " ")[1].split(" versus")[0]
         text = f"{display_name(leader)} leads. {other}'s operating margin is {value}."
         return replace(draft, conclusion=conclusion.model_copy(update={"headline": text}))
+    if field in _HEADLINES:
+        return replace(draft, conclusion=conclusion.model_copy(update={"headline": _HEADLINES[field]}))
+    if field == "lowest":
+        text = conclusion.headline.replace("Highest", "Lowest")
+        return replace(draft, conclusion=conclusion.model_copy(update={"headline": text}))
+    if field == "definition":
+        return replace(draft, rankings=[rank.model_copy(update={"definition": "Lowest net margin."})])
+    if field in {"bare flag", "average flag"}:
+        flag = "Fabricated 987654 bps" if field == "bare flag" else "five_point"
+        cell = draft.cells[0].model_copy(update={"flags": [flag]})
+        return replace(draft, cells=[cell, *draft.cells[1:]])
+    if field == "glued":
+        rows = [r.model_copy(update={"reason": "Fabricated USD987654 million."}) for r in rank.rows]
+        return replace(draft, rankings=[rank.model_copy(update={"rows": rows})])
     if field == "reason":
         rows = [r.model_copy(update={"reason": "Fabricated 987654 bps."}) for r in rank.rows]
         return replace(draft, rankings=[rank.model_copy(update={"rows": rows})])
@@ -260,6 +282,8 @@ def _tamper(draft, field):
         node = draft.nodes[key].model_copy(update={"label": "Fabricated 987654 bps"})
         return replace(draft, nodes=draft.nodes | {key: node})
     gap = Gap(code="NOT_REPORTED", concept="revenue", period_end=draft.cells[0].end, detail="Fabricated 987654 bps.")
+    if field == "concept":
+        gap = gap.model_copy(update={"detail": "None.", "concept": "987654 bps"})
     if field == "flag":
         gap = gap.model_copy(update={"detail": "None."})
     cell = draft.cells[0].model_copy(update={"status": "gap", "value": None, "node_id": None, "gap": gap})
@@ -268,7 +292,13 @@ def _tamper(draft, field):
     return replace(draft, cells=[cell, *draft.cells[1:]])
 
 
-@pytest.mark.parametrize("field", ["leader", "attribution", "reason", "url", "label", "gap", "flag"])
+@pytest.mark.parametrize(
+    "field",
+    [
+        *["leader", "attribution", "reason", "url", "label", "gap", "flag"],
+        *["lowest", "definition", "bare flag", "average flag", "glued", "concept", *_HEADLINES],
+    ],
+)
 def test_published_text_and_links_are_verified(service, monkeypatch, field):
     original = workflow.challenge
     monkeypatch.setattr(workflow, "challenge", lambda *args: _tamper(original(*args), field))
@@ -277,6 +307,46 @@ def test_published_text_and_links_are_verified(service, monkeypatch, field):
     assert record.status == "abstain"
     assert "987654" not in record.model_dump_json()
     assert "invalid.example" not in record.model_dump_json()
+
+
+def test_an_excluded_company_does_not_excuse_an_old_fiscal_year(service, monkeypatch):
+    """Microsoft's June year end cannot explain why the other two would be read a year late."""
+    q = "Who has the highest operating margin, Meta, Alphabet or Microsoft, for the latest fiscal year?"
+    ask = ComparisonRequest(question=q, as_of="2026-12-27T23:59:00Z")
+    record, _ = asyncio.run(service.compare(ask))
+    assert record.status == "partial"
+    assert [f.issuer_id for f in record.failures] == ["MSFT"]
+    original = comparison_service.align
+
+    def late(panels, as_of, window):
+        result = original(panels, as_of, window)
+        for key, chosen in result.windows.items():
+            spans = panels[key].window("revenue", chosen.quarter_ends[-5], window.quarters)
+            result.windows[key] = chosen.model_copy(
+                update={
+                    "quarter_ends": [s.end for s in spans],
+                    "weeks": [((s.end - s.start).days + 4) // 7 for s in spans],
+                    "newer_quarter_excluded": chosen.quarter_ends[-1],
+                }
+            )
+        return result
+
+    monkeypatch.setattr(comparison_service, "align", late)
+    record, _ = asyncio.run(service.compare(ask))
+    assert record.status == "abstain"
+    assert [c.check for c in record.checks if c.status == "fail"] == ["alignment"]
+
+
+@pytest.mark.parametrize(
+    ("question", "as_of"),
+    [
+        ("Compare capital expenditure for Nvidia and Costco", "2021-08-22"),
+        ("Compare free cash flow for Nvidia and Apple over the last four quarters", "2024-03-03"),
+    ],
+)
+def test_a_single_quarter_does_not_make_a_trailing_comparison(service, question, as_of):
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=question, as_of=as_of + "T23:59:00Z")))
+    assert (record.status, record.conclusion.kind) == ("partial", "insufficient")
 
 
 def test_weekly_amount_cannot_replace_a_trailing_amount(service, monkeypatch):

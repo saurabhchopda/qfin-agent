@@ -14,25 +14,56 @@ from qfin_agent.financials.registry import METRICS, ROOT, Glossary
 
 _DATE = re.compile(r"\b(?:as of|looking back to)\s+(\d{4}-\d\d-\d\d)\b", re.I)
 _JOIN = re.compile(r"\b(?:while|despite|and also|among (?:those|companies) (?:that|who))\b")
-_UP = re.compile(r"\b(?:rais\w*|increas\w*|ris(?:e|ing)|rose|higher|grew|grow(?:ing|th)?|improv\w*|expan\w*|up)\b")
-_DOWN = re.compile(r"\b(?:fell|falling|lower|declin\w*|decreas\w*|cut|reduc\w*|down|drop\w*)\b")
+_UP = re.compile(
+    r"\b(?:rais\w*|increas\w*|ris(?:e|es|en|ing)|rose|higher|grew|grow(?:s|n|ing|th)?|gain\w*|improv\w*|expan\w*|widen\w*|up)\b"
+)
+_DOWN = re.compile(
+    r"\b(?:fell|fall(?:s|en|ing)?|lower|declin\w*|decreas\w*|cut(?:s|ting)?|reduc\w*|down|drop\w*|"
+    r"weakens (?:the )?(?:most|least|fastest))\b"
+)
 _EXPLAIN = re.compile(r"\b(?:explain\w*|why|drove|drivers?|reasons?|commentary|management|attribut\w*|bridge)\b")
-_CHANGE = re.compile(r"\b(?:gains?|gain(?:ed|ing)|growth|changes?|changed|widened|improvement|increases?)\b")
-_RISE = re.compile(r"\b(?:rais\w*|increas\w*|ris(?:e|es|ing)|rose|gain\w*|expan\w*|widened|improv\w*)\b")
-_HIGH = r"(?:highest|largest|most|biggest|greatest|strongest|stronger|best|better|higher|fastest|faster)"
-_LOW = r"(?:lowest|least|lower|smallest|weakest|weaker|worst|slowest|slower)"
-_RANK = re.compile(rf"\b(?:{_HIGH}|{_LOW}|rank|ranked|leader|leads?)\b")
-_SWEEP = re.compile(rf"\b(?:from )?(?:({_HIGH}) to {_LOW}|({_LOW}) to {_HIGH})\b")
+_CHANGE = re.compile(r"\bchang(?:e|es|ed)\b")
+# Growth is a signed rate, so a company with the least growth can have declined. These words require a rise.
+_RISE = re.compile(r"\b(?:rais\w*|increas\w*|ris(?:e|es|en|ing)|rose|gain\w*|expan\w*|widen\w*|improv\w*|up)\b")
+_HIGH = (
+    r"(?:highest|largest|larger|most|biggest|bigger|greatest|greater|strongest|stronger|best|better|higher|"
+    r"fastest|faster)"
+)
+_LOW = r"(?:lowest|least|lower|smallest|smaller|weakest|weaker|worst|slowest|slower)"
+_SIZE = re.compile(rf"\b(?:{_HIGH}|{_LOW})\b")
+_RANK = re.compile(
+    rf"\b(?:{_HIGH}|{_LOW}|rank|ranks|ranked|leader|leads?|led(?! to)|(?:is|comes) last (?:on|in|by|for))\b"
+)
+_SWEEP = re.compile(rf"\b(?:from )?(?:({_HIGH}|high) to (?:{_LOW}|low)|({_LOW}|low) to (?:{_HIGH}|high))\b")
+# These contain a size or direction word that says nothing about the ranking.
+_IDIOM = re.compile(
+    r"\b(?:look up|up to|at (?:least|most)|"
+    r"chang(?:e|es|ed) (?:the|that|this|your) (?:conclusion|result|answer|ranking|judge?ment|assessment))\b"
+)
+_PLACES = [
+    (re.compile(r"\bfirst to last\b"), "highest to lowest"),
+    (re.compile(r"\blast to first\b"), "lowest to highest"),
+    (re.compile(rf"\b({_HIGH}|{_LOW}) first\b"), r"\1"),
+    (re.compile(r"\brank(?:s|ed)? first\b"), "highest"),
+    (re.compile(r"\b(?:rank(?:s|ed)?|is|comes) last\b(?= (?:on|in|by|for)\b|\W*$)"), "lowest"),
+]
 _COUNTED = r"(?:(?:last|past|latest|previous|prior|preceding|trailing) )?"
 _PERIODS = {
-    "latest_quarter": re.compile(r"\b(?:latest|last|most recent) quarter\b"),
-    "fiscal_year": re.compile(r"\b(?:(?:latest|last|most recent) )?(?<!prior )(?<!previous )fiscal year\b"),
+    "latest_quarter": re.compile(r"\b(?:latest|last) (?:fiscal )?quarter\b"),
+    "fiscal_year": re.compile(
+        r"\b(?:(?:latest|last) )?(?<!prior )(?<!previous )(?<!preceding )fiscal year\b"
+        r"(?: (?:versus|vs|against|compared (?:with|to)) (?:the )?(?:previous|prior|preceding) (?:fiscal )?year\b)?"
+    ),
     "ttm": re.compile(
         rf"\b(?:{_COUNTED}(?:4|four) (?:comparable |aligned )?quarters|ttm|"
-        r"(?:trailing|last|past|latest) twelve months)\b"
+        r"(?:trailing|last|past|latest) (?:twelve|12) months)\b"
     ),
     "two_ttm": re.compile(rf"\b{_COUNTED}(?:8|eight) (?:comparable |aligned )?quarters\b"),
 }
+_OTHER_PERIOD = re.compile(
+    r"\b(?:first|second|last) (?:(?:4|8|four|eight|fiscal|comparable) )*"
+    r"(?:quarters?|months?|years?|periods?|4|8|four|eight)\b"
+)
 # Removed company names leave several spaces, so this only matches a company compared with itself.
 _OWN_PAST = re.compile(
     r"\bthan(?: (?:in|the|a|its|their|it|they|was|were|had|last|latest|prior|previous|past|this|fiscal))*"
@@ -41,22 +72,22 @@ _OWN_PAST = re.compile(
 _FALLBACK = ["capital_expenditure", "capex_intensity", "operating_margin", "free_cash_flow_margin"]
 _NEUTRAL = frozenset(
     """\
-a about across against aligned also among an and answer any apart are as at basis best better between biggest
-both break by can challenge challenged challenges change changed changes comment commentary companies company
+a about across against aligned also among an and answer any apart are as at basis best better between bigger
+biggest both break by can challenge challenged challenges change changed changes comment commentary companies company
 comparable comparative compare compared comparing comparison conclusion consolidated contradict contradicts
-corporate cost counter counterevidence currently cut cutting data decline declined declines declining decrease
-decreased decreasing despite details did differ difference differences different do does down drive driver
-drivers drop dropped drops drove during each efficiency eight end ending evidence expanded expansion explain
-explainable explains explanation fall falling falls faster fastest fell figures financial first fiscal for
-four from gain gained gains give greatest grew grow growing growth had has have high higher highest historical
+corporate cost counter counterevidence currently cut cuts cutting data decline declined declines declining decrease
+decreased decreases decreasing despite details did differ difference differences different do does down drive driver
+drivers drives drop dropped drops drove during each efficiency eight end ending evidence expanded expansion explain
+explainable explains explanation fall fallen falling falls faster fastest fell figures financial first fiscal for
+four from gain gained gains give greater greatest grew grow growing growth had has have high higher highest historical
 history how i if improve improved improvement improvements improving in increase increased increases
-increasing is it its judgement judgment largest last latest lead leader leads least led less level levels look
+increasing is it its judgement judgment larger largest last latest lead leader leads least led less level levels look
 low lower lowest management me months more most of on only or over past performance period periods please
-previous prior quarter quarterly quarters raise raised raises raising rank ranked ranking ranks readings
-reason reasons recent reduced reducing replay report result results rise risen rising rose s same second
-separately show side slower slowest smallest sources stronger strongest structure structures supports table
+preceding previous prior quarter quarterly quarters raise raised raises raising rank rate ranked ranking ranks readings
+reason reasons recent reduced reducing reduction replay report result results rise risen rises rising rose s same second
+separately show side slower slowest smaller smallest sources stronger strongest structure structures supports table
 tell than that the their them these they this time to total trailing trend trends ttm twelve undermine
-undermines up us using versus vs was weakens weaker were what which while who whose why widened window made
+undermines up us using versus vs was weakens weaker weakest were what which while who whose why widened window made
 much grown fast many times line assessment speaks shows windows with worst would year you your yoy
 """.split()  # noqa: SIM905
 )
@@ -80,50 +111,105 @@ def _phrase(text: str, phrase: str) -> re.Match[str] | None:
     return re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text)
 
 
-def _window(text: str) -> tuple[str | None, bool]:
-    """Return the stated period, if any, and whether every period in the text was understood."""
+def _window(text: str) -> tuple[list[str], list[str]]:
+    """Return the stated periods, and the windows that could settle one that is not supported as written."""
     found = []
     for kind, pattern in _PERIODS.items():
-        text, count = pattern.subn(" ", text)
+        text, count = pattern.subn(" § ", text)
         found.extend([kind] * bool(count))
     if "latest_quarter" in found:
         text = re.sub(r"\b(?:versus|vs|compared (?:with|to)) a year ago\b", " ", text)
     text = re.sub(r"\b(?:year over year|yoy)\b", " ", text)
-    clear = len(found) < 2 and not re.search(r"\b(?:quarters?|months?|years?)\b", text)
-    return (found[0] if found else None), clear
+    text = re.sub(
+        r"\b(?:versus|vs|against|compared (?:with|to)) (?:the )?(?:previous|prior|preceding) period\b", " ", text
+    )
+    text = " ".join(text.split())
+    quarter = re.search(r"\b(?:quarters?|months?)\b", text)
+    if _RANK.search(text) and "latest_quarter" not in found:
+        quarter = quarter or re.search(r"\bquarterly\b", text)
+    year = re.search(r"\byears?\b", text)
+    period = re.search(r"\b(?:previous|prior|preceding|first|second|last|this) periods?\b", text)
+    # "The first four of the last eight quarters" is not the last eight quarters.
+    qualified = re.search(r"\b(?:first|second|this) (?:§|4|8|four|eight)", text)
+    if not (quarter or year or period or qualified):
+        return found, []
+    if found:
+        return found, found
+    windows = ["two_ttm", "ttm"] + ["latest_quarter"] * (not year) + ["fiscal_year"] * (not quarter)
+    return found, windows
 
 
-def _order(
-    text: str, objective: str
-) -> tuple[Literal["rank_change", "rank_level"], Literal["min", "max"], Condition | None] | str:
+type _Reading = tuple[Literal["rank_change", "rank_level"], Literal["min", "max"], Condition | None]
+
+
+def _order(text: str, objective: str) -> _Reading | str:
     """Read direction, size and change separately. Return a question when they do not determine a ranking."""
-    text = text.replace("most recent", " ")
+    text = " ".join(text.split())
+    for pattern, words in _PLACES:
+        text = pattern.sub(words, text)
+    for pattern in [*_PERIODS.values(), _OTHER_PERIOD]:
+        text = pattern.sub(" ", text)
+    if re.search(r"\b(?:first|second|last)\b", text):
+        return "Ask for the highest or the lowest. The table shows every other place."
     sweep = _SWEEP.search(text)
     if sweep:
-        text = _SWEEP.sub(sweep[1] or sweep[2], text)
+        start = sweep[1] or sweep[2]
+        text = _SWEEP.sub({"high": "highest", "low": "lowest"}.get(start, start), text)
     high, low = (bool(re.search(rf"\b{words}\b", text)) for words in (_HIGH, _LOW))
     if high and low:
         return "Choose either the highest or the lowest."
+    if re.search(rf"\b(?:{_HIGH}|{_LOW}) (?:difference|differences)\b", text):
+        return "Ask which company is highest or lowest. The answer shows the difference."
     order: Literal["min", "max"] = "min" if low else "max"
     # Comparative adjectives specify ordering. The noun "growth" still requires a change.
     text = re.sub(r"\b(?:higher|lower)\b", " ", text)
     up, down = bool(_UP.search(text)), bool(_DOWN.search(text))
-    rise = bool(_RISE.search(text))
     if down:
-        if up or rise:
+        if up:
             return "Specify whether to rank increases or decreases."
         # The largest decline is the smallest signed change. A rise cannot win a decline screen.
         small = low and "worst" not in text
         return "rank_change", "max" if small else "min", Condition(metric_id=objective, direction="down")
-    if rise and (low or "improv" in text):
+    if _RISE.search(text) and (low or "improv" in text):
         return "rank_change", order, Condition(metric_id=objective, direction="up")
-    if up or rise or "growth" in text:
+    if up:
         return "rank_change", order, None
     if _CHANGE.search(text):
         if (high or low) and not sweep and not re.search(r"\b(?:best|worst)\b", text):
             return "A change can be up or down. Ask for the largest increase or the largest decrease."
         return "rank_change", order, None
+    if (high or low) and re.search(r"\btrends?\b", text):
+        return "A trend can be up or down. Ask for the highest level, the largest increase or the largest decrease."
     return "rank_level", order, None
+
+
+def _ranking(text: str, measures: Sequence[int], objective: str) -> _Reading | str:
+    """Read the ranking from the sentence that asks for it. Other sentences may not say something else."""
+    sentences = [m.span() for m in re.finditer(r"[^.?!]+", text)]
+    asked = [s for s in sentences if _SIZE.search(text, *s)]
+    asked = asked or [s for s in sentences if _RANK.search(text, *s)] or sentences
+    readings: list[_Reading] = []
+    context = 0  # Sentences before this point were read together with a ranking.
+    for lo, hi in asked:
+        # "Compare revenue growth. Who leads?" needs both sentences.
+        named = any(lo <= at < hi for at in measures)
+        context = max(context, 0 if named else lo)
+        reading = _order(text[lo if named else 0 : hi], objective)
+        if isinstance(reading, str):
+            return reading
+        readings.append(reading)
+    if any(r != readings[0] for r in readings):
+        return "Ask for one ranking at a time."
+    rest = [text[lo:hi] for lo, hi in sentences if (lo, hi) not in asked and lo >= context]
+    goal, _, condition = first = readings[0]
+    other = " ".join(rest)
+    up, down = bool(_UP.search(other)), bool(_DOWN.search(other))
+    declined = condition is not None and condition.direction == "down"
+    if goal == "rank_level" and (up or down or _CHANGE.search(other)):
+        return "The question ranks a level and also asks about a change. Ask for one of them."
+    if goal == "rank_change" and ((down and not declined) or (up and declined)):
+        return "Specify whether to rank increases or decreases."
+    return first
 
 
 def _phrases(text: str, glossary: Glossary) -> tuple[list[tuple[int, str]], str]:
@@ -178,6 +264,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
         return clarify("Company names are ambiguous or conflict with the selection.", sorted(by_key))
     text = _DATE.sub(" ", named.remove(raw)).lower()
     text = re.sub(r"[-\u2013\u2014]", " ", text)
+    text = re.sub(r"\bmost recent\b", "latest", text.replace("vs.", "vs "))
     for group, members in json.loads((ROOT / "peers.json").read_text("utf-8")).items():
         if _phrase(text, group):
             if set(members) - by_key.keys() or (selected and set(members) - selected):
@@ -208,20 +295,25 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
         return clarify(
             "Comparing a company with its own past is a change. Ask which one improved or declined the most."
         )
-    period, clear = _window(text)
+    periods, windows = _window(text)
+    if len(periods) > 1:
+        return clarify("The question names more than one reporting period. Choose one.")
+    period = periods[0] if periods else None
     if request.window:
         # A selection can settle an unsupported period, but cannot replace one that was understood.
-        if period and period != request.window.kind:
+        kind = request.window.kind
+        if (period and period != kind) or (windows and kind not in windows):
             return clarify("The period in the question differs from the selected window. Change one of them.")
         window = request.window
-    elif not clear:
-        return clarify("Choose a supported reporting window.", ["two_ttm", "ttm", "latest_quarter", "fiscal_year"])
+    elif windows:
+        return clarify("Choose a supported reporting window.", windows)
     else:
         quarters: Literal[4, 8] = 4 if period in {"ttm", "latest_quarter"} else 8
         window = Window.model_validate({"kind": period or "two_ttm", "quarters": quarters})
     phrases, rest = _phrases(text, glossary)
     if window.kind == "latest_quarter":
         rest = re.sub(r"\b(?:versus|vs|compared (?:with|to)) a year ago\b", " ", rest)
+    rest = rest.replace("12 months", "months")
     if "generate from operations" in text:
         rest = rest.replace("how much cash", " ")
     metrics = list(dict.fromkeys(k for _, k in phrases))
@@ -241,6 +333,7 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
     for word in re.findall(r"[\w]+", rest):
         if word not in _NEUTRAL and word not in {"4", "8"}:
             return refuse(word, f"Cannot account for “{word}” in the consolidated measures.", _FALLBACK)
+    text = _IDIOM.sub(lambda m: " " * len(m[0]), text)
     join = _JOIN.search(text)
     objective_text = text[: join.start()] if join else text
     conditions = []
@@ -250,6 +343,8 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
         up, down = bool(_UP.search(constraint) or "spending more" in constraint), bool(_DOWN.search(constraint))
         if len(targets) != 1 or up == down:
             return clarify("Specify one measure and one direction for the condition.", metrics)
+        if _SIZE.search(re.sub(r"\b(?:higher|lower)\b", " ", constraint)):
+            return clarify("A condition can only say whether a measure rose or fell.", metrics)
         conditions.append(Condition(metric_id=next(iter(targets)), direction="up" if up else "down"))
     goal: Literal["rank_change", "rank_level", "explain_difference", "describe"] = "describe"
     order: Literal["min", "max"] = "max"
@@ -262,10 +357,12 @@ def interpret(request: ComparisonRequest, entities: Sequence[Entity], glossary: 
             return clarify("Which measure should be ranked?", metrics)
         if not theme and len(named_first or metrics) > 1:
             return clarify("Choose one ranking objective or compare levels without ranking.", metrics)
-        ranked = _order(objective_text, metrics[0])
+        ranked = _ranking(objective_text, [pos for pos, _ in phrases], metrics[0])
         if isinstance(ranked, str):
             return clarify(ranked)
         goal, order, implied = ranked
+        if theme and (goal != "rank_level" or conditions or set(metrics) - set(glossary.themes[theme])):
+            return clarify("Operating efficiency compares current levels. Choose one measure to rank.", metrics)
         if not theme:
             objective = metrics[0]
             if implied:

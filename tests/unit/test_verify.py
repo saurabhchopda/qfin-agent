@@ -122,6 +122,13 @@ def _cell(issuer: str, n: Node, *, quarter: bool = False) -> Cell:
     )
 
 
+DEFINITION = "Highest operating margin over the latest four quarters."
+HEADLINE = "A leads. A 30.00% versus B 20.00%. " + DEFINITION
+DESCRIBED = "Reported measures by company"
+NONE = "No requested measure is available for comparison."
+ONE = "No requested measure has figures for two companies."
+
+
 def _case(
     *,
     annual_error: int = 0,
@@ -142,9 +149,7 @@ def _case(
         window=Window(kind="ttm", quarters=4),
     )
     windows = {i: IssuerWindow(issuer_id=i, quarter_ends=ENDS, weeks=[13] * 4, skew_days=0) for i in intent.issuers}
-    d = Draft(
-        [], {}, {}, [], [], [], Conclusion(kind="leader", leader="A", headline="A 30.00% versus B 20.00%.", detail="")
-    )
+    d = Draft([], {}, {}, [], [], [], Conclusion(kind="leader", leader="A", headline=HEADLINE, detail=""))
     margins = []
     costs = []
     for issuer, profit in [("A", 30), ("B", profit_b)]:
@@ -243,9 +248,7 @@ def _case(
         for i, c in enumerate(d.cells, 1)
     ]
     d.rankings.append(
-        Ranking(
-            definition="Highest margin", metric_id="operating_margin", order="max", rows=rows, leader="A", primary=True
-        )
+        Ranking(definition=DEFINITION, metric_id="operating_margin", order="max", rows=rows, leader="A", primary=True)
     )
     plan = ComparisonPlan(intent, CUTOFF, windows, intent.metrics, [], store.watermark(), CONCEPTS.sha256)
     return d, plan, store
@@ -304,7 +307,7 @@ def test_derived_quarter_compares_exact_vintages(fault: str) -> None:
         facts={},
         rankings=[],
         bridges=[],
-        conclusion=Conclusion(kind="descriptive", headline="", detail=""),
+        conclusion=Conclusion(kind="insufficient", strength="partial", headline=NONE, detail=""),
     )
     p = replace(p, intent=p.intent.model_copy(update={"goal": "describe"}))
     ref1 = _ref("A", FILED, "old")
@@ -377,7 +380,8 @@ def test_alignment_ranking_bridge_and_headline() -> None:
 
 def test_between_company_bridge_uses_requested_period_even_when_margins_are_identical() -> None:
     d, annual, s = _case()
-    d = replace(d, rankings=[], conclusion=Conclusion(kind="descriptive", headline="Margins", detail=""))
+    conclusion = Conclusion(kind="descriptive", strength="partial", headline=DESCRIBED, detail="")
+    d = replace(d, rankings=[], conclusion=conclusion)
     annual = replace(annual, intent=annual.intent.model_copy(update={"goal": "describe", "objective": None}))
     latest = replace(
         annual, intent=annual.intent.model_copy(update={"window": Window(kind="latest_quarter", quarters=4)})
@@ -412,6 +416,8 @@ def test_between_company_bridge_uses_requested_period_even_when_margins_are_iden
             assert fact
             del d.facts[fact]
     d.bridges[0] = d.bridges[0].model_copy(update={"rows": [quarterly]})
+    # The cells still hold trailing margins, which do not answer a question about the latest quarter.
+    d = replace(d, conclusion=conclusion.model_copy(update={"kind": "insufficient", "headline": NONE}))
     assert not _failures(d, latest, s)
     assert _failures(d, annual, s) == {("bridge", total.node_id)}
 
@@ -440,13 +446,18 @@ def test_tie_and_missing_company_do_not_name_a_leader() -> None:
     rows = d.rankings[0].rows
     rows[1] = rows[1].model_copy(update={"position": 1})
     d.rankings[0] = d.rankings[0].model_copy(update={"leader": None})
-    d = replace(d, conclusion=Conclusion(kind="tie", headline="Tie.", detail=""))
+    d = replace(d, conclusion=Conclusion(kind="tie", headline="Tied under this definition.", detail=""))
     assert not _failures(d, p, s)
     d.cells.pop()
     rows[1] = rows[1].model_copy(
         update={"position": None, "cell_id": None, "qualifies": None, "reason": "Unavailable."}
     )
-    d = replace(d, conclusion=Conclusion(kind="insufficient", headline="Insufficient.", detail=""))
+    d = replace(
+        d,
+        conclusion=Conclusion(
+            kind="insufficient", strength="partial", headline="Fewer than two comparable companies.", detail=""
+        ),
+    )
     assert not _failures(d, p, s)
     d.rankings[0] = d.rankings[0].model_copy(update={"leader": "A"})
     assert _failures(d, p, s) == {("ranking", "ranking")}
@@ -510,7 +521,7 @@ def test_roll_forward_across_fiscal_year(difference: int) -> None:
         bridges=[],
         claims=[],
         passages={},
-        conclusion=Conclusion(kind="descriptive", headline="Revenue", detail=""),
+        conclusion=Conclusion(kind="insufficient", strength="partial", headline=ONE, detail=""),
     )
     assert _failures(d, p, s) == ({("roll_forward", cell.cell_id)} if difference else set())
 
@@ -626,3 +637,21 @@ def test_per_week_growth_must_replay_its_own_root_and_underlying_amounts() -> No
     d.nodes[weekly.node_id] = weekly
     d.cells[-1] = c.model_copy(update={"flags": []})
     assert ("lineage", weekly.node_id) in _failures(d, p, s)
+
+
+@pytest.mark.parametrize("text", ["USD987654 million", "EUR987654m", "_987654_ bps", "v2"])
+def test_a_figure_joined_to_letters_is_still_a_figure(text: str) -> None:
+    d, p, s = _case()
+    rows = d.rankings[0].rows
+    rows[1] = rows[1].model_copy(update={"reason": f"Fabricated {text}."})
+    assert _failures(d, p, s) == {("text_numbers", "ranking")}
+
+
+def test_wording_must_match_the_verified_result() -> None:
+    d, p, s = _case()
+    lower = replace(d, conclusion=d.conclusion.model_copy(update={"headline": HEADLINE.replace("High", "Low")}))
+    assert _failures(lower, p, s) == {("text_numbers", "headline")}
+    certain = replace(d, conclusion=d.conclusion.model_copy(update={"strength": "partial"}))
+    assert _failures(certain, p, s) == {("text_numbers", "headline")}
+    d.rankings[0] = d.rankings[0].model_copy(update={"definition": DEFINITION.replace("latest", "prior")})
+    assert _failures(d, p, s) == {("text_numbers", "ranking")}

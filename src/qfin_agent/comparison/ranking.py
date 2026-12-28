@@ -45,6 +45,27 @@ def _eligible(
     return True, "Meets conditions." if conditions else "Comparable."
 
 
+def define(objective: str, order: Order, basis: Basis, conditions: Sequence[Condition]) -> str:
+    text = ("Highest" if order == "max" else "Lowest") + " " + METRICS[objective].label.lower()
+    text += (
+        " "
+        + {
+            "change": "change, latest four quarters against the prior four",
+            "endpoint": "change, first to last quarter",
+            "yoy": "change, latest quarter year over year",
+            "quarter": "in the latest quarter",
+            "ttm": "over the latest four quarters",
+            "instant": "at quarter end",
+            "ttm_prior": "over the prior four quarters",
+        }[basis]
+    )
+    if conditions:
+        text += " among companies where " + " and ".join(
+            METRICS[c.metric_id].label.lower() + (" rose" if c.direction == "up" else " fell") for c in conditions
+        )
+    return text + "."
+
+
 def rank(
     cells: Sequence[Cell],
     objective: str,
@@ -86,25 +107,8 @@ def rank(
     winners = [r.issuer_id for r in ordered if r.position == 1]
     comparable = len(ordered) + sum(r.qualifies is False for r in rows)
     leader = winners[0] if len(winners) == 1 and comparable >= 2 else None
-    definition = ("Highest" if order == "max" else "Lowest") + " " + METRICS[objective].label.lower()
-    definition += (
-        " "
-        + {
-            "change": "change, latest four quarters against the prior four",
-            "endpoint": "change, first to last quarter",
-            "yoy": "change, latest quarter year over year",
-            "quarter": "in the latest quarter",
-            "ttm": "over the latest four quarters",
-            "instant": "at quarter end",
-            "ttm_prior": "over the prior four quarters",
-        }[basis]
-    )
-    if conditions:
-        definition += " among companies where " + " and ".join(
-            METRICS[c.metric_id].label.lower() + (" rose" if c.direction == "up" else " fell") for c in conditions
-        )
     return Ranking(
-        definition=definition + ".",
+        definition=define(objective, order, basis, conditions),
         metric_id=objective,
         order=order,
         rows=ordered + rows,
@@ -140,7 +144,13 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
     strength: Literal["stable", "partial"] = "partial" if partial else "stable"
     scope = " among comparable companies only" if partial else ""
     if not rankings:
-        figures = {(c.metric_id, c.issuer_id) for c in cells if c.value is not None and c.metric_id in intent.metrics}
+        # A single quarter does not complete a comparison of trailing years.
+        main = "quarter" if intent.window.kind == "latest_quarter" else "ttm"
+        figures = {
+            (c.metric_id, c.issuer_id)
+            for c in cells
+            if c.value is not None and c.basis == main and c.metric_id in intent.metrics
+        }
         usable = {issuer for _, issuer in figures}
         shared = [m for m in intent.metrics if sum(k == m for k, _ in figures) >= 2]
         if not shared:

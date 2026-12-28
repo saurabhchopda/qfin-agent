@@ -21,7 +21,8 @@ from qfin_agent.comparison.contracts import (
     Ranking,
     Verification,
 )
-from qfin_agent.financials.contracts import Cell, FactRow, FilingRef, Node, fact_id, node_id
+from qfin_agent.comparison.ranking import conclude, define
+from qfin_agent.financials.contracts import Basis, Cell, FactRow, FilingRef, Node, fact_id, node_id
 from qfin_agent.financials.registry import METRICS, ROOT, ConceptMap, load_concepts, load_glossary
 
 if TYPE_CHECKING:
@@ -30,6 +31,15 @@ if TYPE_CHECKING:
 _DAY = timedelta(days=1)
 _ZERO = Decimal(0)
 _FORMS = {"10-Q", "10-K", "10-Q/A", "10-K/A"}
+_FLAGS = {
+    "EXTRA_WEEK",
+    "five_point",
+    "mixed_vintage",
+    "reported_gross_profit",
+    "restated",
+    "single_route",
+    "two_point",
+}
 
 
 class _Invalid(ValueError):
@@ -533,9 +543,9 @@ class _Replay:
     def alignment(self) -> None:
         last = {k: w.quarter_ends[-1] for k, w in self.plan.windows.items() if w.quarter_ends}
         latest = list(last.values())
-        annual = {k: self.books[k].annual_ends(self.plan.as_of.date()) for k in last if k in self.books}
+        annual = self.annual_ends() if self.plan.intent.window.kind == "fiscal_year" else {}
         # In a fiscal comparison the slowest company sets the common year. It can itself be excluded.
-        anchored = bool(self.plan.failures) or any(v == max(annual.get(k) or {v}) for k, v in last.items())
+        anchor = min((max(ends) for ends in annual.values()), default=self.plan.as_of.date())
         for issuer, w in self.plan.windows.items():
             ends = w.quarter_ends
             try:
@@ -552,9 +562,8 @@ class _Replay:
                 if self.plan.intent.window.kind == "fiscal_year":
                     newest = annual[issuer]
                     _require(
-                        ends[-1] in newest
-                        and (ends[-1] == max(newest) or w.newer_quarter_excluded == max(newest))
-                        and anchored,
+                        ends[-1] == min(newest, key=lambda e: (abs((e - anchor).days), e))
+                        and (ends[-1] == max(newest) or w.newer_quarter_excluded == max(newest)),
                         "Wrong fiscal year end.",
                     )
                 else:
@@ -568,6 +577,38 @@ class _Replay:
                     )
             except (KeyError, _Invalid) as error:
                 self.fail("alignment", issuer, str(error))
+
+    def annual_ends(self) -> dict[str, set[date]]:
+        """Return the fiscal year ends of every requested company with recent figures."""
+        cutoff = self.plan.as_of.date()
+        found = {}
+        for issuer in self.plan.intent.issuers:
+            book = self.books.get(issuer)
+            if book is None:
+                rows = self.store.panel_rows(
+                    self.ciks[issuer], self.concepts.tags(), self.plan.as_of, self.plan.watermark
+                )
+                book = _Ledger(rows, self.concepts)
+            try:
+                recent = (cutoff - book.latest_revenue_quarter(cutoff)).days <= 200
+            except _Invalid:
+                continue
+            ends = book.annual_ends(cutoff)
+            if recent and ends:
+                found[issuer] = ends
+        return found
+
+    def flags(self, c: Cell) -> None:
+        extra = {f for f in c.flags if not f.startswith("per_week_growth:")}
+        _require(extra <= _FLAGS, "Unknown flag.")
+        points = set()
+        pending = [c.node_id] if c.node_id else []
+        while pending:
+            node = self.draft.nodes[pending.pop()]
+            pending.extend(node.inputs)
+            if node.op == "average":
+                points.add("two_point" if len(node.inputs) == 2 else "five_point")
+        _require(points == extra & {"two_point", "five_point"}, "Average differs from its flag.")
 
     def bridge(self, b: CostBridge) -> None:
         key = b.total_node_id or ""
@@ -816,12 +857,36 @@ def _numbers(
             for c in candidates
         ):
             return False
-    return True
+    # A digit left over is a figure in a form that was not recognised, such as USD5m.
+    return not re.search(r"\d", _NUMBER.sub(" ", text))
 
 
 def _plain(text: str, plan: ComparisonPlan) -> bool:
     """Accept only dates and the registered inventory threshold in text that cites no value."""
     return _numbers(text.replace("at least 1% of positive trailing revenue", " "), [], plan)
+
+
+def _wording(draft: Draft, plan: ComparisonPlan) -> str | None:
+    """Rebuild the ranking definition and headline from results that have already been verified."""
+    intent = plan.intent
+    latest = intent.window.kind == "latest_quarter"
+    for ranking in draft.rankings:
+        basis: Basis = "quarter" if latest else "ttm"
+        if intent.goal == "rank_change" or (intent.theme and ranking.metric_id == "revenue"):
+            basis = "yoy" if latest else "change"
+        if ranking.definition != define(ranking.metric_id, intent.order, basis, intent.conditions):
+            return "ranking"
+    partial = {c.issuer_id for c in draft.cells} != set(intent.issuers) or any(
+        row.qualifies is None for ranking in draft.rankings for row in ranking.rows
+    )
+    expected = conclude(intent, list(draft.rankings), draft.cells, partial)
+    found = draft.conclusion
+    same = (found.kind, found.headline, found.strength == "partial") == (
+        expected.kind,
+        expected.headline,
+        expected.strength == "partial",
+    )
+    return None if same else "headline"
 
 
 _SEGMENTS = json.loads((ROOT / "segment_terms.json").read_text("utf-8"))
@@ -973,6 +1038,7 @@ def verify(
             if cell.status == "available":
                 try:
                     a.cell(cell)
+                    a.flags(cell)
                 except errors as exc:
                     a.fail("lineage", cell.cell_id, str(exc))
         if not draft.bridges:
@@ -1008,7 +1074,12 @@ def verify(
             if not all(_plain(r.reason, plan) for r in ranking.rows):
                 a.fail("text_numbers", "ranking", "Ranking reason contains an unsupported number.")
         for cell in draft.cells:
-            if cell.gap and (_weekly_roots(cell) or not _plain(cell.gap.detail, plan)):
+            if cell.gap and (
+                _weekly_roots(cell)
+                or set(cell.flags) - _FLAGS
+                or cell.gap.concept not in a.concepts.concepts.keys() | METRICS.keys()
+                or not _plain(cell.gap.detail, plan)
+            ):
                 a.fail("text_numbers", cell.cell_id, "Missing value carries an unsupported number or flag.")
         for key, node in draft.nodes.items():
             if not _plain(node.label, plan):
@@ -1039,4 +1110,6 @@ def verify(
                 a.fail("text_numbers", claim.claim_id, "Unsupported claim or number.")
         if not commentary:
             a.skipped["commentary"] = set()
+        if not a.problems and (subject := _wording(draft, plan)):
+            a.fail("text_numbers", subject, "Published wording differs from the verified ranking.")
         return a.result()

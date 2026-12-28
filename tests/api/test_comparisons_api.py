@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
+from structlog.testing import capture_logs
 
 from qfin_agent.api import create_app
 from qfin_agent.comparison.demo import scenarios
@@ -52,6 +53,8 @@ def test_cursor_and_inventory(app_client):
     more = c.get(path + "?before=" + first[-1]["comparison_id"]).json()
     assert len(first) == 2
     assert first + more == c.get(path).json()
+    unknown = c.get(path + "?before=cmp-0123456789abcdef")
+    assert (unknown.status_code, unknown.json()["code"]) == (404, "comparison_not_found")
     assert c.get(path + "?limit=0").status_code == 422
     assert c.get(path + "?limit=101").status_code == 422
     for key in ["cmp-invalid", "cmp-" + "0" * 16, ".env"]:
@@ -113,6 +116,10 @@ def test_calculation_fault_is_not_reported_as_a_missing_record(app_client, monke
         raise KeyError("internal detail")
 
     monkeypatch.setattr(app_client.app.state.comparisons, "compare", broken)
-    response = app_client.post("/v1/comparisons", json={"question": "Which one?", "as_of": "2026-10-01"})
+    with capture_logs() as logs:
+        response = app_client.post("/v1/comparisons", json={"question": "Which one?", "as_of": "2026-10-01"})
     assert response.status_code == 500
+    assert [(e["event"], e["error_type"]) for e in logs if e["log_level"] == "error"] == [
+        ("request_crashed", "KeyError")
+    ]
     assert "internal detail" not in response.text

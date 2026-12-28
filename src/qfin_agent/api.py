@@ -220,9 +220,10 @@ def create_app(workspace: Path, provider: ChatProvider | None = None) -> FastAPI
         return _problem(request, exc.status_code, codes.get(exc.status_code, "refused"), str(exc.detail))
 
     @app.exception_handler(KeyError)
-    async def missing(request: Request, _exc: KeyError) -> JSONResponse:
-        if request.url.path == "/v1/comparisons":
+    async def missing(request: Request, exc: KeyError) -> JSONResponse:
+        if request.url.path == "/v1/comparisons" and request.method == "POST":
             # Nothing was looked up by ID here, so this is a fault in the calculation.
+            logger.error("request_crashed", path=request.url.path, error_type=type(exc).__name__)
             return _problem(request, 500, "internal", "The request failed. The log has details.")
         if request.url.path.startswith("/v1/comparisons"):
             return _problem(request, 404, "comparison_not_found", "No stored comparison has that ID.")
