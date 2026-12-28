@@ -1,0 +1,1803 @@
+{
+  "companies": [
+    {
+      "issuer": "MSFT",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30"
+      ],
+      "values": [
+        {
+          "issuer": "MSFT",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "346445000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "MSFT_revenue_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "293812000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "MSFT_revenue_prior"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "0.179138360584319224538140035124501381836",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_revenue_change"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.6765691523907113683268628498029990330355",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_gross_margin_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.4710444659325434051581059042560868247485",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_operating_margin_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "0.4626666031339768287204062461710209249452",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_operating_margin_prior"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "83.77862798566576437699658085065899803300",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "MSFT_operating_margin_change"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.4116988266535813765532768549120350993664",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_net_margin_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "195878000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "MSFT_operating_cash_flow_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "135921000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "MSFT_capital_expenditure_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "59957000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "MSFT_free_cash_flow_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1730635454401131492733334295487018141408",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.3923306729783948390076346894889520703142",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_capex_intensity_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "1.373319965505395040348872264795170755306",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "MSFT_cash_conversion_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "rnd_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1052490294274704498549553320151827851463",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_rnd_intensity_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-09-30",
+          "value": "1.224843388081701410823331227626868814487",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "MSFT_current_ratio_now"
+        },
+        {
+          "issuer": "MSFT",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.06146430169290940841980689575545901946918",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "MSFT_operating_working_capital_now"
+        }
+      ],
+      "gaps": [
+        {
+          "metric": "inventory_turnover",
+          "code": "NOT_MEANINGFUL"
+        }
+      ],
+      "diagnostics": [
+        {
+          "issuer": "MSFT",
+          "metric": "inventory_turnover",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "84.37575301204819277108433734939759036145",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "MSFT_inventory_turnover_now"
+        }
+      ],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "MSFT",
+        "baseline": "ttm_prior",
+        "total_bps": "83.77862798566576437699658085065899803300",
+        "rows": {
+          "cost_of_revenue": "-110.7124350870730756111994191415343180600",
+          "research_development": "73.74008433474644286876859998758102223900",
+          "selling_marketing": "102.1984875645521045563204682152710661034",
+          "general_administrative": "18.55249117344029256310693178934122775000"
+        },
+        "other_bps": "0.00000000000000000000000000000000000060",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-MSFT.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0001193125-25-256321",
+          "0001193125-26-027207",
+          "0001193125-26-191507",
+          "0001193125-26-323660",
+          "0001193125-26-436133"
+        ]
+      }
+    },
+    {
+      "issuer": "GOOGL",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30"
+      ],
+      "values": [
+        {
+          "issuer": "GOOGL",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "471098000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "GOOGL_revenue_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "385477000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "GOOGL_revenue_prior"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "0.222117013466432497918163729612921134075",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_revenue_change"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.6085740122012829602333272482583241703425",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_gross_margin_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.3332130469668731346768612900075992680928",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_operating_margin_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "0.3218791263810811021150418831733151394247",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_operating_margin_prior"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "113.3392058579203256181940683428412866810",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "GOOGL_operating_margin_change"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.5003077915847658024445019932158489316448",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_net_margin_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "179551000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "GOOGL_operating_cash_flow_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "159804000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "GOOGL_capital_expenditure_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "19747000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "GOOGL_free_cash_flow_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.04191696844393310945917834505771622889505",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.3392160442200985782151484404518805004479",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_capex_intensity_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.7617970758695596833182007178799630028766",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "GOOGL_cash_conversion_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "rnd_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1580626536304548098272546264259241176995",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_rnd_intensity_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-09-30",
+          "value": "2.785592672173441089657325967836670359328",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "GOOGL_current_ratio_now"
+        },
+        {
+          "issuer": "GOOGL",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1361011933822686574767882691074893122026",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "GOOGL_operating_working_capital_now"
+        }
+      ],
+      "gaps": [
+        {
+          "metric": "inventory_turnover",
+          "code": "NOT_IN_SOURCE"
+        }
+      ],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "GOOGL",
+        "baseline": "ttm_prior",
+        "total_bps": "113.3392058579203256181940683428412866810",
+        "rows": {
+          "cost_of_revenue": "168.5258653905149117032219218493976608490",
+          "research_development": "-137.4535324677433083629018496767887868390",
+          "selling_marketing": "21.16247090666797937031353128549340676030",
+          "general_administrative": "61.10440202848074290756046488473900591200"
+        },
+        "other_bps": "-0.0000000000000000000000000000000000013",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-GOOGL.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0001652044-25-000091",
+          "0001652044-26-000018",
+          "0001652044-26-000048",
+          "0001652044-26-000071",
+          "0001652044-26-000084"
+        ]
+      }
+    },
+    {
+      "issuer": "META",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30"
+      ],
+      "values": [
+        {
+          "issuer": "META",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "241606000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "META_revenue_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "189457000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "META_revenue_prior"
+        },
+        {
+          "issuer": "META",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "0.275255071071536021366325868138944457054",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_revenue_change"
+        },
+        {
+          "issuer": "META",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.8103399750006208455088035893148348964844",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_gross_margin_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.3285514432588594654106272195226939728318",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_operating_margin_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "0.4322616741529740257683801601418791599149",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_operating_margin_prior"
+        },
+        {
+          "issuer": "META",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "-1037.102308941145603577529406191851870831",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "META_operating_margin_change"
+        },
+        {
+          "issuer": "META",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.3114533579464086156800741703434517354701",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_net_margin_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "133087000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "META_operating_cash_flow_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "104438000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "META_capital_expenditure_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "28649000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "META_free_cash_flow_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1185773532114268685380329958693078814268",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.4322657549895284057515127935564514126305",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_capex_intensity_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "1.768621509920397613257319034139988571277",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "META_cash_conversion_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "rnd_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.3168133241724129367648154433250829863497",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "META_rnd_intensity_now"
+        },
+        {
+          "issuer": "META",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-09-30",
+          "value": "1.902842360857628033200552284521750170605",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "META_current_ratio_now"
+        }
+      ],
+      "gaps": [
+        {
+          "metric": "inventory_turnover",
+          "code": "NOT_REPORTED"
+        },
+        {
+          "metric": "operating_working_capital",
+          "code": "NOT_REPORTED"
+        }
+      ],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "META",
+        "baseline": "ttm_prior",
+        "total_bps": "-1037.102308941145603577529406191851870831",
+        "rows": {
+          "cost_of_revenue": "-96.29727887105657074896142022618984871300",
+          "research_development": "-401.4896233832921328138648583077029270420",
+          "selling_marketing": "82.48098950922689455441247681226717990580",
+          "general_administrative": "-621.7963961960237945691156044702262749818"
+        },
+        "other_bps": "0",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-META.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0001628280-25-047240",
+          "0001628280-26-003942",
+          "0001628280-26-028526",
+          "0001628280-26-050705",
+          "0001628280-26-066773"
+        ]
+      }
+    },
+    {
+      "issuer": "AAPL",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2024-12-28",
+        "2025-03-29",
+        "2025-06-28",
+        "2025-09-27",
+        "2025-12-27",
+        "2026-03-28",
+        "2026-06-27",
+        "2026-09-26"
+      ],
+      "values": [
+        {
+          "issuer": "AAPL",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "478834000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AAPL_revenue_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-09-27",
+          "value": "416161000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AAPL_revenue_prior"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-09-26",
+          "value": "0.150597965691162795168216147116140147683",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_revenue_change"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "0.4878559166642301925093038506037582961945",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_gross_margin_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "0.3300997840587761103012735102352798673444",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_operating_margin_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-09-27",
+          "value": "0.3197079976259188150739737745728215762650",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_operating_margin_prior"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-09-26",
+          "value": "103.9178643285729522729973566245829107940",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "AAPL_operating_margin_change"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "0.2760351186423687540984976004210227343923",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_net_margin_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "145097000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AAPL_operating_cash_flow_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "9041000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AAPL_capital_expenditure_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "136056000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AAPL_free_cash_flow_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "0.2841402239607045447900525025374138010250",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "0.01888128244861476002121820923326246674213",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_capex_intensity_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "1.097764327595990164554567807830527709476",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "AAPL_cash_conversion_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "rnd_intensity",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "0.09557591983860795181628706399294953992407",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_rnd_intensity_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-09-26",
+          "value": "1.023199835211723508813230144484006709237",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "AAPL_current_ratio_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "inventory_turnover",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "27.88438359902667545994132763286562208628",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "AAPL_inventory_turnover_now"
+        },
+        {
+          "issuer": "AAPL",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-09-26",
+          "value": "-0.04990038301373753743468508919583822368503",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AAPL_operating_working_capital_now"
+        }
+      ],
+      "gaps": [],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "AAPL",
+        "baseline": "ttm_prior",
+        "total_bps": "103.9178643285729522729973566245829107940",
+        "rows": {
+          "cost_of_revenue": "188.0427559262569328905015071357156557820",
+          "research_development": "-125.5516585156928168621721121962383184474",
+          "selling_marketing": "27.78154187368195267805235334783077733340",
+          "general_administrative": "13.64522504432688356661560833727479612640"
+        },
+        "other_bps": "-0.0000000000000000000000000000000000004",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-AAPL.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0000320193-26-000006",
+          "0000320193-26-000013",
+          "0000320193-26-000020",
+          "0000320193-26-000026"
+        ]
+      }
+    },
+    {
+      "issuer": "NVDA",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2025-01-26",
+        "2025-04-27",
+        "2025-07-27",
+        "2025-10-26",
+        "2026-01-25",
+        "2026-04-26",
+        "2026-07-26",
+        "2026-10-25"
+      ],
+      "values": [
+        {
+          "issuer": "NVDA",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "361807000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "NVDA_revenue_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-10-26",
+          "value": "187142000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "NVDA_revenue_prior"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-10-25",
+          "value": "0.933328702268865353581772130254031697855",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_revenue_change"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.7492060684287479236167348890430533405932",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_gross_margin_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.6608191660194523599598681064766574444386",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_operating_margin_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-10-26",
+          "value": "0.5884408630879225401032371140631178463413",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_operating_margin_prior"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-10-25",
+          "value": "723.7830293152981985663099241353959809730",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "NVDA_operating_margin_change"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.6253499794089113809296116437769307945949",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_net_margin_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "158863000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "NVDA_operating_cash_flow_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "10140000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "NVDA_capital_expenditure_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "148723000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "NVDA_free_cash_flow_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.4110561708314101164432971169712028788829",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.02802599175803674334659086197890035295061",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_capex_intensity_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.7021382858355137543313768474648186125451",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "NVDA_cash_conversion_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "rnd_intensity",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.07280400876710511405251971354893631134832",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_rnd_intensity_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-10-25",
+          "value": "4.083699711190007542171777561119184709626",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "NVDA_current_ratio_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "inventory_turnover",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "3.280916670885069025115162384385643933094",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "NVDA_inventory_turnover_now"
+        },
+        {
+          "issuer": "NVDA",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-10-25",
+          "value": "0.2755142935321870500017965379332074835479",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "NVDA_operating_working_capital_now"
+        }
+      ],
+      "gaps": [],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "NVDA",
+        "baseline": "ttm_prior",
+        "total_bps": "723.7830293152981985663099241353959809730",
+        "rows": {
+          "cost_of_revenue": "487.0591346620611044812495647847670894450",
+          "research_development": "164.2769763765704516347669559492236281355",
+          "selling_general_administrative": "72.44691827666664245029340340140526339290"
+        },
+        "other_bps": "-0.0000000000000000000000000000000000004",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-NVDA.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0001045810-25-000230",
+          "0001045810-26-000021",
+          "0001045810-26-000052",
+          "0001045810-26-000075",
+          "0001045810-26-000101"
+        ]
+      }
+    },
+    {
+      "issuer": "AMZN",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30"
+      ],
+      "values": [
+        {
+          "issuer": "AMZN",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "797455000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AMZN_revenue_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "691330000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AMZN_revenue_prior"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "0.153508454717718021784097319659207614309",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_revenue_change"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.5137368252754073897586697682000865252585",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_gross_margin_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1308738424111705362685041789191866625703",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_operating_margin_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-09-30",
+          "value": "0.1102237715707404568006595981658542230194",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_operating_margin_prior"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-09-30",
+          "value": "206.5007084043007946784458075333243955090",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "AMZN_operating_margin_change"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.1690114175721514066624449028471825996451",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_net_margin_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "168300000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AMZN_operating_cash_flow_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "215192000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AMZN_capital_expenditure_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "-46892000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "AMZN_free_cash_flow_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "-0.05880206406631095171514380121762356496605",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "0.2698484553987372328219147161908822441392",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_capex_intensity_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "1.248710852580891681938580936199259528562",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "AMZN_cash_conversion_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-09-30",
+          "value": "0.9888286779697808374227659294059275453326",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "AMZN_current_ratio_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "inventory_turnover",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "9.833518453712297572133550405996885920200",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "AMZN_inventory_turnover_now"
+        },
+        {
+          "issuer": "AMZN",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-09-30",
+          "value": "-0.02237242226834116031625608968531139688133",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "AMZN_operating_working_capital_now"
+        }
+      ],
+      "gaps": [
+        {
+          "metric": "rnd_intensity",
+          "code": "NOT_REPORTED"
+        }
+      ],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "AMZN",
+        "baseline": "ttm_prior",
+        "total_bps": "206.5007084043007946784458075333243955090",
+        "rows": {
+          "cost_of_revenue": "132.7828883116223910702728197787716070030",
+          "selling_marketing": "64.25065143504190335290206511724547434580",
+          "general_administrative": "28.72142378449521170267421646435825818040"
+        },
+        "other_bps": "-19.2542551268587114474032938270509440202",
+        "complete": false
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-AMZN.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0001018724-25-000123",
+          "0001018724-26-000004",
+          "0001018724-26-000014",
+          "0001018724-26-000026",
+          "0001018724-26-000040"
+        ]
+      }
+    },
+    {
+      "issuer": "WMT",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2025-01-31",
+        "2025-04-30",
+        "2025-07-31",
+        "2025-10-31",
+        "2026-01-31",
+        "2026-04-30",
+        "2026-07-31",
+        "2026-10-31"
+      ],
+      "values": [
+        {
+          "issuer": "WMT",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "745179000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "WMT_revenue_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-10-31",
+          "value": "703061000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "WMT_revenue_prior"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-10-31",
+          "value": "0.059906608388176843830051730930886509136",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_revenue_change"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "0.2532264060044633571262743582414426600857",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_gross_margin_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "0.04475971545091850414464175721538046563309",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_operating_margin_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-10-31",
+          "value": "0.04121406250666727353672014234895691838973",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_operating_margin_prior"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-10-31",
+          "value": "35.45652944251230607921614866423547243360",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "WMT_operating_margin_change"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "0.02801742936931931790885143032747836425879",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_net_margin_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "43549000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "WMT_operating_cash_flow_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "30636000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "WMT_capital_expenditure_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "12913000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "WMT_free_cash_flow_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "0.01732872236066770534327993676687077869881",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "0.04111226966943512900927159783085674717081",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_capex_intensity_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "2.085879873551106427818756585879873551106",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "WMT_cash_conversion_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-10-31",
+          "value": "0.8144288512797456565721442563987282828607",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "WMT_current_ratio_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "inventory_turnover",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "8.722120342941333207943449162238836381875",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "WMT_inventory_turnover_now"
+        },
+        {
+          "issuer": "WMT",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-10-31",
+          "value": "0.01608875183009719812286712320127110398978",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "WMT_operating_working_capital_now"
+        }
+      ],
+      "gaps": [
+        {
+          "metric": "rnd_intensity",
+          "code": "NOT_REPORTED"
+        }
+      ],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "WMT",
+        "baseline": "ttm_prior",
+        "total_bps": "35.45652944251230607921614866423547243360",
+        "rows": {
+          "cost_of_revenue": "41.59824299604177055128326816004469089500",
+          "selling_general_administrative": "-6.141713553529464472067119495809218461000"
+        },
+        "other_bps": "-0.00000000000000000000000000000000000040",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-WMT.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0000104169-25-000191",
+          "0000104169-26-000055",
+          "0000104169-26-000102",
+          "0000104169-26-000154",
+          "0000104169-26-000174"
+        ]
+      }
+    },
+    {
+      "issuer": "COST",
+      "as_of": "2026-12-27T00:00:00Z",
+      "quarter_ends": [
+        "2025-02-16",
+        "2025-05-11",
+        "2025-08-31",
+        "2025-11-23",
+        "2026-02-15",
+        "2026-05-10",
+        "2026-08-30",
+        "2026-11-22"
+      ],
+      "values": [
+        {
+          "issuer": "COST",
+          "metric": "revenue",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "311614000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "COST_revenue_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "revenue",
+          "basis": "ttm_prior",
+          "end": "2025-11-23",
+          "value": "280391000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "COST_revenue_prior"
+        },
+        {
+          "issuer": "COST",
+          "metric": "revenue",
+          "basis": "change",
+          "end": "2026-11-22",
+          "value": "0.111355214682354283839352903623868098477",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_revenue_change"
+        },
+        {
+          "issuer": "COST",
+          "metric": "gross_margin",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "0.1278601089809828826689429871571880595865",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_gross_margin_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "operating_margin",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "0.03896487320852079816696297342224675399693",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_operating_margin_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "operating_margin",
+          "basis": "ttm_prior",
+          "end": "2025-11-23",
+          "value": "0.03798267419425017208112956549960590746493",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_operating_margin_prior"
+        },
+        {
+          "issuer": "COST",
+          "metric": "operating_margin",
+          "basis": "change",
+          "end": "2026-11-22",
+          "value": "9.821990142706260858334079226408465320000",
+          "unit": "bps",
+          "tolerance": "0.05",
+          "row": "COST_operating_margin_change"
+        },
+        {
+          "issuer": "COST",
+          "metric": "net_margin",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "0.03125340966708812826124628546856046262363",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_net_margin_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "operating_cash_flow",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "16555000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "COST_operating_cash_flow_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "capital_expenditure",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "7089000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "COST_capital_expenditure_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "free_cash_flow",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "9466000000",
+          "unit": "USD",
+          "tolerance": "50000000",
+          "row": "COST_free_cash_flow_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "free_cash_flow_margin",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "0.03037732579409140795984776037020159556374",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_free_cash_flow_margin_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "capex_intensity",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "0.02274929881199175903521664623540662486281",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_capex_intensity_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "cash_conversion",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "1.699866516069411643905945168908512167574",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "COST_cash_conversion_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "current_ratio",
+          "basis": "instant",
+          "end": "2026-11-22",
+          "value": "0.8311500209211754481959509478901799221089",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "COST_current_ratio_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "inventory_turnover",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "13.37337243748093180722180121839600822762",
+          "unit": "times",
+          "tolerance": "0.005",
+          "row": "COST_inventory_turnover_now"
+        },
+        {
+          "issuer": "COST",
+          "metric": "operating_working_capital",
+          "basis": "ttm",
+          "end": "2026-11-22",
+          "value": "-0.0008407837902019806555546284826740775446546",
+          "unit": "fraction",
+          "tolerance": "0.00005",
+          "row": "COST_operating_working_capital_now"
+        }
+      ],
+      "gaps": [
+        {
+          "metric": "rnd_intensity",
+          "code": "NOT_REPORTED"
+        }
+      ],
+      "diagnostics": [],
+      "bridge": {
+        "kind": "over_time",
+        "subject": "COST",
+        "baseline": "ttm_prior",
+        "total_bps": "9.821990142706260858334079226408465320000",
+        "rows": {
+          "cost_of_revenue": "-9.029397616657758115360581759360421143000",
+          "selling_general_administrative": "18.85138775936401897369466098576888646300"
+        },
+        "other_bps": "0",
+        "complete": true
+      },
+      "provenance": {
+        "origin": "implementer_from_sec_values",
+        "worked_in": "worksheets/reference-COST.md",
+        "checked_by": null,
+        "checked_on": null,
+        "source_accessions": [
+          "0000909832-25-000169",
+          "0000909832-26-000029",
+          "0000909832-26-000051",
+          "0000909832-26-000093",
+          "0000909832-26-000185"
+        ]
+      }
+    }
+  ],
+  "retail": {
+    "bridge": {
+      "kind": "between_companies",
+      "subject": "WMT",
+      "baseline": "COST",
+      "total_bps": "57.94842242397705977678783793133711636160",
+      "rows": {
+        "cost_of_revenue": "1253.662970234804744573313710842546004992",
+        "selling_general_administrative": "-1195.714547810827684796525872911208888630"
+      },
+      "other_bps": "-0.00000000000000000000000000000000000040",
+      "complete": true
+    },
+    "provenance": {
+      "origin": "implementer_from_sec_values",
+      "worked_in": "worksheets/reference-retail.md",
+      "checked_by": null,
+      "checked_on": null,
+      "source_accessions": [
+        "0000104169-25-000191",
+        "0000104169-26-000055",
+        "0000104169-26-000102",
+        "0000104169-26-000154",
+        "0000104169-26-000174",
+        "0000909832-26-000029",
+        "0000909832-26-000051",
+        "0000909832-26-000093",
+        "0000909832-26-000185"
+      ]
+    }
+  }
+}

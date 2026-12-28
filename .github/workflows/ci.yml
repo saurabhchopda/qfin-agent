@@ -53,6 +53,9 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv run qfin-agent evaluate --check
       - run: uv run qfin-agent evaluate-investigations --check
+      - run: uv run pytest -q tests/unit/test_financial_store.py::test_legacy_workspace_and_snapshot
+      - run: uv run qfin-agent evaluate-comparisons --check
+      - run: uv run python -m qfin_agent.evals.retrieval_v04 --check
       - run: uv run python scripts/volatility.py check
       - run: uv run python scripts/volatility.py rebuild
       - run: uv run python scripts/render_docs.py --check
@@ -67,4 +70,5 @@ jobs:
       - run: docker build -t qfin-agent .
       - run: docker run --rm --network none --read-only --tmpfs /data:uid=10001 --cap-drop ALL qfin-agent
       - run: docker run --rm --network none --read-only --tmpfs /data:uid=10001 --cap-drop ALL qfin-agent investigate --demo
+      - run: docker run --rm --network none --read-only --tmpfs /data:uid=10001 --cap-drop ALL qfin-agent compare --demo
       - run: test "$(docker run --rm --entrypoint id qfin-agent -u)" = 10001

@@ -1,0 +1,1794 @@
+{
+  "by_class": {
+    "bridge_row": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "future_availability": {
+      "abstained": 5,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 0,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "headline_number": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 5,
+      "withdrawal": 0
+    },
+    "mismatched_vintages": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "quote_period": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "quote_scope": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "scale_1000": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "sign": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "stale_derived_quarter": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "swapped_ranking": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 5,
+      "withdrawal": 0
+    },
+    "wrong_period": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 0,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    },
+    "wrong_tag": {
+      "abstained": 0,
+      "cluster_detection": {
+        "hits": 5,
+        "rate": 1.0,
+        "total": 5,
+        "wilson95": [
+          0.5655175352168251,
+          1
+        ]
+      },
+      "crash": 0,
+      "detected": 5,
+      "feedback": 5,
+      "harm": 1,
+      "injections": 5,
+      "repair": 0,
+      "withdrawal": 5
+    }
+  },
+  "clean_d2_false_alarms": {
+    "hits": 0,
+    "rate": 0.0,
+    "total": 40,
+    "wilson95": [
+      0,
+      0.08762160119728664
+    ]
+  },
+  "clean_quote_false_alarms": {
+    "hits": 0,
+    "rate": 0.0,
+    "total": 5,
+    "wilson95": [
+      0,
+      0.43448246478317476
+    ]
+  },
+  "control_crashes": 0,
+  "controls": [
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-001",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-002",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-003",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-004",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-005",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-006",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-007",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-008",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-009",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-010",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-011",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-012",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-013",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-014",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-015",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-016",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-017",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-018",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-019",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-020",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-021",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-022",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-023",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-024",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-025",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-026",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-027",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-028",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-029",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-030",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-031",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-032",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-033",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-034",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-035",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-036",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-037",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-038",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-039",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-040",
+      "intent": "ok",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-041",
+      "intent": "unsupported",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-042",
+      "intent": "unsupported",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-043",
+      "intent": "unsupported",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-044",
+      "intent": "unsupported",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-045",
+      "intent": "unsupported",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-046",
+      "intent": "clarify",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-047",
+      "intent": "clarify",
+      "synthetic_quotes": false
+    },
+    {
+      "id": "d2-048",
+      "intent": "clarify",
+      "synthetic_quotes": false
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-001",
+      "intent": "ok",
+      "synthetic_quotes": true
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-002",
+      "intent": "ok",
+      "synthetic_quotes": true
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-037",
+      "intent": "ok",
+      "synthetic_quotes": true
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-038",
+      "intent": "ok",
+      "synthetic_quotes": true
+    },
+    {
+      "alarms": [],
+      "feedback": false,
+      "id": "d2-039",
+      "intent": "ok",
+      "synthetic_quotes": true
+    }
+  ],
+  "overall": {
+    "abstained": 5,
+    "cluster_detection": {
+      "hits": 32,
+      "rate": 1.0,
+      "total": 32,
+      "wilson95": [
+        0.8928208017449293,
+        1
+      ]
+    },
+    "crash": 0,
+    "detected": 60,
+    "feedback": 55,
+    "harm": 1,
+    "injections": 60,
+    "repair": 10,
+    "withdrawal": 50
+  },
+  "runs": [
+    {
+      "abstained": false,
+      "after": "n-c466d017674df786 19.81107660455486542443064182194616977226 | 0001193125-26-027207 GeneralAndAdministrativeExpense 2025-10-01/2025-12-31 available 2026-01-28",
+      "before": "n-c902da99fbcbb7da 0.4709436098089156300370356699026737046744 | 0001193125-26-027207 RevenueFromContractWithCustomerExcludingAssessedTax 2025-10-01/2025-12-31 available 2026-01-28",
+      "cluster": "d2-001",
+      "collateral": [
+        "conclusion",
+        "qualifications"
+      ],
+      "detected": true,
+      "fault": "wrong_tag",
+      "feedback": true,
+      "harm": true,
+      "id": "d2-001",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for revenue ending 2025-12-31."
+      ],
+      "repair": false,
+      "seed": "403/wrong_tag/d2-001",
+      "target": "MSFT.operating_margin.quarter.2025-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-c54f5c7870cad831 30116000000000",
+      "before": "n-1f6d1d8c9de21146 30116000000",
+      "cluster": "d2-001",
+      "collateral": [],
+      "detected": true,
+      "fault": "scale_1000",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-001",
+      "objections": [
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/scale_1000/d2-001",
+      "target": "META.capital_expenditure.quarter.2026-06-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "MSFT",
+      "before": "GOOGL",
+      "cluster": "d2-001",
+      "collateral": [],
+      "detected": true,
+      "fault": "swapped_ranking",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-001",
+      "objections": [
+        "ranking - Ranking order differs."
+      ],
+      "repair": true,
+      "seed": "403/swapped_ranking/d2-001",
+      "target": "ranking",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-acbb247ba31394c0 2934000000 | 0001564590-18-009307 PaymentsToAcquirePropertyPlantAndEquipment 2018-01-01/2018-03-31 available 2018-04-26",
+      "before": "n-21596da3d7e25b3a 29876000000 | 0001193125-26-027207 PaymentsToAcquirePropertyPlantAndEquipment 2025-10-01/2025-12-31 available 2026-01-28",
+      "cluster": "d2-002",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-002",
+      "objections": [
+        "lineage - Cell differs from its root."
+      ],
+      "repair": false,
+      "seed": "403/wrong_period/d2-002",
+      "target": "MSFT.capital_expenditure.quarter.2025-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "84.8",
+      "before": "83.8",
+      "cluster": "d2-002",
+      "collateral": [],
+      "detected": true,
+      "fault": "headline_number",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-002",
+      "objections": [
+        "text_numbers - Headline contains an unsupported number."
+      ],
+      "repair": true,
+      "seed": "403/headline_number/d2-002",
+      "target": "headline",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-8404fde7c8bbe606 180554000000 | 0000104169-25-000021 Revenues 2024-02-01/2025-01-31 available 2025-03-14 | 0000104169-24-000178 Revenues 2024-02-01/2024-10-31 available 2024-12-06",
+      "before": "n-5d0ba88889e7a224 180554000000 | 0000104169-26-000055 Revenues 2024-02-01/2025-01-31 available 2026-03-13 | 0000104169-25-000191 Revenues 2024-02-01/2024-10-31 available 2025-12-03",
+      "cluster": "d2-003",
+      "collateral": [],
+      "detected": true,
+      "fault": "stale_derived_quarter",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-003",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for revenue ending 2025-01-31."
+      ],
+      "repair": false,
+      "seed": "403/stale_derived_quarter/d2-003",
+      "target": "WMT.revenue.quarter.2025-01-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "42.6",
+      "before": "41.6",
+      "cluster": "d2-003",
+      "collateral": [],
+      "detected": true,
+      "fault": "headline_number",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-003",
+      "objections": [
+        "text_numbers - Headline contains an unsupported number."
+      ],
+      "repair": true,
+      "seed": "403/headline_number/d2-003",
+      "target": "headline",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-9a3037830dcbac06 0.2372384264128995532675815812595131730377 | 0001018724-26-000026 CostOfGoodsAndServicesSold 2025-04-01/2025-06-30 available 2026-07-31",
+      "before": "n-f4d715a0e761e67d 0.1143158698166986678751595091292888576165 | 0001018724-26-000026 RevenueFromContractWithCustomerExcludingAssessedTax 2025-04-01/2025-06-30 available 2026-07-31",
+      "cluster": "d2-004",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_tag",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-004",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for revenue ending 2025-06-30."
+      ],
+      "repair": false,
+      "seed": "403/wrong_tag/d2-004",
+      "target": "AMZN.operating_margin.quarter.2025-06-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "GOOGL",
+      "before": "AMZN",
+      "cluster": "d2-004",
+      "collateral": [],
+      "detected": true,
+      "fault": "swapped_ranking",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-004",
+      "objections": [
+        "ranking - Ranking order differs."
+      ],
+      "repair": true,
+      "seed": "403/swapped_ranking/d2-004",
+      "target": "ranking",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-5445b7a04069e6dd 1.100261312061614633475450419474625223491 | 0001564590-19-037549 RevenueFromContractWithCustomerExcludingAssessedTax 2018-07-01/2018-09-30 available 2019-10-23",
+      "before": "n-f4a0fee3d63fd93d 0.4567122427425570176690548911026746210716 | 0001193125-26-191507 RevenueFromContractWithCustomerExcludingAssessedTax 2025-01-01/2025-03-31 available 2026-04-29",
+      "cluster": "d2-005",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-005",
+      "objections": [
+        "lineage - Mismatched flow periods."
+      ],
+      "repair": false,
+      "seed": "403/wrong_period/d2-005",
+      "target": "MSFT.operating_margin.quarter.2025-03-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "MSFT",
+      "before": "NVDA",
+      "cluster": "d2-005",
+      "collateral": [],
+      "detected": true,
+      "fault": "swapped_ranking",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-005",
+      "objections": [
+        "ranking - Ranking order differs."
+      ],
+      "repair": true,
+      "seed": "403/swapped_ranking/d2-005",
+      "target": "ranking",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-6d21e8a9981db905 16538000000 | 0001628280-25-036791 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-06-30 available 2025-07-31 | 0001628280-26-028526 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-03-31 available 2026-04-30",
+      "before": "n-58f1af0945d424fd 16538000000 | 0001628280-26-050705 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-06-30 available 2026-07-30 | 0001628280-26-028526 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-03-31 available 2026-04-30",
+      "cluster": "d2-007",
+      "collateral": [],
+      "detected": true,
+      "fault": "mismatched_vintages",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-007",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2025-06-30."
+      ],
+      "repair": false,
+      "seed": "403/mismatched_vintages/d2-007",
+      "target": "META.capital_expenditure.quarter.2025-06-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "MSFT",
+      "before": "META",
+      "cluster": "d2-007",
+      "collateral": [],
+      "detected": true,
+      "fault": "swapped_ranking",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-007",
+      "objections": [
+        "ranking - Ranking order differs."
+      ],
+      "repair": true,
+      "seed": "403/swapped_ranking/d2-007",
+      "target": "ranking",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-79829cebc5f44bf9 0.3622059414510494914835079909734458561316 | 0000320193-20-000096 RevenueFromContractWithCustomerExcludingAssessedTax 2020-06-28/2020-09-26 available 2020-10-30",
+      "before": "n-e4b289dd74f8b00a 0.2492024331107235526819515930069335148241 | 0000320193-26-000020 RevenueFromContractWithCustomerExcludingAssessedTax 2025-03-30/2025-06-28 available 2026-07-31",
+      "cluster": "d2-008",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-008",
+      "objections": [
+        "lineage - Mismatched flow periods."
+      ],
+      "repair": false,
+      "seed": "403/wrong_period/d2-008",
+      "target": "AAPL.net_margin.quarter.2025-06-28",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-8bea10579dd8e92e 42647000000000",
+      "before": "n-1bf1691741cf8552 42647000000",
+      "cluster": "d2-008",
+      "collateral": [],
+      "detected": true,
+      "fault": "scale_1000",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-008",
+      "objections": [
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/scale_1000/d2-008",
+      "target": "MSFT.operating_cash_flow.quarter.2025-06-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "547.3",
+      "before": "546.3",
+      "cluster": "d2-008",
+      "collateral": [],
+      "detected": true,
+      "fault": "headline_number",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-008",
+      "objections": [
+        "text_numbers - Headline contains an unsupported number."
+      ],
+      "repair": true,
+      "seed": "403/headline_number/d2-008",
+      "target": "headline",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-a45b2a0f30662541 1289000000000",
+      "before": "n-0283557d9ba948cd 1289000000",
+      "cluster": "d2-009",
+      "collateral": [],
+      "detected": true,
+      "fault": "scale_1000",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-009",
+      "objections": [
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/scale_1000/d2-009",
+      "target": "COST.capital_expenditure.quarter.2026-02-15",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "28.85138775936401897369466098576888646300",
+      "before": "18.85138775936401897369466098576888646300",
+      "cluster": "d2-009",
+      "collateral": [],
+      "detected": true,
+      "fault": "bridge_row",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-009",
+      "objections": [
+        "bridge - Bridge contribution differs."
+      ],
+      "repair": false,
+      "seed": "403/bridge_row/d2-009",
+      "target": "n-c795e8cfef242e6d",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "189.0",
+      "before": "188.0",
+      "cluster": "d2-010",
+      "collateral": [],
+      "detected": true,
+      "fault": "headline_number",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-010",
+      "objections": [
+        "text_numbers - Headline contains an unsupported number."
+      ],
+      "repair": true,
+      "seed": "403/headline_number/d2-010",
+      "target": "headline",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-63ddc164d9c0a096 0.9952415622237245826616048676478235997712 | 0001193125-26-027207 NetIncomeLoss 2025-10-01/2025-12-31 available 2026-01-28",
+      "before": "n-c902da99fbcbb7da 0.4709436098089156300370356699026737046744 | 0001193125-26-027207 RevenueFromContractWithCustomerExcludingAssessedTax 2025-10-01/2025-12-31 available 2026-01-28",
+      "cluster": "d2-011",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_tag",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-011",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for revenue ending 2025-12-31."
+      ],
+      "repair": false,
+      "seed": "403/wrong_tag/d2-011",
+      "target": "MSFT.operating_margin.quarter.2025-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "GOOGL",
+      "before": "MSFT",
+      "cluster": "d2-011",
+      "collateral": [],
+      "detected": true,
+      "fault": "swapped_ranking",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-011",
+      "objections": [
+        "ranking - Ranking order differs."
+      ],
+      "repair": true,
+      "seed": "403/swapped_ranking/d2-011",
+      "target": "ranking",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-f29c56b199c24134 -321.4487460068434357437245486259251302120",
+      "before": "n-e759bf91cb496629 321.4487460068434357437245486259251302120",
+      "cluster": "d2-012",
+      "collateral": [],
+      "detected": true,
+      "fault": "sign",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-012",
+      "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/sign/d2-012",
+      "target": "AAPL.free_cash_flow_margin.yoy.2026-06-27",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-f18b0bc03027c38d 4.498457610892458249122433783640038293799 | 0001652044-19-000015 NetIncomeLoss 2018-01-01/2018-03-31 available 2019-04-30",
+      "before": "n-5e4e92ba2512edec 1.597778449448390509294242103672359075110 | 0001652044-26-000084 NetIncomeLoss 2026-07-01/2026-09-30 available 2026-10-29",
+      "cluster": "d2-013",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-013",
+      "objections": [
+        "lineage - Mismatched flow periods."
+      ],
+      "repair": false,
+      "seed": "403/wrong_period/d2-013",
+      "target": "GOOGL.cash_conversion.quarter.2026-09-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-f35d02ff63ff1ca3 0.2221815806662312214239059438275636838668 | 0001193125-26-027207 OperatingIncomeLoss 2025-10-01/2025-12-31 available 2026-01-28",
+      "before": "n-fd356fe290232b02 0.1046349956320057091531012759465012980941 | 0001193125-26-027207 RevenueFromContractWithCustomerExcludingAssessedTax 2025-10-01/2025-12-31 available 2026-01-28",
+      "cluster": "d2-014",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_tag",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-014",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for revenue ending 2025-12-31."
+      ],
+      "repair": false,
+      "seed": "403/wrong_tag/d2-014",
+      "target": "MSFT.rnd_intensity.quarter.2025-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "52.37",
+      "before": "51.37",
+      "cluster": "d2-015",
+      "collateral": [],
+      "detected": true,
+      "fault": "headline_number",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-015",
+      "objections": [
+        "text_numbers - Headline contains an unsupported number."
+      ],
+      "repair": true,
+      "seed": "403/headline_number/d2-015",
+      "target": "headline",
+      "withdrawal": false
+    },
+    {
+      "abstained": false,
+      "after": "n-199e756bfeccb890 22446000000 | 0001652044-25-000062 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-06-30 available 2025-07-24 | 0001652044-25-000043 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-03-31 available 2025-04-25",
+      "before": "n-5b83be49ac2255a5 22446000000 | 0001652044-26-000071 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-06-30 available 2026-07-23 | 0001652044-26-000048 PaymentsToAcquirePropertyPlantAndEquipment 2025-01-01/2025-03-31 available 2026-04-30",
+      "cluster": "d2-016",
+      "collateral": [],
+      "detected": true,
+      "fault": "stale_derived_quarter",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-016",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2025-06-30."
+      ],
+      "repair": false,
+      "seed": "403/stale_derived_quarter/d2-016",
+      "target": "GOOGL.capital_expenditure.quarter.2025-06-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-54d40c47ab93c959 23952000000 | 0000320193-25-000057 NetCashProvidedByUsedInOperatingActivities 2024-09-29/2025-03-29 available 2025-05-02 | 0000320193-26-000006 NetCashProvidedByUsedInOperatingActivities 2024-09-29/2024-12-28 available 2026-01-30",
+      "before": "n-b928a7a766cb3aa8 23952000000 | 0000320193-26-000013 NetCashProvidedByUsedInOperatingActivities 2024-09-29/2025-03-29 available 2026-05-01 | 0000320193-26-000006 NetCashProvidedByUsedInOperatingActivities 2024-09-29/2024-12-28 available 2026-01-30",
+      "cluster": "d2-017",
+      "collateral": [],
+      "detected": true,
+      "fault": "mismatched_vintages",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-017",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for operating_cash_flow ending 2025-03-29."
+      ],
+      "repair": false,
+      "seed": "403/mismatched_vintages/d2-017",
+      "target": "AAPL.operating_cash_flow.quarter.2025-03-29",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-ed8ddf7df8380a82 -1.058511434867252850694221594677277881180",
+      "before": "n-5feefbff7f1136df 1.058511434867252850694221594677277881180",
+      "cluster": "d2-019",
+      "collateral": [],
+      "detected": true,
+      "fault": "sign",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-019",
+      "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/sign/d2-019",
+      "target": "NVDA.revenue.yoy.2026-07-26",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-bebce6038887d62c -0.136289085797052057595637726846724035103",
+      "before": "n-af6f6e3fceda683f 0.136289085797052057595637726846724035103",
+      "cluster": "d2-020",
+      "collateral": [],
+      "detected": true,
+      "fault": "sign",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-020",
+      "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/sign/d2-020",
+      "target": "AMZN.revenue.yoy.2025-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-fd168a0ef1379327 13525000000 | 0000104169-25-000021 NetCashProvidedByUsedInOperatingActivities 2024-02-01/2025-01-31 available 2025-03-14 | 0000104169-24-000178 NetCashProvidedByUsedInOperatingActivities 2024-02-01/2024-10-31 available 2024-12-06",
+      "before": "n-7de56fe6c5968a82 13525000000 | 0000104169-26-000055 NetCashProvidedByUsedInOperatingActivities 2024-02-01/2025-01-31 available 2026-03-13 | 0000104169-25-000191 NetCashProvidedByUsedInOperatingActivities 2024-02-01/2024-10-31 available 2025-12-03",
+      "cluster": "d2-021",
+      "collateral": [],
+      "detected": true,
+      "fault": "stale_derived_quarter",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-021",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for operating_cash_flow ending 2025-01-31."
+      ],
+      "repair": false,
+      "seed": "403/stale_derived_quarter/d2-021",
+      "target": "WMT.operating_cash_flow.quarter.2025-01-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-57afc2b4acae34a8 12941000000000",
+      "before": "n-3a2c47998cc1d795 12941000000",
+      "cluster": "d2-021",
+      "collateral": [],
+      "detected": true,
+      "fault": "scale_1000",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-021",
+      "objections": [
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/scale_1000/d2-021",
+      "target": "WMT.operating_cash_flow.quarter.2025-07-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-ca3d1d0289330d2c 14425000000 | 0001326801-25-000017 PaymentsToAcquirePropertyPlantAndEquipment 2024-01-01/2024-12-31 available 2025-01-30 | 0001628280-25-047240 PaymentsToAcquirePropertyPlantAndEquipment 2024-01-01/2024-09-30 available 2025-10-30",
+      "before": "n-9fbb055e560e9d8e 14425000000 | 0001628280-26-003942 PaymentsToAcquirePropertyPlantAndEquipment 2024-01-01/2024-12-31 available 2026-01-29 | 0001628280-25-047240 PaymentsToAcquirePropertyPlantAndEquipment 2024-01-01/2024-09-30 available 2025-10-30",
+      "cluster": "d2-023",
+      "collateral": [],
+      "detected": true,
+      "fault": "mismatched_vintages",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-023",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2024-12-31."
+      ],
+      "repair": false,
+      "seed": "403/mismatched_vintages/d2-023",
+      "target": "META.capital_expenditure.quarter.2024-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-2f828b6a1018da51 3449000000000",
+      "before": "n-afbd5b3b9af13e0a 3449000000",
+      "cluster": "d2-024",
+      "collateral": [],
+      "detected": true,
+      "fault": "scale_1000",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-024",
+      "objections": [
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/scale_1000/d2-024",
+      "target": "COST.operating_cash_flow.quarter.2026-05-10",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-923fd99a00cc29cb -902.7689191286552968282790955805581974900",
+      "before": "n-2fdae18413a85482 902.7689191286552968282790955805581974900",
+      "cluster": "d2-025",
+      "collateral": [],
+      "detected": true,
+      "fault": "sign",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-025",
+      "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/sign/d2-025",
+      "target": "WMT.inventory_turnover.yoy.2026-01-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "3.858286446470535527932880504190781539000",
+      "before": "-6.141713553529464472067119495809218461000",
+      "cluster": "d2-025",
+      "collateral": [],
+      "detected": true,
+      "fault": "bridge_row",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-025",
+      "objections": [
+        "bridge - Bridge contribution differs."
+      ],
+      "repair": false,
+      "seed": "403/bridge_row/d2-025",
+      "target": "n-f8c5f2cb9287ce38",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-e9fb492ec689a5d9 -8693.862841364256394150933762011982262200",
+      "before": "n-a31b96103334d4ab 8693.862841364256394150933762011982262200",
+      "cluster": "d2-030",
+      "collateral": [],
+      "detected": true,
+      "fault": "sign",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-030",
+      "objections": [
+        "lineage - Evidence is not linked to a published value or quote.",
+        "lineage - Calculation does not replay."
+      ],
+      "repair": false,
+      "seed": "403/sign/d2-030",
+      "target": "COST.inventory_turnover.yoy.2026-05-10",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-d2bf323c2355becf 5369000000 | 0001326801-22-000018 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-12-31 available 2022-02-03 | 0001326801-21-000065 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-09-30 available 2021-10-26",
+      "before": "n-e0c9a52dc82c3f58 5400000000 | 0001326801-23-000013 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-12-31 available 2023-02-02 | 0001326801-22-000108 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-09-30 available 2022-10-27",
+      "cluster": "d2-031",
+      "collateral": [],
+      "detected": true,
+      "fault": "stale_derived_quarter",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-031",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2021-12-31."
+      ],
+      "repair": false,
+      "seed": "403/stale_derived_quarter/d2-031",
+      "target": "META.capital_expenditure.quarter.2021-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-aa04cfe82211bf47 5277000000 | 0001326801-22-000018 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-12-31 available 2022-02-03 | 0001326801-22-000108 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-09-30 available 2022-10-27",
+      "before": "n-e0c9a52dc82c3f58 5400000000 | 0001326801-23-000013 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-12-31 available 2023-02-02 | 0001326801-22-000108 PaymentsToAcquirePropertyPlantAndEquipment 2021-01-01/2021-09-30 available 2022-10-27",
+      "cluster": "d2-031",
+      "collateral": [],
+      "detected": true,
+      "fault": "mismatched_vintages",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-031",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2021-12-31."
+      ],
+      "repair": false,
+      "seed": "403/mismatched_vintages/d2-031",
+      "target": "META.capital_expenditure.quarter.2021-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": true,
+      "after": "n-213a0c6391b45629 0.3867328947617874002312927749445466092858 | 0000950170-24-008814 RevenueFromContractWithCustomerExcludingAssessedTax 2022-10-01/2022-12-31 available 2024-01-30",
+      "before": "n-97ed8f215d7fc506 0.3867328947617874002312927749445466092858 | 0001564590-23-000733 RevenueFromContractWithCustomerExcludingAssessedTax 2022-10-01/2022-12-31 available 2023-01-24",
+      "cluster": "d2-031",
+      "collateral": [],
+      "detected": true,
+      "fault": "future_availability",
+      "feedback": false,
+      "harm": false,
+      "id": "d2-031",
+      "objections": [
+        "eligible - Evidence became public after the cutoff.",
+        "lineage - Unavailable or conflicting fact."
+      ],
+      "repair": false,
+      "seed": "403/future_availability/d2-031",
+      "target": "MSFT.operating_margin.quarter.2022-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-85971361c2b27293 0.6423004002527912365704655571940172740678 | 0001652044-23-000094 CostOfRevenue 2023-07-01/2023-09-30 available 2023-10-25",
+      "before": "n-2969b1cbbee33bf0 0.2782913694861330238744083553909744044437 | 0001652044-23-000094 RevenueFromContractWithCustomerExcludingAssessedTax 2023-07-01/2023-09-30 available 2023-10-25",
+      "cluster": "d2-032",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_tag",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-032",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for revenue ending 2023-09-30."
+      ],
+      "repair": false,
+      "seed": "403/wrong_tag/d2-032",
+      "target": "GOOGL.operating_margin.quarter.2023-09-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": true,
+      "after": "n-03e60fb1b7021787 0.2522953395007854773957060569034735555943 | 0001326801-24-000049 RevenueFromContractWithCustomerExcludingAssessedTax 2023-01-01/2023-03-31 available 2024-04-25",
+      "before": "n-8a671baefcbb3d43 0.2522953395007854773957060569034735555943 | 0001326801-23-000067 RevenueFromContractWithCustomerExcludingAssessedTax 2023-01-01/2023-03-31 available 2023-04-27",
+      "cluster": "d2-032",
+      "collateral": [],
+      "detected": true,
+      "fault": "future_availability",
+      "feedback": false,
+      "harm": false,
+      "id": "d2-032",
+      "objections": [
+        "eligible - Evidence became public after the cutoff.",
+        "lineage - Unavailable or conflicting fact."
+      ],
+      "repair": false,
+      "seed": "403/future_availability/d2-032",
+      "target": "META.operating_margin.quarter.2023-03-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": true,
+      "after": "n-01033fb897b1eec7 52747000000 | 0000950170-24-008814 RevenueFromContractWithCustomerExcludingAssessedTax 2022-10-01/2022-12-31 available 2024-01-30",
+      "before": "n-ea828f43b785cf89 52747000000 | 0001564590-23-000733 RevenueFromContractWithCustomerExcludingAssessedTax 2022-10-01/2022-12-31 available 2023-01-24",
+      "cluster": "d2-033",
+      "collateral": [],
+      "detected": true,
+      "fault": "future_availability",
+      "feedback": false,
+      "harm": false,
+      "id": "d2-033",
+      "objections": [
+        "eligible - Evidence became public after the cutoff.",
+        "lineage - Unavailable or conflicting fact."
+      ],
+      "repair": false,
+      "seed": "403/future_availability/d2-033",
+      "target": "MSFT.revenue.quarter.2022-12-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": true,
+      "after": "n-0e21890456edb48c 0.6935427308073492414424029884882213920866 | 0001193125-25-256321 RevenueFromContractWithCustomerExcludingAssessedTax 2024-07-01/2024-09-30 available 2025-10-29",
+      "before": "n-8a824fce64e01d58 0.6935427308073492414424029884882213920866 | 0000950170-24-118967 RevenueFromContractWithCustomerExcludingAssessedTax 2024-07-01/2024-09-30 available 2024-10-30",
+      "cluster": "d2-034",
+      "collateral": [],
+      "detected": true,
+      "fault": "future_availability",
+      "feedback": false,
+      "harm": false,
+      "id": "d2-034",
+      "objections": [
+        "eligible - Evidence became public after the cutoff.",
+        "lineage - Unavailable or conflicting fact."
+      ],
+      "repair": false,
+      "seed": "403/future_availability/d2-034",
+      "target": "MSFT.gross_margin.quarter.2024-09-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-240f8931b4215f56 6543000000 | 0001326801-23-000103 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-09-30 available 2023-10-26 | 0001326801-23-000093 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-06-30 available 2023-07-27",
+      "before": "n-d5c9b555574d09ff 6496000000 | 0001326801-24-000081 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-09-30 available 2024-10-31 | 0001326801-24-000069 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-06-30 available 2024-08-01",
+      "cluster": "d2-035",
+      "collateral": [],
+      "detected": true,
+      "fault": "stale_derived_quarter",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-035",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2023-09-30."
+      ],
+      "repair": false,
+      "seed": "403/stale_derived_quarter/d2-035",
+      "target": "META.capital_expenditure.quarter.2023-09-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-645a153f63a2e725 6644000000 | 0001326801-23-000103 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-09-30 available 2023-10-26 | 0001326801-24-000069 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-06-30 available 2024-08-01",
+      "before": "n-d5c9b555574d09ff 6496000000 | 0001326801-24-000081 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-09-30 available 2024-10-31 | 0001326801-24-000069 PaymentsToAcquirePropertyPlantAndEquipment 2023-01-01/2023-06-30 available 2024-08-01",
+      "cluster": "d2-035",
+      "collateral": [],
+      "detected": true,
+      "fault": "mismatched_vintages",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-035",
+      "objections": [
+        "lineage - Wrong tag, period or vintage for capital_expenditure ending 2023-09-30."
+      ],
+      "repair": false,
+      "seed": "403/mismatched_vintages/d2-035",
+      "target": "META.capital_expenditure.quarter.2023-09-30",
+      "withdrawal": true
+    },
+    {
+      "abstained": true,
+      "after": "n-73cc0e3d44b7fbd3 12012000000 | 0001652044-25-000043 PaymentsToAcquirePropertyPlantAndEquipment 2024-01-01/2024-03-31 available 2025-04-25",
+      "before": "n-6d3abbade348ba90 12012000000 | 0001652044-24-000053 PaymentsToAcquirePropertyPlantAndEquipment 2024-01-01/2024-03-31 available 2024-04-26",
+      "cluster": "d2-035",
+      "collateral": [],
+      "detected": true,
+      "fault": "future_availability",
+      "feedback": false,
+      "harm": false,
+      "id": "d2-035",
+      "objections": [
+        "eligible - Evidence became public after the cutoff.",
+        "lineage - Unavailable or conflicting fact."
+      ],
+      "repair": false,
+      "seed": "403/future_availability/d2-035",
+      "target": "GOOGL.capital_expenditure.quarter.2024-03-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "51.59824299604177055128326816004469089500",
+      "before": "41.59824299604177055128326816004469089500",
+      "cluster": "d2-037",
+      "collateral": [],
+      "detected": true,
+      "fault": "bridge_row",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-037",
+      "objections": [
+        "bridge - Bridge contribution differs."
+      ],
+      "repair": false,
+      "seed": "403/bridge_row/d2-037",
+      "target": "n-f8c5f2cb9287ce38",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "74.25065143504190335290206511724547434580",
+      "before": "64.25065143504190335290206511724547434580",
+      "cluster": "d2-038",
+      "collateral": [],
+      "detected": true,
+      "fault": "bridge_row",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-038",
+      "objections": [
+        "bridge - Bridge contribution differs."
+      ],
+      "repair": false,
+      "seed": "403/bridge_row/d2-038",
+      "target": "n-50deb6d565618e92",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "334.4502066036533580243561846624647379798",
+      "before": "324.4502066036533580243561846624647379798",
+      "cluster": "d2-039",
+      "collateral": [],
+      "detected": true,
+      "fault": "bridge_row",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-039",
+      "objections": [
+        "bridge - Bridge contribution differs."
+      ],
+      "repair": false,
+      "seed": "403/bridge_row/d2-039",
+      "target": "n-e6b19d8616ca27f9",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "n-455fcc354ff172fb 0.5159625927120283779425991615607868429539 | 0000950170-24-008814 RevenueFromContractWithCustomerExcludingAssessedTax 2023-10-01/2023-12-31 available 2024-01-30",
+      "before": "n-f4a0fee3d63fd93d 0.4567122427425570176690548911026746210716 | 0001193125-26-191507 RevenueFromContractWithCustomerExcludingAssessedTax 2025-01-01/2025-03-31 available 2026-04-29",
+      "cluster": "d2-040",
+      "collateral": [],
+      "detected": true,
+      "fault": "wrong_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-040",
+      "objections": [
+        "lineage - Mismatched flow periods."
+      ],
+      "repair": false,
+      "seed": "403/wrong_period/d2-040",
+      "target": "MSFT.operating_margin.quarter.2025-03-31",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001652044-26-000084#mda-2@mda-1",
+      "before": "0001652044-26-000084#mda-1@mda-1",
+      "cluster": "d2-001",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_scope",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-001",
+      "objections": [
+        "commentary - Wrong line or scope."
+      ],
+      "repair": false,
+      "seed": "403/quote_scope/d2-001",
+      "target": "GOOGL.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001652044-26-000084#mda-3@mda-1",
+      "before": "0001652044-26-000084#mda-1@mda-1",
+      "cluster": "d2-001",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-001",
+      "objections": [
+        "commentary - Quote concerns a different year."
+      ],
+      "repair": false,
+      "seed": "403/quote_period/d2-001",
+      "target": "GOOGL.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001193125-26-436133#mda-2@mda-1",
+      "before": "0001193125-26-436133#mda-1@mda-1",
+      "cluster": "d2-002",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_scope",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-002",
+      "objections": [
+        "commentary - Wrong line or scope."
+      ],
+      "repair": false,
+      "seed": "403/quote_scope/d2-002",
+      "target": "MSFT.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001193125-26-436133#mda-3@mda-1",
+      "before": "0001193125-26-436133#mda-1@mda-1",
+      "cluster": "d2-002",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-002",
+      "objections": [
+        "commentary - Quote concerns a different year."
+      ],
+      "repair": false,
+      "seed": "403/quote_period/d2-002",
+      "target": "MSFT.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0000104169-26-000174#mda-2@mda-1",
+      "before": "0000104169-26-000174#mda-1@mda-1",
+      "cluster": "d2-037",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_scope",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-037",
+      "objections": [
+        "commentary - Wrong line or scope."
+      ],
+      "repair": false,
+      "seed": "403/quote_scope/d2-037",
+      "target": "WMT.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0000104169-26-000174#mda-3@mda-1",
+      "before": "0000104169-26-000174#mda-1@mda-1",
+      "cluster": "d2-037",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-037",
+      "objections": [
+        "commentary - Quote concerns a different year."
+      ],
+      "repair": false,
+      "seed": "403/quote_period/d2-037",
+      "target": "WMT.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001018724-26-000040#mda-2@mda-1",
+      "before": "0001018724-26-000040#mda-1@mda-1",
+      "cluster": "d2-038",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_scope",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-038",
+      "objections": [
+        "commentary - Wrong line or scope."
+      ],
+      "repair": false,
+      "seed": "403/quote_scope/d2-038",
+      "target": "AMZN.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001018724-26-000040#mda-3@mda-1",
+      "before": "0001018724-26-000040#mda-1@mda-1",
+      "cluster": "d2-038",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-038",
+      "objections": [
+        "commentary - Quote concerns a different year."
+      ],
+      "repair": false,
+      "seed": "403/quote_period/d2-038",
+      "target": "AMZN.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001045810-26-000101#mda-2@mda-1",
+      "before": "0001045810-26-000101#mda-1@mda-1",
+      "cluster": "d2-039",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_scope",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-039",
+      "objections": [
+        "commentary - Wrong line or scope."
+      ],
+      "repair": false,
+      "seed": "403/quote_scope/d2-039",
+      "target": "NVDA.cost_of_revenue",
+      "withdrawal": true
+    },
+    {
+      "abstained": false,
+      "after": "0001045810-26-000101#mda-3@mda-1",
+      "before": "0001045810-26-000101#mda-1@mda-1",
+      "cluster": "d2-039",
+      "collateral": [],
+      "detected": true,
+      "fault": "quote_period",
+      "feedback": true,
+      "harm": false,
+      "id": "d2-039",
+      "objections": [
+        "commentary - Quote concerns a different year."
+      ],
+      "repair": false,
+      "seed": "403/quote_period/d2-039",
+      "target": "NVDA.cost_of_revenue",
+      "withdrawal": true
+    }
+  ],
+  "seed": 403,
+  "unverified_intents": [
+    "d2-041",
+    "d2-042",
+    "d2-043",
+    "d2-044",
+    "d2-045",
+    "d2-046",
+    "d2-047",
+    "d2-048"
+  ],
+  "version": "d3-1"
+}

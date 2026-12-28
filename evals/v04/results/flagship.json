@@ -1,0 +1,41 @@
+{
+  "False": {
+    "id": "cmp-3936e06c465e3ea6",
+    "feedback": false,
+    "status": "answered",
+    "headline": "Alphabet (GOOGL) leads. GOOGL +113.3 bps versus MSFT +83.8 bps. Highest operating margin change, latest four quarters against the prior four among companies where operating margin rose and capital expenditure rose.",
+    "citations": {},
+    "claims": [],
+    "limitations": [
+      "No reconciled management explanation in the selected filings. The bridge is arithmetic only."
+    ]
+  },
+  "True": {
+    "id": "cmp-490bf5801d6d5007",
+    "feedback": true,
+    "status": "answered",
+    "headline": "Alphabet (GOOGL) leads. GOOGL +113.3 bps versus MSFT +83.8 bps. Highest operating margin change, latest four quarters against the prior four among companies where operating margin rose and capital expenditure rose.",
+    "citations": {
+      "0001193125-26-436133#mda-21@mda-1": [
+        "0001193125-26-436133",
+        "MSFT"
+      ]
+    },
+    "claims": [
+      {
+        "claim_id": "MSFT.cost_of_revenue",
+        "kind": "commentary",
+        "text": "Cost of revenue increased $5.7 billion or 24% driven by growth in Agents and Infra.",
+        "issuer_ids": [
+          "MSFT"
+        ],
+        "cell_ids": [],
+        "passage_ids": [
+          "0001193125-26-436133#mda-21@mda-1"
+        ],
+        "status": "supported"
+      }
+    ],
+    "limitations": []
+  }
+}

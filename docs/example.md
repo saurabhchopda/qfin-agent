@@ -78,7 +78,7 @@ Arithmetic only. It does not say why.
 |---|---|---|---|
 | [Apple Inc. Form 10-Q, fiscal Q3 2023](https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/R2.htm) | 2023-08-03 22:04Z | 2023-08-04 10:00Z | reconstructed_public |
 
-Run `run-7150f9627c81c43b` · policy `policy-1-d76a8118` · code `0.3.0`
+Run `run-083af845882097ab` · policy `policy-1-d76a8118` · code `0.4.0`
 
 
 ## Apple, the quarter
@@ -147,7 +147,7 @@ No retrieved passage states a cause for the change in consolidated operating mar
 
 unavailable. No price history is stored for this issuer.
 
-Run `run-8806f2f717aae2eb` · policy `policy-1-d76a8118` · code `0.3.0`
+Run `run-be59ada07408934b` · policy `policy-1-d76a8118` · code `0.4.0`
 
 ## Apple, nine months
 
@@ -215,7 +215,7 @@ No retrieved passage states a cause for the change in consolidated operating mar
 
 unavailable. No price history is stored for this issuer.
 
-Run `run-46f9bb814f4cc9a4` · policy `policy-1-d76a8118` · code `0.3.0`
+Run `run-3347cb858a0b88a3` · policy `policy-1-d76a8118` · code `0.4.0`
 
 ## Larkfield (fictional), as its report and correction arrive
 
@@ -291,7 +291,7 @@ Hypothetical account holding only this stock and cash, not the portfolio above.
 
 Model `ridge-20181231-dd6205ee`. Price-only estimate from a model fitted on a US stock index. It has not been validated on single stocks and says nothing about direction or return. The model's service date is part of a fictional scenario.
 
-Run `run-2e98a1aa854b5a2b` · policy `policy-1-d76a8118` · code `0.3.0`
+Run `run-e1e000ea4d5790c9` · policy `policy-1-d76a8118` · code `0.4.0`
 
 ## The same run under a 25% cap
 
@@ -358,4 +358,4 @@ Hypothetical account holding only this stock and cash, not the portfolio above.
 
 Model `ridge-20181231-dd6205ee`. Price-only estimate from a model fitted on a US stock index. It has not been validated on single stocks and says nothing about direction or return. The model's service date is part of a fictional scenario.
 
-Run `run-6aa0233f46e94eac` · policy `policy-1-be8b11bc` · code `0.3.0`
+Run `run-de07ea05d10fb872` · policy `policy-1-be8b11bc` · code `0.4.0`

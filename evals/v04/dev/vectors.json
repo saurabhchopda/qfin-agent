@@ -1,0 +1,4060 @@
+[
+  {
+    "id": "d1-001",
+    "kind": "metric",
+    "metric": "revenue",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "100",
+      "unit": "USD"
+    },
+    "worked": "10 + 20 + 30 + 40 = 100",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-002",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ]
+    },
+    "expected": {
+      "value": "0.4",
+      "unit": "fraction"
+    },
+    "worked": "(100 - 60) / 100 = 0.4",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-003",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 2 + 3 + 14) / 100 = 0.2. Averaging quarterly percentages would give 0.1625.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-004",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "0.15",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 3 + 5 + 6) / 100 = 0.15",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-005",
+    "kind": "metric",
+    "metric": "operating_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ]
+    },
+    "expected": {
+      "value": "30",
+      "unit": "USD"
+    },
+    "worked": "4 + 5 + 6 + 15 = 30",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-006",
+    "kind": "metric",
+    "metric": "capital_expenditure",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "10",
+      "unit": "USD"
+    },
+    "worked": "2 + 2 + 3 + 3 = 10 paid out",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-007",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "20",
+      "unit": "USD"
+    },
+    "worked": "30 - 10 = 20",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-008",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(30 - 10) / 100 = 0.2",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-009",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.1",
+      "unit": "fraction"
+    },
+    "worked": "10 / 100 = 0.1",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-010",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "2",
+      "unit": "times"
+    },
+    "worked": "30 / 15 = 2",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-011",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "research_development": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.05",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 1 + 1 + 2) / 100 = 0.05",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-012",
+    "kind": "metric",
+    "metric": "current_ratio",
+    "basis": "instant",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "current_assets": "36",
+      "current_liabilities": "24"
+    },
+    "expected": {
+      "value": "1.5",
+      "unit": "times"
+    },
+    "worked": "36 / 24 = 1.5 at the closing date",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-013",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "6",
+        "12",
+        "18",
+        "12",
+        "12"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "5",
+      "unit": "times"
+    },
+    "worked": "60 / ((6 + 12 + 18 + 12 + 12) / 5) = 5. Closing stock is 12% of sales.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-014",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "payables": "24",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "-0.03",
+      "unit": "fraction"
+    },
+    "worked": "(9 + 12 - 24) / 100 = -0.03",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-015",
+    "kind": "metric",
+    "metric": "revenue",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {},
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. revenue cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-016",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. gross_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-017",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "cost_of_revenue",
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "cost_of_revenue has no observation. gross_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-018",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. operating_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-019",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "operating_income",
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "operating_income has no observation. operating_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-020",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. net_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-021",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "net_income",
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "net_income has no observation. net_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-022",
+    "kind": "metric",
+    "metric": "operating_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "operating_cash_flow",
+    "inputs": {},
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "operating_cash_flow has no observation. operating_cash_flow cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-023",
+    "kind": "metric",
+    "metric": "capital_expenditure",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "capital_expenditure",
+    "inputs": {},
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "capital_expenditure has no observation. capital_expenditure cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-024",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "operating_cash_flow",
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "operating_cash_flow has no observation. free_cash_flow cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-025",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "capital_expenditure",
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "capital_expenditure has no observation. free_cash_flow cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-026",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "operating_cash_flow",
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "operating_cash_flow has no observation. free_cash_flow_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-027",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "capital_expenditure",
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "capital_expenditure has no observation. free_cash_flow_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-028",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. free_cash_flow_margin cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-029",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "capital_expenditure",
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "capital_expenditure has no observation. capex_intensity cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-030",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. capex_intensity cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-031",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "operating_cash_flow",
+    "inputs": {
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "operating_cash_flow has no observation. cash_conversion cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-032",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "net_income",
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "net_income has no observation. cash_conversion cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-033",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "research_development",
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "research_development has no observation. rnd_intensity cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-034",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "research_development": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. rnd_intensity cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-035",
+    "kind": "metric",
+    "metric": "current_ratio",
+    "basis": "instant",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "current_assets",
+    "inputs": {
+      "current_liabilities": "24"
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "current_assets has no observation. current_ratio cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-036",
+    "kind": "metric",
+    "metric": "current_ratio",
+    "basis": "instant",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "current_liabilities",
+    "inputs": {
+      "current_assets": "36"
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "current_liabilities has no observation. current_ratio cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-037",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "cost_of_revenue",
+    "inputs": {
+      "inventory": [
+        "6",
+        "12",
+        "18",
+        "12",
+        "12"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "cost_of_revenue has no observation. inventory_turnover cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-038",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "inventory",
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "inventory has no observation. inventory_turnover cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-039",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "6",
+        "12",
+        "18",
+        "12",
+        "12"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. inventory_turnover cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-040",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "receivables",
+    "inputs": {
+      "inventory": "12",
+      "payables": "24",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "receivables has no observation. operating_working_capital cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-041",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "inventory",
+    "inputs": {
+      "receivables": "9",
+      "payables": "24",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "inventory has no observation. operating_working_capital cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-042",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "payables",
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "payables has no observation. operating_working_capital cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-043",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "missing": "revenue",
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "payables": "24"
+    },
+    "expected": {
+      "gap": "NOT_REPORTED"
+    },
+    "worked": "revenue has no observation. operating_working_capital cannot be formed. No zero fill.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-044",
+    "kind": "metric",
+    "metric": "revenue",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "100",
+      "unit": "USD"
+    },
+    "worked": "10 + 20 + 30 + 40 = 100 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-045",
+    "kind": "metric",
+    "metric": "revenue",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "100",
+      "unit": "USD"
+    },
+    "worked": "10 + 20 + 30 + 40 = 100 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-046",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ]
+    },
+    "expected": {
+      "value": "0.4",
+      "unit": "fraction"
+    },
+    "worked": "(100 - 60) / 100 = 0.4 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-047",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ]
+    },
+    "expected": {
+      "value": "0.4",
+      "unit": "fraction"
+    },
+    "worked": "(100 - 60) / 100 = 0.4 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-048",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 2 + 3 + 14) / 100 = 0.2. Averaging quarterly percentages would give 0.1625. The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-049",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 2 + 3 + 14) / 100 = 0.2. Averaging quarterly percentages would give 0.1625. Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-050",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "0.15",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 3 + 5 + 6) / 100 = 0.15 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-051",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "0.15",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 3 + 5 + 6) / 100 = 0.15 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-052",
+    "kind": "metric",
+    "metric": "operating_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ]
+    },
+    "expected": {
+      "value": "30",
+      "unit": "USD"
+    },
+    "worked": "4 + 5 + 6 + 15 = 30 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-053",
+    "kind": "metric",
+    "metric": "operating_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ]
+    },
+    "expected": {
+      "value": "30",
+      "unit": "USD"
+    },
+    "worked": "4 + 5 + 6 + 15 = 30 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-054",
+    "kind": "metric",
+    "metric": "capital_expenditure",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "10",
+      "unit": "USD"
+    },
+    "worked": "2 + 2 + 3 + 3 = 10 paid out The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-055",
+    "kind": "metric",
+    "metric": "capital_expenditure",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "10",
+      "unit": "USD"
+    },
+    "worked": "2 + 2 + 3 + 3 = 10 paid out Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-056",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "20",
+      "unit": "USD"
+    },
+    "worked": "30 - 10 = 20 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-057",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "20",
+      "unit": "USD"
+    },
+    "worked": "30 - 10 = 20 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-058",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(30 - 10) / 100 = 0.2 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-059",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(30 - 10) / 100 = 0.2 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-060",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.1",
+      "unit": "fraction"
+    },
+    "worked": "10 / 100 = 0.1 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-061",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.1",
+      "unit": "fraction"
+    },
+    "worked": "10 / 100 = 0.1 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-062",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "2",
+      "unit": "times"
+    },
+    "worked": "30 / 15 = 2 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-063",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "2",
+      "unit": "times"
+    },
+    "worked": "30 / 15 = 2 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-064",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "research_development": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.05",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 1 + 1 + 2) / 100 = 0.05 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-065",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "research_development": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.05",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 1 + 1 + 2) / 100 = 0.05 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-066",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "6",
+        "12",
+        "18",
+        "12",
+        "12"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "5",
+      "unit": "times"
+    },
+    "worked": "60 / ((6 + 12 + 18 + 12 + 12) / 5) = 5. Closing stock is 12% of sales. The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-067",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "6",
+        "12",
+        "18",
+        "12",
+        "12"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "5",
+      "unit": "times"
+    },
+    "worked": "60 / ((6 + 12 + 18 + 12 + 12) / 5) = 5. Closing stock is 12% of sales. Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-068",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      14
+    ],
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "payables": "24",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "-0.03",
+      "unit": "fraction"
+    },
+    "worked": "(9 + 12 - 24) / 100 = -0.03 The reported amounts already include the extra week.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-069",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "payables": "24",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "-0.03",
+      "unit": "fraction"
+    },
+    "worked": "(9 + 12 - 24) / 100 = -0.03 Sum actual amounts across the unequal quarters.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-070",
+    "kind": "metric",
+    "metric": "revenue",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "revenue": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "100",
+      "unit": "USD"
+    },
+    "worked": "10 + 20 + 30 + 40 = 100 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-071",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-072",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "revenue": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ]
+    },
+    "expected": {
+      "value": "0.4",
+      "unit": "fraction"
+    },
+    "worked": "(100 - 60) / 100 = 0.4 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-073",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-074",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "revenue": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 2 + 3 + 14) / 100 = 0.2. Averaging quarterly percentages would give 0.1625. The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-075",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-076",
+    "kind": "metric",
+    "metric": "net_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "revenue": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "0.15",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 3 + 5 + 6) / 100 = 0.15 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-077",
+    "kind": "metric",
+    "metric": "operating_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "operating_cash_flow": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ]
+    },
+    "expected": {
+      "value": "30",
+      "unit": "USD"
+    },
+    "worked": "4 + 5 + 6 + 15 = 30 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-078",
+    "kind": "metric",
+    "metric": "capital_expenditure",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "capital_expenditure": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "10",
+      "unit": "USD"
+    },
+    "worked": "2 + 2 + 3 + 3 = 10 paid out The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-079",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "operating_cash_flow": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "20",
+      "unit": "USD"
+    },
+    "worked": "30 - 10 = 20 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-080",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-081",
+    "kind": "metric",
+    "metric": "free_cash_flow_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "operating_cash_flow": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "(30 - 10) / 100 = 0.2 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-082",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-083",
+    "kind": "metric",
+    "metric": "capex_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "capital_expenditure": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.1",
+      "unit": "fraction"
+    },
+    "worked": "10 / 100 = 0.1 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-084",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "net_income": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero net_income makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-085",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "operating_cash_flow": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "net_income": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    "expected": {
+      "value": "2",
+      "unit": "times"
+    },
+    "worked": "30 / 15 = 2 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-086",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "research_development": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-087",
+    "kind": "metric",
+    "metric": "rnd_intensity",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "research_development": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "research_development": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0.05",
+      "unit": "fraction"
+    },
+    "worked": "(1 + 1 + 1 + 2) / 100 = 0.05 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-088",
+    "kind": "metric",
+    "metric": "current_ratio",
+    "basis": "instant",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "current_assets": "36",
+      "current_liabilities": "0"
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero current_liabilities makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-089",
+    "kind": "metric",
+    "metric": "current_ratio",
+    "basis": "instant",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "current_assets": "99"
+    },
+    "inputs": {
+      "current_assets": "36",
+      "current_liabilities": "24"
+    },
+    "expected": {
+      "value": "1.5",
+      "unit": "times"
+    },
+    "worked": "36 / 24 = 1.5 at the closing date The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-090",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "cost_of_revenue": [
+        "99",
+        "99",
+        "99",
+        "99"
+      ]
+    },
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "6",
+        "12",
+        "18",
+        "12",
+        "12"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "5",
+      "unit": "times"
+    },
+    "worked": "60 / ((6 + 12 + 18 + 12 + 12) / 5) = 5. Closing stock is 12% of sales. The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-091",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "payables": "24",
+      "revenue": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero revenue makes the quotient undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-092",
+    "kind": "metric",
+    "metric": "operating_working_capital",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "superseded": {
+      "receivables": "99"
+    },
+    "inputs": {
+      "receivables": "9",
+      "inventory": "12",
+      "payables": "24",
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "-0.03",
+      "unit": "fraction"
+    },
+    "worked": "(9 + 12 - 24) / 100 = -0.03 The later filing replaces the original figures for the same dates.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-093",
+    "kind": "metric",
+    "metric": "cash_conversion",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "net_income": [
+        "-1",
+        "-2",
+        "-3",
+        "-4"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Net loss of 10 cannot serve as a positive base.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-094",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Zero average inventory, and closing inventory is immaterial.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-095",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "0.9"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "0.9 / 100 is below one percent.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-096",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "60",
+      "unit": "times"
+    },
+    "worked": "1 / 100 is exactly the threshold. 60 / 1 = 60.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-097",
+    "kind": "metric",
+    "metric": "inventory_turnover",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "method": "two_point",
+    "inputs": {
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "inventory": [
+        "6",
+        null,
+        "18",
+        "12",
+        "14"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "6",
+      "unit": "times"
+    },
+    "worked": "A middle observation is absent. 60 / ((6 + 14) / 2) = 6.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-098",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "-1",
+        "-2",
+        "-3",
+        "-4"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "value": "-20",
+      "unit": "USD"
+    },
+    "worked": "-10 - 10 = -20. Keep the sign.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-099",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "gross_profit": [
+        "2",
+        "3",
+        "5",
+        "10"
+      ]
+    },
+    "expected": {
+      "value": "0.2",
+      "unit": "fraction"
+    },
+    "worked": "Only gross profit is available. 20 / 100 = 0.2.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-100",
+    "kind": "metric",
+    "metric": "gross_margin",
+    "basis": "ttm",
+    "weeks": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "cost_of_revenue": [
+        "5",
+        "10",
+        "15",
+        "30"
+      ],
+      "gross_profit": [
+        "2",
+        "3",
+        "5",
+        "10"
+      ]
+    },
+    "expected": {
+      "value": "0.4",
+      "unit": "fraction"
+    },
+    "worked": "Use (100 - 60) / 100 even with a separately scoped gross profit.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-101",
+    "kind": "metric",
+    "metric": "revenue",
+    "basis": "change",
+    "weeks": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "revenue": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "14"
+      ]
+    },
+    "expected": {
+      "value": "0.1",
+      "unit": "fraction"
+    },
+    "worked": "44 / 40 - 1 = 0.1",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-102",
+    "kind": "metric",
+    "metric": "free_cash_flow",
+    "basis": "change",
+    "weeks": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_cash_flow": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "4",
+        "5",
+        "6",
+        "15"
+      ],
+      "capital_expenditure": [
+        "2",
+        "2",
+        "3",
+        "3",
+        "2",
+        "2",
+        "3",
+        "3"
+      ]
+    },
+    "expected": {
+      "gap": "NOT_MEANINGFUL"
+    },
+    "worked": "Prior cash flow after spending is -10. Growth from a loss is undefined.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-103",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "change",
+    "weeks": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_income": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "3",
+        "14"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "1600",
+      "unit": "bps"
+    },
+    "worked": "(20 / 100 - 4 / 100) x 10000 = 1600",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-104",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "yoy",
+    "weeks": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14",
+        "1",
+        "2",
+        "3",
+        "14"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "0",
+      "unit": "bps"
+    },
+    "worked": "(14 / 40 - 14 / 40) x 10000 = 0",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-105",
+    "kind": "metric",
+    "metric": "operating_margin",
+    "basis": "endpoint",
+    "weeks": [
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13,
+      13
+    ],
+    "inputs": {
+      "operating_income": [
+        "1",
+        "2",
+        "3",
+        "14",
+        "1",
+        "2",
+        "3",
+        "14"
+      ],
+      "revenue": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "10",
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    "expected": {
+      "value": "2500",
+      "unit": "bps"
+    },
+    "worked": "(14 / 40 - 1 / 10) x 10000 = 2500",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-106",
+    "kind": "subtraction",
+    "inputs": {
+      "long": [
+        [
+          2,
+          "44"
+        ]
+      ],
+      "short": [
+        [
+          1,
+          "30"
+        ]
+      ]
+    },
+    "expected": {
+      "value": "14",
+      "unit": "USD"
+    },
+    "worked": "44 - 30 = 14 for the unreported final quarter.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-107",
+    "kind": "subtraction",
+    "inputs": {
+      "long": [
+        [
+          2,
+          "44"
+        ]
+      ],
+      "short": [
+        [
+          1,
+          "30"
+        ],
+        [
+          3,
+          "35"
+        ]
+      ]
+    },
+    "expected": {
+      "value": "14",
+      "unit": "USD"
+    },
+    "worked": "The new short leg arrived later. 44 - 30 = 14.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-108",
+    "kind": "subtraction",
+    "inputs": {
+      "long": [
+        [
+          2,
+          "44"
+        ],
+        [
+          3,
+          "50"
+        ]
+      ],
+      "short": [
+        [
+          1,
+          "30"
+        ]
+      ]
+    },
+    "expected": {
+      "value": "14",
+      "unit": "USD"
+    },
+    "worked": "The annual revision has no updated short leg. Use 44 - 30 = 14.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-109",
+    "kind": "subtraction",
+    "inputs": {
+      "long": [
+        [
+          2,
+          "44"
+        ],
+        [
+          4,
+          "50"
+        ]
+      ],
+      "short": [
+        [
+          1,
+          "30"
+        ],
+        [
+          3,
+          "35"
+        ]
+      ]
+    },
+    "expected": {
+      "value": "15",
+      "unit": "USD"
+    },
+    "worked": "Both legs recast. 50 - 35 = 15.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-110",
+    "kind": "subtraction",
+    "inputs": {
+      "long": [
+        [
+          1,
+          "44"
+        ]
+      ],
+      "short": [
+        [
+          2,
+          "30"
+        ]
+      ]
+    },
+    "expected": {
+      "gap": "NO_COMMON_VINTAGE"
+    },
+    "worked": "The only short leg is later than the long leg.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-111",
+    "kind": "bridge",
+    "inputs": {
+      "prior": {
+        "revenue": "100",
+        "operating_income": "20",
+        "cost_of_revenue": "80"
+      },
+      "current": {
+        "revenue": "100",
+        "operating_income": "30",
+        "cost_of_revenue": "70"
+      }
+    },
+    "expected": {
+      "total_bps": "1000",
+      "rows": {
+        "cost_of_revenue": "1000"
+      },
+      "other_bps": "0",
+      "complete": true
+    },
+    "worked": "Cost falls from 80% to 70%, adding 1000 bps.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-112",
+    "kind": "bridge",
+    "inputs": {
+      "prior": {
+        "revenue": "100",
+        "operating_income": "20",
+        "cost_of_revenue": "80"
+      },
+      "current": {
+        "revenue": "100",
+        "operating_income": "28",
+        "cost_of_revenue": "70"
+      }
+    },
+    "expected": {
+      "total_bps": "800",
+      "rows": {
+        "cost_of_revenue": "1000"
+      },
+      "other_bps": "-200",
+      "complete": false
+    },
+    "worked": "The mapped cost adds 1000 bps but total margin adds 800 bps. The remainder is -200 bps.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-113",
+    "kind": "ranking",
+    "inputs": {
+      "issuers": [
+        "A",
+        "B"
+      ],
+      "change_bps": [
+        "10",
+        "10.9"
+      ],
+      "qualifies": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "leader": null,
+      "kind": "tie"
+    },
+    "worked": "0.9 bp separates eligible changes, below one bp.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-114",
+    "kind": "ranking",
+    "inputs": {
+      "issuers": [
+        "A",
+        "B"
+      ],
+      "change_bps": [
+        "10",
+        "11"
+      ],
+      "qualifies": [
+        true,
+        true
+      ]
+    },
+    "expected": {
+      "leader": "B",
+      "kind": "leader"
+    },
+    "worked": "The difference is exactly one bp.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-115",
+    "kind": "ranking",
+    "inputs": {
+      "issuers": [
+        "A",
+        "B"
+      ],
+      "change_bps": [
+        "10",
+        "15"
+      ],
+      "qualifies": [
+        true,
+        false
+      ]
+    },
+    "expected": {
+      "leader": "A",
+      "kind": "leader"
+    },
+    "worked": "B fails the condition. A is the only eligible issuer.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  },
+  {
+    "id": "d1-116",
+    "kind": "ranking",
+    "inputs": {
+      "issuers": [
+        "A",
+        "B"
+      ],
+      "change_bps": [
+        "10",
+        "15"
+      ],
+      "qualifies": [
+        false,
+        false
+      ]
+    },
+    "expected": {
+      "leader": null,
+      "kind": "none_qualifies"
+    },
+    "worked": "Both fail the condition.",
+    "provenance": {
+      "origin": "hand_worked_synthetic",
+      "checked_by": null,
+      "checked_on": null
+    }
+  }
+]

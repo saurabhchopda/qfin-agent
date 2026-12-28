@@ -39,3 +39,31 @@ def page(browser, demo: Demo):
     yield page
     page.close()
     assert problems == []
+
+
+@pytest.fixture(scope="module")
+def workspace_url(tmp_path_factory):
+    import socket
+    import threading
+    import time
+
+    import uvicorn
+
+    from qfin_agent.api import create_app
+
+    app = create_app(tmp_path_factory.mktemp("browser-service"))
+    server = uvicorn.Server(uvicorn.Config(app, log_level="error", ws="none"))
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        host, port = sock.getsockname()
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+        thread.start()
+        try:
+            start = time.monotonic()
+            while not server.started and thread.is_alive() and time.monotonic() - start < 25:
+                time.sleep(0.02)
+            assert server.started
+            yield f"http://{host}:{port}"
+        finally:
+            server.should_exit = True
+            thread.join(10)

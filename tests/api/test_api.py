@@ -153,7 +153,7 @@ def test_provider_failure_is_visible_and_leaves_the_facts_alone(tmp_path: Path) 
 
 def test_page_shows_stored_runs(client: TestClient) -> None:
     client.post("/v1/runs", json=ASK)
-    page = client.get("/")
+    page = client.get("/archive")
     assert page.headers["content-type"].startswith("text/html")
     assert "improved by 29.98 basis points" in page.text
 

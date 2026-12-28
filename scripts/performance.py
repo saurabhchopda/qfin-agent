@@ -112,10 +112,122 @@ async def run(url: str, requests: int, levels: tuple[int, ...]) -> list[dict]:
         return [await measure(client, mode, run_id, requests, level) for mode in MODES for level in levels]
 
 
+def comparison_benchmark() -> int:
+    """Measure the service including durable writes. Keep timing out of replay records."""
+    import inspect
+    import math
+    import resource
+    from collections import defaultdict
+    from concurrent.futures import ThreadPoolExecutor
+    from contextlib import ExitStack
+    from functools import wraps
+    from unittest.mock import patch
+
+    from qfin_agent.comparison.demo import scenarios
+    from qfin_agent.comparison.service import ComparisonService
+    from qfin_agent.comparison.workflow import ComparisonWorkflow
+
+    timings = defaultdict(list)
+
+    def instrument(method):
+        @wraps(method)
+        def synchronous(*args, **kwargs):
+            start = time.perf_counter()
+            try:
+                return method(*args, **kwargs)
+            finally:
+                timings[method.__name__].append(time.perf_counter() - start)
+
+        @wraps(method)
+        async def asynchronous(*args, **kwargs):
+            start = time.perf_counter()
+            try:
+                return await method(*args, **kwargs)
+            finally:
+                timings[method.__name__].append(time.perf_counter() - start)
+
+        return asynchronous if inspect.iscoroutinefunction(method) else synchronous
+
+    def percentiles(samples):
+        values = sorted(samples)
+        return {f"p{p}": round(1000 * values[math.ceil(len(values) * p / 100) - 1], 3) for p in (50, 95)}
+
+    rows = []
+    with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
+        service = ComparisonService(Path(folder))
+        stack.callback(service.store.close)
+        for cls, names in [
+            (ComparisonService, ["prepare"]),
+            (
+                ComparisonWorkflow,
+                [
+                    "dispatch",
+                    "issuer",
+                    "compare",
+                    "supervise",
+                    "commentary",
+                    "challenge",
+                    "check",
+                    "correct",
+                    "compose",
+                ],
+            ),
+        ]:
+            for name in names:
+                stack.enter_context(patch.object(cls, name, instrument(getattr(cls, name))))
+
+        def one(req):
+            start = time.perf_counter()
+            record, timing = asyncio.run(service.compare(req))
+            return record.comparison_id, timing.usage, time.perf_counter() - start
+
+        for number, req in enumerate(scenarios(), 1):
+            for concurrency in (1, 2):
+                with ThreadPoolExecutor(max_workers=concurrency) as pool:
+                    key, usage, _ = pool.submit(one, req).result()
+                    timings.clear()
+                    samples = list(pool.map(one, [req] * 30))
+                if any(k != key or u != usage for k, u, _ in samples):
+                    raise ValueError("Non-deterministic comparison.")
+                row = {
+                    "scenario": number,
+                    "requests": len(samples),
+                    "concurrency": concurrency,
+                    "ms": percentiles([s for _, _, s in samples]),
+                    "node_ms": {k: percentiles(v) for k, v in sorted(timings.items())},
+                    "usage": usage.model_dump(),
+                    "cost": None,
+                    "cache_requests": 0,
+                    "cache_hits": 0,
+                }
+                rows.append(row)
+                print(number, concurrency, row["ms"], flush=True)
+    path = ROOT / "evals/v04/results/latency.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "setup": "Warm offline service with local SQLite and immutable files, including writes",
+                "cpus": os.cpu_count(),
+                "python": platform.python_version(),
+                "platform": platform.system(),
+                "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                "results": rows,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    return int(rows[0]["ms"]["p95"] > 2000)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--comparisons", action="store_true", help="Benchmark offline comparison scenarios separately")
     args = parser.parse_args()
+    if args.comparisons:
+        return comparison_benchmark()
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]

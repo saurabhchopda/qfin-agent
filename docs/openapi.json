@@ -257,6 +257,31 @@
         "title": "Bridge",
         "type": "object"
       },
+      "BridgeRow": {
+        "additionalProperties": false,
+        "properties": {
+          "contribution_bps": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Contribution Bps",
+            "type": "string"
+          },
+          "line": {
+            "title": "Line",
+            "type": "string"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "line",
+          "contribution_bps",
+          "node_id"
+        ],
+        "title": "BridgeRow",
+        "type": "object"
+      },
       "BridgeStep": {
         "properties": {
           "contribution_bps": {
@@ -286,6 +311,226 @@
           "contribution_bps"
         ],
         "title": "BridgeStep",
+        "type": "object"
+      },
+      "Cell": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "enum": [
+              "quarter",
+              "ttm",
+              "ttm_prior",
+              "change",
+              "yoy",
+              "endpoint",
+              "instant"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "cell_id": {
+            "title": "Cell Id",
+            "type": "string"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "gap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gap"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "metric_id": {
+            "title": "Metric Id",
+            "type": "string"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "gap"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "fraction",
+              "bps",
+              "times"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "cell_id",
+          "issuer_id",
+          "metric_id",
+          "basis",
+          "start",
+          "end",
+          "status",
+          "value",
+          "unit",
+          "node_id",
+          "gap"
+        ],
+        "title": "Cell",
+        "type": "object"
+      },
+      "Challenge": {
+        "additionalProperties": false,
+        "properties": {
+          "cell_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cell Ids",
+            "type": "array"
+          },
+          "finding": {
+            "title": "Finding",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocks",
+              "qualifies",
+              "informs"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "test": {
+            "enum": [
+              "endpoint_definition",
+              "same_quarter_breadth",
+              "drop_one_quarter",
+              "period_skew",
+              "extra_week",
+              "definition_mismatch",
+              "restated_input",
+              "non_operating_income",
+              "single_source_step",
+              "revenue_definition",
+              "unmapped_item",
+              "newer_release",
+              "denominator"
+            ],
+            "title": "Test",
+            "type": "string"
+          }
+        },
+        "required": [
+          "test",
+          "severity",
+          "finding",
+          "cell_ids"
+        ],
+        "title": "Challenge",
+        "type": "object"
+      },
+      "CheckResult": {
+        "additionalProperties": false,
+        "properties": {
+          "check": {
+            "enum": [
+              "eligible",
+              "lineage",
+              "roll_forward",
+              "identity",
+              "alignment",
+              "ranking",
+              "bridge",
+              "text_numbers",
+              "commentary"
+            ],
+            "title": "Check",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_run"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "subject_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Subject Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "check",
+          "status",
+          "detail",
+          "subject_ids"
+        ],
+        "title": "CheckResult",
         "type": "object"
       },
       "CitedPassage": {
@@ -411,6 +656,1006 @@
           "text"
         ],
         "title": "Commentary",
+        "type": "object"
+      },
+      "ComparisonClaim": {
+        "additionalProperties": false,
+        "properties": {
+          "cell_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cell Ids",
+            "type": "array"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "issuer_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Issuer Ids",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "value",
+              "ranking",
+              "driver",
+              "commentary",
+              "interpretation"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "passage_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Passage Ids",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "related",
+              "withdrawn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "kind",
+          "text",
+          "issuer_ids",
+          "cell_ids",
+          "passage_ids",
+          "status"
+        ],
+        "title": "ComparisonClaim",
+        "type": "object"
+      },
+      "ComparisonEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "assignment",
+              "tool",
+              "verification",
+              "objection",
+              "revision",
+              "retry",
+              "fallback",
+              "completion",
+              "selection",
+              "decision"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "claim_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim Id"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "issuer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Id"
+          },
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "system",
+              "supervisor",
+              "disclosure",
+              "challenger",
+              "reviewer"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          }
+        },
+        "required": [
+          "role",
+          "action",
+          "detail",
+          "node"
+        ],
+        "title": "ComparisonEvent",
+        "type": "object"
+      },
+      "ComparisonInput": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "commentary": {
+            "default": true,
+            "title": "Commentary",
+            "type": "boolean"
+          },
+          "concurrency": {
+            "default": 3,
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "deadline_s": {
+            "default": 60,
+            "exclusiveMinimum": 5.0,
+            "maximum": 180.0,
+            "title": "Deadline S",
+            "type": "number"
+          },
+          "feedback": {
+            "default": false,
+            "title": "Feedback",
+            "type": "boolean"
+          },
+          "issuers": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Issuers",
+            "type": "array"
+          },
+          "max_calls": {
+            "default": 16,
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_tools": {
+            "default": 48,
+            "maximum": 160.0,
+            "minimum": 8.0,
+            "title": "Max Tools",
+            "type": "integer"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Metrics",
+            "type": "array"
+          },
+          "mode": {
+            "default": "offline",
+            "enum": [
+              "offline",
+              "model"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Window"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "question",
+          "as_of"
+        ],
+        "title": "ComparisonInput",
+        "type": "object"
+      },
+      "ComparisonIntent": {
+        "additionalProperties": false,
+        "properties": {
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/Condition"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "goal": {
+            "enum": [
+              "rank_change",
+              "rank_level",
+              "describe",
+              "explain_difference"
+            ],
+            "title": "Goal",
+            "type": "string"
+          },
+          "issuers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Issuers",
+            "type": "array"
+          },
+          "message": {
+            "default": "",
+            "title": "Message",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "objective": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objective"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "order": {
+            "default": "max",
+            "enum": [
+              "max",
+              "min"
+            ],
+            "title": "Order",
+            "type": "string"
+          },
+          "parser": {
+            "default": "rules-1",
+            "title": "Parser",
+            "type": "string"
+          },
+          "reading": {
+            "title": "Reading",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "clarify",
+              "unsupported"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "theme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
+          },
+          "unsupported": {
+            "items": {
+              "$ref": "#/components/schemas/Unsupported"
+            },
+            "title": "Unsupported",
+            "type": "array"
+          },
+          "wants_explanation": {
+            "default": false,
+            "title": "Wants Explanation",
+            "type": "boolean"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          }
+        },
+        "required": [
+          "status",
+          "issuers",
+          "goal",
+          "metrics",
+          "reading"
+        ],
+        "title": "ComparisonIntent",
+        "type": "object"
+      },
+      "ComparisonRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "bridges": {
+            "items": {
+              "$ref": "#/components/schemas/CostBridge"
+            },
+            "title": "Bridges",
+            "type": "array"
+          },
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/Cell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "challenges": {
+            "items": {
+              "$ref": "#/components/schemas/Challenge"
+            },
+            "title": "Challenges",
+            "type": "array"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/CheckResult"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonClaim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "comparison_id": {
+            "pattern": "^cmp-[a-f0-9]{16}$",
+            "title": "Comparison Id",
+            "type": "string"
+          },
+          "conclusion": {
+            "$ref": "#/components/schemas/Conclusion"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "facts": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FactCard"
+            },
+            "title": "Facts",
+            "type": "object"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/IssuerFailure"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/ComparisonIntent"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "offline",
+              "scripted",
+              "live",
+              "fallback"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "nodes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Node"
+            },
+            "title": "Nodes",
+            "type": "object"
+          },
+          "orders_placed": {
+            "const": 0,
+            "default": 0,
+            "title": "Orders Placed",
+            "type": "integer"
+          },
+          "passages": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PassageCard"
+            },
+            "title": "Passages",
+            "type": "object"
+          },
+          "rankings": {
+            "items": {
+              "$ref": "#/components/schemas/Ranking"
+            },
+            "title": "Rankings",
+            "type": "array"
+          },
+          "request": {
+            "$ref": "#/components/schemas/ComparisonRequest"
+          },
+          "status": {
+            "enum": [
+              "answered",
+              "partial",
+              "clarify",
+              "abstain"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/ComparisonVersions"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/IssuerWindow"
+            },
+            "title": "Windows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "comparison_id",
+          "request",
+          "intent",
+          "status",
+          "conclusion",
+          "windows",
+          "cells",
+          "rankings",
+          "bridges",
+          "claims",
+          "challenges",
+          "checks",
+          "nodes",
+          "facts",
+          "passages",
+          "failures",
+          "limitations",
+          "events",
+          "mode",
+          "versions"
+        ],
+        "title": "ComparisonRecord",
+        "type": "object"
+      },
+      "ComparisonRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "commentary": {
+            "default": true,
+            "title": "Commentary",
+            "type": "boolean"
+          },
+          "concurrency": {
+            "default": 3,
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "deadline_s": {
+            "default": 60,
+            "exclusiveMinimum": 5.0,
+            "maximum": 180.0,
+            "title": "Deadline S",
+            "type": "number"
+          },
+          "feedback": {
+            "default": false,
+            "title": "Feedback",
+            "type": "boolean"
+          },
+          "issuers": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Issuers",
+            "type": "array"
+          },
+          "max_calls": {
+            "default": 16,
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Max Calls",
+            "type": "integer"
+          },
+          "max_tools": {
+            "default": 48,
+            "maximum": 160.0,
+            "minimum": 8.0,
+            "title": "Max Tools",
+            "type": "integer"
+          },
+          "metrics": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Metrics",
+            "type": "array"
+          },
+          "mode": {
+            "default": "offline",
+            "enum": [
+              "offline",
+              "model"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Window"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "question",
+          "as_of"
+        ],
+        "title": "ComparisonRequest",
+        "type": "object"
+      },
+      "ComparisonResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "record": {
+            "$ref": "#/components/schemas/ComparisonRecord"
+          },
+          "source": {
+            "enum": [
+              "fresh_run",
+              "stored_output"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/ComparisonSidecar"
+          }
+        },
+        "required": [
+          "source",
+          "record",
+          "timing"
+        ],
+        "title": "ComparisonResponse",
+        "type": "object"
+      },
+      "ComparisonSidecar": {
+        "additionalProperties": false,
+        "properties": {
+          "duration_ms": {
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "ingest_watermark": {
+            "title": "Ingest Watermark",
+            "type": "integer"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          }
+        },
+        "required": [
+          "trace_id",
+          "started_at",
+          "duration_ms",
+          "usage",
+          "ingest_watermark"
+        ],
+        "title": "ComparisonSidecar",
+        "type": "object"
+      },
+      "ComparisonSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "comparison_id": {
+            "title": "Comparison Id",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "issuers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Issuers",
+            "type": "array"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          }
+        },
+        "required": [
+          "question",
+          "as_of",
+          "status",
+          "headline",
+          "kind",
+          "comparison_id",
+          "issuers",
+          "strength",
+          "mode"
+        ],
+        "title": "ComparisonSummary",
+        "type": "object"
+      },
+      "ComparisonVersions": {
+        "additionalProperties": false,
+        "properties": {
+          "availability_rule": {
+            "title": "Availability Rule",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "concepts": {
+            "title": "Concepts",
+            "type": "string"
+          },
+          "concepts_sha256": {
+            "title": "Concepts Sha256",
+            "type": "string"
+          },
+          "data_sha256": {
+            "title": "Data Sha256",
+            "type": "string"
+          },
+          "extractor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extractor"
+          },
+          "graph": {
+            "title": "Graph",
+            "type": "string"
+          },
+          "language_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language Model"
+          },
+          "metrics": {
+            "title": "Metrics",
+            "type": "string"
+          },
+          "parser": {
+            "title": "Parser",
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "record_schema": {
+            "const": "comparison-1",
+            "default": "comparison-1",
+            "title": "Record Schema",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "graph",
+          "concepts",
+          "concepts_sha256",
+          "metrics",
+          "availability_rule",
+          "extractor",
+          "parser",
+          "data_sha256",
+          "prompt",
+          "language_model"
+        ],
+        "title": "ComparisonVersions",
+        "type": "object"
+      },
+      "Conclusion": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "leader",
+              "split",
+              "none_qualifies",
+              "tie",
+              "insufficient",
+              "descriptive"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "leader": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leader"
+          },
+          "strength": {
+            "anyOf": [
+              {
+                "enum": [
+                  "stable",
+                  "definition_dependent",
+                  "partial"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strength"
+          }
+        },
+        "required": [
+          "kind",
+          "headline",
+          "detail"
+        ],
+        "title": "Conclusion",
+        "type": "object"
+      },
+      "Condition": {
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "metric_id": {
+            "title": "Metric Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "metric_id",
+          "direction"
+        ],
+        "title": "Condition",
+        "type": "object"
+      },
+      "CostBridge": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "string"
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "over_time",
+              "between_companies"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "other_bps": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Other Bps",
+            "type": "string"
+          },
+          "other_node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Node Id"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/BridgeRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "total_bps": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Total Bps",
+            "type": "string"
+          },
+          "total_node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Node Id"
+          }
+        },
+        "required": [
+          "kind",
+          "subject",
+          "baseline",
+          "total_bps",
+          "rows",
+          "other_bps",
+          "complete"
+        ],
+        "title": "CostBridge",
         "type": "object"
       },
       "DocumentCard": {
@@ -630,6 +1875,131 @@
         "title": "Extraction",
         "type": "string"
       },
+      "FactCard": {
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "title": "Accession",
+            "type": "string"
+          },
+          "available_at": {
+            "format": "date-time",
+            "title": "Available At",
+            "type": "string"
+          },
+          "concept": {
+            "title": "Concept",
+            "type": "string"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "fact_id": {
+            "title": "Fact Id",
+            "type": "string"
+          },
+          "filed_on": {
+            "format": "date",
+            "title": "Filed On",
+            "type": "string"
+          },
+          "form": {
+            "title": "Form",
+            "type": "string"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "tag": {
+            "title": "Tag",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fact_id",
+          "issuer_id",
+          "concept",
+          "tag",
+          "unit",
+          "value",
+          "start",
+          "end",
+          "accession",
+          "form",
+          "filed_on",
+          "available_at",
+          "url"
+        ],
+        "title": "FactCard",
+        "type": "object"
+      },
+      "FinancialFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "default": "",
+            "title": "Accession",
+            "type": "string"
+          },
+          "cik": {
+            "title": "Cik",
+            "type": "integer"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "block",
+              "warn",
+              "info"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cik",
+          "code",
+          "severity",
+          "detail"
+        ],
+        "title": "FinancialFinding",
+        "type": "object"
+      },
       "Finding": {
         "additionalProperties": false,
         "properties": {
@@ -722,13 +2092,74 @@
         "title": "Finding",
         "type": "object"
       },
+      "Gap": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "NOT_REPORTED",
+              "NOT_IN_SOURCE",
+              "NO_COMMON_VINTAGE",
+              "BROKEN_SERIES",
+              "CONFLICT",
+              "REVENUE_DEFINITION",
+              "STALE",
+              "INCOMPARABLE_PERIODS",
+              "NOT_APPLICABLE",
+              "NOT_MEANINGFUL"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "concept": {
+            "title": "Concept",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          }
+        },
+        "required": [
+          "code",
+          "concept",
+          "period_end",
+          "detail"
+        ],
+        "title": "Gap",
+        "type": "object"
+      },
       "Health": {
         "additionalProperties": false,
         "properties": {
           "code": {
-            "default": "0.3.0",
+            "default": "0.4.0",
             "title": "Code",
             "type": "string"
+          },
+          "comparison_schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "comparison-1",
+            "title": "Comparison Schema"
           },
           "language_model": {
             "anyOf": [
@@ -1296,6 +2727,143 @@
         "title": "Issuer",
         "type": "object"
       },
+      "IssuerFailure": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "code",
+          "detail"
+        ],
+        "title": "IssuerFailure",
+        "type": "object"
+      },
+      "IssuerSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "cik": {
+            "title": "Cik",
+            "type": "integer"
+          },
+          "filing_count": {
+            "title": "Filing Count",
+            "type": "integer"
+          },
+          "fiscal_year_end": {
+            "title": "Fiscal Year End",
+            "type": "string"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "latest_filing": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Filing"
+          },
+          "latest_quarter": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Quarter"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "passage_count": {
+            "title": "Passage Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "cik",
+          "name",
+          "fiscal_year_end",
+          "latest_filing",
+          "latest_quarter",
+          "filing_count",
+          "passage_count"
+        ],
+        "title": "IssuerSummary",
+        "type": "object"
+      },
+      "IssuerWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "newer_quarter_excluded": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newer Quarter Excluded"
+          },
+          "quarter_ends": {
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Quarter Ends",
+            "type": "array"
+          },
+          "skew_days": {
+            "title": "Skew Days",
+            "type": "integer"
+          },
+          "weeks": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Weeks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "quarter_ends",
+          "weeks",
+          "skew_days"
+        ],
+        "title": "IssuerWindow",
+        "type": "object"
+      },
       "MarginComparison": {
         "properties": {
           "change_bps": {
@@ -1402,6 +2970,128 @@
         "title": "MarginComparison",
         "type": "object"
       },
+      "MetricCoverage": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/Cell"
+            },
+            "title": "Cells",
+            "type": "array"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FinancialFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "unmapped_tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Unmapped Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "as_of",
+          "cells",
+          "findings",
+          "unmapped_tags"
+        ],
+        "title": "MetricCoverage",
+        "type": "object"
+      },
+      "MetricSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "better": {
+            "enum": [
+              "higher",
+              "lower",
+              "neutral"
+            ],
+            "title": "Better",
+            "type": "string"
+          },
+          "caution": {
+            "title": "Caution",
+            "type": "string"
+          },
+          "formula": {
+            "title": "Formula",
+            "type": "string"
+          },
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "metric_id": {
+            "title": "Metric Id",
+            "type": "string"
+          },
+          "templates": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Templates",
+            "type": "array"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "fraction",
+              "bps",
+              "times"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "version": {
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "metric_id",
+          "label",
+          "formula",
+          "inputs",
+          "unit",
+          "better",
+          "caution",
+          "limitations"
+        ],
+        "title": "MetricSpec",
+        "type": "object"
+      },
       "Narrative": {
         "additionalProperties": false,
         "description": "Management's words, kept apart from the arithmetic.",
@@ -1428,6 +3118,95 @@
           "passages"
         ],
         "title": "Narrative",
+        "type": "object"
+      },
+      "Node": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "fact_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fact Id"
+          },
+          "inputs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Inputs",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "node_id": {
+            "title": "Node Id",
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "fact",
+              "sum",
+              "subtract",
+              "divide",
+              "average",
+              "growth",
+              "change_bps",
+              "scale"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "fraction",
+              "bps",
+              "times"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_id",
+          "op",
+          "label",
+          "value",
+          "unit",
+          "start",
+          "end",
+          "inputs"
+        ],
+        "title": "Node",
         "type": "object"
       },
       "Objection": {
@@ -1525,6 +3304,66 @@
           "locator"
         ],
         "title": "Operand",
+        "type": "object"
+      },
+      "PassageCard": {
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "title": "Accession",
+            "type": "string"
+          },
+          "available_at": {
+            "format": "date-time",
+            "title": "Available At",
+            "type": "string"
+          },
+          "form": {
+            "title": "Form",
+            "type": "string"
+          },
+          "headings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headings",
+            "type": "array"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "passage_id": {
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "period_end": {
+            "format": "date",
+            "title": "Period End",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1500,
+            "title": "Text",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "passage_id",
+          "issuer_id",
+          "accession",
+          "form",
+          "period_end",
+          "headings",
+          "text",
+          "available_at",
+          "url"
+        ],
+        "title": "PassageCard",
         "type": "object"
       },
       "PolicyConfig": {
@@ -1828,6 +3667,115 @@
         "title": "ProviderFailure",
         "type": "string"
       },
+      "RankRow": {
+        "additionalProperties": false,
+        "properties": {
+          "cell_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cell Id"
+          },
+          "issuer_id": {
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position"
+          },
+          "qualifies": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualifies"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "position",
+          "cell_id",
+          "qualifies",
+          "reason"
+        ],
+        "title": "RankRow",
+        "type": "object"
+      },
+      "Ranking": {
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "minLength": 1,
+            "title": "Definition",
+            "type": "string"
+          },
+          "leader": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leader"
+          },
+          "metric_id": {
+            "title": "Metric Id",
+            "type": "string"
+          },
+          "order": {
+            "enum": [
+              "max",
+              "min"
+            ],
+            "title": "Order",
+            "type": "string"
+          },
+          "primary": {
+            "title": "Primary",
+            "type": "boolean"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RankRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "definition",
+          "metric_id",
+          "order",
+          "rows",
+          "leader",
+          "primary"
+        ],
+        "title": "Ranking",
+        "type": "object"
+      },
       "Revision": {
         "additionalProperties": false,
         "properties": {
@@ -2128,6 +4076,46 @@
         "title": "RunResponse",
         "type": "object"
       },
+      "RunSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "as_of",
+          "status",
+          "headline",
+          "kind",
+          "run_id"
+        ],
+        "title": "RunSummary",
+        "type": "object"
+      },
       "RunTiming": {
         "additionalProperties": false,
         "description": "Not part of the record: differs between identical runs.",
@@ -2372,6 +4360,33 @@
         "title": "Task",
         "type": "object"
       },
+      "Unsupported": {
+        "additionalProperties": false,
+        "properties": {
+          "measurable": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Measurable",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "reason",
+          "measurable"
+        ],
+        "title": "Unsupported",
+        "type": "object"
+      },
       "Usage": {
         "additionalProperties": false,
         "properties": {
@@ -2557,13 +4572,40 @@
         ],
         "title": "VolatilityEstimate",
         "type": "object"
+      },
+      "Window": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "default": "two_ttm",
+            "enum": [
+              "two_ttm",
+              "ttm",
+              "latest_quarter",
+              "fiscal_year"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "quarters": {
+            "default": 8,
+            "enum": [
+              4,
+              8
+            ],
+            "title": "Quarters",
+            "type": "integer"
+          }
+        },
+        "title": "Window",
+        "type": "object"
       }
     }
   },
   "info": {
     "summary": "Research only. No endpoint can place an order.",
     "title": "QFin analyst API",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2623,6 +4665,391 @@
           }
         },
         "summary": "Health"
+      }
+    },
+    "/v1/comparisons": {
+      "get": {
+        "operationId": "comparisons_v1_comparisons_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComparisonSummary"
+                  },
+                  "title": "Response Comparisons V1 Comparisons Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Comparisons"
+      },
+      "post": {
+        "operationId": "compare_v1_comparisons_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparisonInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Compare"
+      }
+    },
+    "/v1/comparisons/{comparison_id}": {
+      "get": {
+        "operationId": "stored_comparison_v1_comparisons__comparison_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "comparison_id",
+            "required": true,
+            "schema": {
+              "title": "Comparison Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Stored Comparison"
+      }
+    },
+    "/v1/comparisons/{comparison_id}/report.html": {
+      "get": {
+        "operationId": "html_report_v1_comparisons__comparison_id__report_html_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "comparison_id",
+            "required": true,
+            "schema": {
+              "title": "Comparison Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Html Report"
+      }
+    },
+    "/v1/comparisons/{comparison_id}/report.md": {
+      "get": {
+        "operationId": "markdown_report_v1_comparisons__comparison_id__report_md_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "comparison_id",
+            "required": true,
+            "schema": {
+              "title": "Comparison Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Markdown Report"
       }
     },
     "/v1/investigations": {
@@ -2693,7 +5120,324 @@
         "summary": "Investigate"
       }
     },
+    "/v1/issuers": {
+      "get": {
+        "operationId": "companies_v1_issuers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/IssuerSummary"
+                  },
+                  "title": "Response Companies V1 Issuers Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Companies"
+      }
+    },
+    "/v1/issuers/{cik}/coverage": {
+      "get": {
+        "operationId": "metric_coverage_v1_issuers__cik__coverage_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cik",
+            "required": true,
+            "schema": {
+              "title": "Cik",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "as_of",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricCoverage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Metric Coverage"
+      }
+    },
+    "/v1/metrics": {
+      "get": {
+        "operationId": "metrics_v1_metrics_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MetricSpec"
+                  },
+                  "title": "Response Metrics V1 Metrics Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "Metrics"
+      }
+    },
     "/v1/runs": {
+      "get": {
+        "operationId": "list_runs_v1_runs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunSummary"
+                  },
+                  "title": "Response List Runs V1 Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "List Runs"
+      },
       "post": {
         "operationId": "ask_v1_runs_post",
         "requestBody": {
