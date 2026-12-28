@@ -138,6 +138,7 @@ def rankings_for(intent: ComparisonIntent, cells: list[Cell]) -> list[Ranking]:
 
 def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell], partial: bool) -> Conclusion:
     strength: Literal["stable", "partial"] = "partial" if partial else "stable"
+    scope = " among comparable companies only" if partial else ""
     if not rankings:
         return Conclusion(
             kind="descriptive",
@@ -167,7 +168,7 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
             kind="leader",
             strength=strength,
             leader=rankings[0].leader,
-            headline=f"{rankings[0].leader} leads on every ranked measure.",
+            headline=f"{rankings[0].leader} leads on every ranked measure{scope}.",
             detail=detail,
         )
     ranking = rankings[0]
@@ -200,10 +201,15 @@ def conclude(intent: ComparisonIntent, rankings: list[Ranking], cells: list[Cell
                 values.append(
                     row.issuer_id + " " + display(cell.value, cell.unit, signed=cell.basis in {"change", "yoy"})
                 )
+    best = by_id[winners[0].cell_id or ""]
+    name = display_name(winners[0].issuer_id)
+    headline = f"{name} leads{scope}."
+    if best.basis in {"change", "yoy"} and ranking.order == "max" and best.value is not None and best.value <= 0:
+        headline = f"No qualifying company gained in the available data. {name} has the highest signed change{scope}."
     return Conclusion(
         kind="leader",
         strength=strength,
         leader=ranking.leader,
-        headline=f"{display_name(winners[0].issuer_id)} leads. " + " versus ".join(values) + ". " + ranking.definition,
+        headline=headline + " " + " versus ".join(values) + ". " + ranking.definition,
         detail="",
     )

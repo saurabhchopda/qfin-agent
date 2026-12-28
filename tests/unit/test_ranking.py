@@ -52,3 +52,39 @@ def test_thresholds_are_applied_before_display():
     assert rank(values, "operating_margin", [], "max").leader is None
     assert display(Decimal("0.15345"), "fraction") == "15.35%"
     assert display(Decimal("-4.05"), "bps", signed=True) == "-4.1 bps"
+
+
+def test_decline_is_not_reported_as_a_gain():
+    from qfin_agent.comparison.contracts import ComparisonIntent
+    from qfin_agent.comparison.ranking import conclude, rankings_for
+
+    cells = [cell("A", "-12"), cell("B", "-21")]
+    intent = ComparisonIntent(
+        status="ok",
+        issuers=["A", "B"],
+        goal="rank_change",
+        objective="operating_margin",
+        metrics=["operating_margin"],
+        reading="Largest margin gain",
+    )
+    result = conclude(intent, rankings_for(intent, cells), cells, False)
+    assert result.leader == "A"
+    assert "No qualifying company gained" in result.headline
+
+
+def test_partial_headline_limits_the_lead_to_comparable_companies():
+    from qfin_agent.comparison.contracts import ComparisonIntent
+    from qfin_agent.comparison.ranking import conclude, rankings_for
+
+    cells = [cell("A", "12"), cell("B", "21")]
+    intent = ComparisonIntent(
+        status="ok",
+        issuers=["A", "B", "C"],
+        goal="rank_change",
+        objective="operating_margin",
+        metrics=["operating_margin"],
+        reading="Largest gain",
+    )
+    result = conclude(intent, rankings_for(intent, cells), cells, True)
+    assert result.leader == "B"
+    assert "among comparable companies only" in result.headline
