@@ -158,3 +158,20 @@ def test_untrusted_passage_is_inert(workspace):
     page.locator("blockquote").wait_for()
     assert text in page.locator("blockquote").inner_text()
     assert not page.locator("blockquote img, blockquote a[href]").count()
+
+
+def test_extra_week_growth_has_its_own_visible_trace(workspace):
+    from qfin_agent.comparison.report import to_markdown
+
+    record = ask(workspace, "Compare revenue growth for Apple and Microsoft", "2024-02-15")
+    change = next(c for c in record.cells if c.issuer_id == "AAPL" and c.basis == "change")
+    key = next(f.split(":")[1] for f in change.flags if f.startswith("per_week_growth:"))
+    adjusted = display(record.nodes[key].value, "fraction", signed=True)
+    markdown = to_markdown(record)
+    assert "Growth per week" in markdown
+    assert adjusted in markdown
+    control = workspace.locator("#result button.weekly").first
+    assert control.inner_text() == adjusted
+    control.click()
+    assert "per week" in workspace.locator("dialog.trace").inner_text().lower()
+    assert workspace.locator("dialog.trace a.source").count() >= 2

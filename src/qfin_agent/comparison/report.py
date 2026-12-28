@@ -98,6 +98,11 @@ def to_markdown(record: ComparisonRecord) -> str:
                 else "—"
             )
             lines.append(f"| {c.issuer_id} | {label} | {c.end} | {c.basis.replace('_', ' ')} | {value} |")
+            for flag in c.flags:
+                if flag.startswith("per_week_growth:"):
+                    weekly = record.nodes[flag.split(":", 1)[1]]
+                    value = display(weekly.value, weekly.unit, signed=True)
+                    lines.append(f"| {c.issuer_id} | {label} | {c.end} | Growth per week ({c.basis}) | {value} |")
     labels = {"cost_of_revenue": "Gross margin effect", "selling_general_administrative": "SG&A effect"}
     for b in record.bridges:
         baseline = "the previous four quarters" if b.kind == "over_time" else b.baseline

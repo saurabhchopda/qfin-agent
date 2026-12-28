@@ -70,7 +70,7 @@ export function valueButton(cell, trace) {
   }
   const signed = ['change','endpoint','yoy'].includes(cell.basis);
   const field = button(format(cell.value, cell.unit, signed), () => trace(cell), 'value');
-  field.title = [cell.issuer_id, label(cell.metric_id), cell.end, ...cell.flags.map(label)].join(' · ');
+  field.title = [cell.issuer_id, label(cell.metric_id), cell.end, ...cell.flags.filter(f => !f.startsWith('per_week_growth:')).map(label)].join(' · ');
   return field;
 }
 
@@ -84,7 +84,18 @@ export function metricTable(record, trace) {
       const take = basis => cells.filter(c => c.basis === basis).at(-1);
       const headline = quarter ? take('quarter') : take('ttm') || take('instant');
       const columns = quarter ? [headline, take('yoy')] : [take('ttm_prior'), headline, take('change')];
-      rows.push([w.issuer_id, label(key), ...columns.map(c => valueButton(c, trace)), w.quarter_ends.at(-1)]);
+      const fields = columns.map(c => valueButton(c, trace));
+      const change = columns.at(-1);
+      const weekly = change?.flags.find(f => f.startsWith('per_week_growth:'));
+      if (weekly) {
+        const node = record.nodes[weekly.split(':')[1]];
+        const cell = el('div');
+        cell.append(fields.pop(), el('small','note','Growth per week'),
+          button(format(node.value, node.unit, true), () => trace({...node, metric_id:node.label,
+            issuer_id:w.issuer_id}), 'value weekly'));
+        fields.push(cell);
+      }
+      rows.push([w.issuer_id, label(key), ...fields, w.quarter_ends.at(-1)]);
     }
   }
   const periods = quarter ? ['Latest quarter', 'Year over year'] : ['Prior 4Q', 'Latest 4Q', 'Change'];

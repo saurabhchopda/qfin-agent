@@ -31,7 +31,7 @@ export function createTrace(root, record, formulas) {
       const node = record.nodes[cell.node_id];
       dialog.append(el('strong','figure',format(node.value,node.unit)), el('h3','','Formula'),
         el('p','',formulas[cell.metric_id] || node.label));
-      if (cell.flags?.length) dialog.append(el('p','note',cell.flags.map(label).join(' · ')));
+      if (cell.flags?.length) dialog.append(el('p','note',cell.flags.map(f => f.startsWith('per_week_growth:') ? 'Growth per week' : label(f)).join(' · ')));
       dialog.append(el('h3','','Calculation steps'));
       const seen = new Set();
       const step = (key, parent) => {
@@ -52,6 +52,9 @@ export function createTrace(root, record, formulas) {
         parent.append(group);
       };
       step(cell.node_id, dialog);
+      for (const flag of cell.flags || []) {
+        if (flag.startsWith('per_week_growth:')) step(flag.split(':')[1], dialog);
+      }
     }
     dialog.showModal();
     dialog.scrollTop = 0;
