@@ -58,6 +58,26 @@ _ELLIPSIS = re.compile(
     rf"\b(?:{_RISING}|{_FALLING}|changed)(?: (?:the|it|its))* {_ADVERB}\b|\b{_ADVERB} (?:{_RISING}|{_FALLING})\b"
     rf"|\b(?:{_HIGH}|{_LOW}) {_NOUN}\b|\b(?:by|on) {_NOUN}\b"
 )
+_SIZED_NOUN = re.compile(
+    rf"\b(?:{_HIGH}|{_LOW}) {_NOUN}\b|"
+    rf"\b(?:whose|is|was) {_NOUN} (?:(?:is|was|at|or|and|,) ?)*(?:the )?(?:{_HIGH}|{_LOW})\b"
+)
+# The change only selects companies or dates here, or explains something.
+_ASIDE = re.compile(
+    rf"\b(?:with|during|after|since|given|following|period of) (?:(?:the|a|consolidated|{_HIGH}|{_LOW}) )*"
+    rf"(?:µ|{_RISING}|{_FALLING})\b"
+)
+_EXPLANATION = re.compile(
+    r"\bmost of (?:the|its|their)\b|\bbest explanation\b|\bmost explains?\b|"
+    r"^\W*what (?:drove|explains?|explained)\b(?!.*\b(?:who|which|whose)\b)"
+)
+_COMPANY_SIZE = re.compile(
+    r"\b(?:larg|bigg|small)(?:er|est) compan(?:y|ies)\b|\bcompany (?:is|was) (?:the )?(?:larg|bigg|small)(?:er|est)\b"
+)
+# "Compare revenue growth. Which improved the most?" asks how growth changed.
+_THEN_CHANGED = re.compile(
+    r"\b(?:which|who|whose)(?: \w+)? (?:improved|increased|rose|gained|changed|declined|fell|dropped)\b(?!.*µ)"
+)
 _OTHER_SUBJECT = re.compile(rf"\b(?:{_HIGH}|{_LOW}) (?:drivers?|reasons?|counter ?evidence|evidence|challenges?)\b")
 _EARLIER = re.compile(
     r"\b(?:year over year|yoy|(?:versus|vs|against|compared (?:with|to)|than(?: in| over)?) (?:(?:the|its|their) )?"
@@ -195,10 +215,10 @@ def _changes(text: str, *, ranked: bool, sized: bool, adjective: bool) -> bool |
             return separate
         # "Both grew revenue. Which is larger?" could mean either one.
         led = re.search(rf"\b(?:leads?|led|rank\w*) (?:in|on|by) (?:{_RISING}|{_FALLING})\b", text)
-        if not nouns and (adjective or (ranked and not sized and not led)):
+        if not nouns and not _SIZED_NOUN.search(text) and (adjective or (ranked and not sized and not led)):
             return separate
         return True
-    found = _ELLIPSIS.search(text)
+    found = _ELLIPSIS.search(text) or _SIZED_NOUN.search(text)
     if not found:
         return separate
     others = text[: found.start()] + " " + text[found.end() :]
@@ -214,12 +234,22 @@ def _order(text: str, objective: str, earlier: str = "") -> _Reading | str:
     for pattern, place in _PLACES:
         text = pattern.sub(place, text)
     if re.search(
-        r"\b(?:each|most of|how many|which of)\b[^,]*\b(?:quarters?|years?|months?|periods?)\b"
+        r"\b(?:each(?! company (?:by|on)\b)|most of|how many)\b[^,]*\b(?:quarters?|years?|months?|periods?)\b"
+        r"|\bwhich of(?: (?:the|these|those|last|latest|past|previous|prior|preceding|trailing|fiscal|comparable|"
+        r"4|8|12|four|eight|twelve))* (?:quarters?|years?|months?|periods?)\b"
         r"|\bhow many times (?:did|has|was)\b",
         text,
     ):
         return "Rankings compare one period for each company. Ask for the highest or the lowest in that period."
-    if _OTHER_SUBJECT.search(text) or re.search(r"\bwhich cost\b", text):
+    about = text + " " + earlier
+    moving = bool(_MOVE.search(about))
+    if moving and (_COMPANY_SIZE.search(text) or (_ASIDE.search(text) and _SIZE.search(text))):
+        return "The question asks about a level and a change. Ask for one of them."
+    if re.search(r"\bgrowth\b", about) and _THEN_CHANGED.search(text):
+        return "Ask for the change in a measure, not for a change in its growth."
+    subject = _OTHER_SUBJECT.search(text)
+    text = _OTHER_SUBJECT.sub(" ", text)
+    if _EXPLANATION.search(text) or (subject and not _SIZE.search(text)) or re.search(r"\bwhich cost\b", text):
         return "Rankings compare companies. Ask which company is highest or lowest, or ask for an explanation."
     ranked = bool(_RANK.search(text))
     sweep = _SWEEP.search(text)
@@ -252,15 +282,15 @@ def _order(text: str, objective: str, earlier: str = "") -> _Reading | str:
         plain = {m[0] for m in moves} == {"growth"} and not _EXPLAIN.search(earlier)
         if not plain or _changes(earlier, ranked=False, sized=False, adjective=False) is not True:
             return "The question asks about a level and a change. Ask for one of them."
-    moving = " ".join(m[0] for m in moves)
-    up, down = bool(_UP.search(moving)), bool(_DOWN.search(moving))
+    said = " ".join(m[0] for m in moves)
+    up, down = bool(_UP.search(said)), bool(_DOWN.search(said))
     if up and down:
         return "Specify whether to rank increases or decreases."
     if down:
         # The largest decline is the smallest signed change. A rise cannot win a decline screen.
         small = low and "worst" not in words
         return "rank_change", "max" if small else "min", Condition(metric_id=objective, direction="down")
-    if _RISE.search(moving) and (low or "improv" in moving):
+    if _RISE.search(said) and (low or "improv" in said):
         return "rank_change", order, Condition(metric_id=objective, direction="up")
     if up:
         return "rank_change", order, None
@@ -271,7 +301,10 @@ def _order(text: str, objective: str, earlier: str = "") -> _Reading | str:
     if sizes and re.search(r"\btrends?\b", text):
         return "A trend can be up or down. Ask for the highest level, the largest increase or the largest decrease."
     comparative = re.search(r"\b(?:higher|lower|larger|smaller|bigger|greater|better|weaker|stronger)\b", text)
-    if past and (comparative or re.search(r"\b(?:previous|prior|preceding) period\b", past.string)):
+    # "The latest four quarters against the prior four" only describes the window.
+    before = r"\b(?:previous|prior|preceding) (?:period|(?:4|8|four|eight) (?:comparable )?quarters)\b"
+    window = past and re.search(r"\b(?:latest|last|past|trailing) (?:4|8|four|eight|twelve|12)\b", past.string)
+    if past and (comparative or (not window and re.search(before, past.string))):
         return "Comparing with an earlier period is a change. Ask for the largest increase or the largest decrease."
     return "rank_level", order, None
 

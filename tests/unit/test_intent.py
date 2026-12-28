@@ -559,3 +559,62 @@ def test_a_measure_beside_a_change_is_ambiguous(question):
 def test_plain_growth_and_level_questions_are_answered(question, goal, metric):
     intent = parse(question)
     assert (intent.status, intent.goal, intent.objective) == ("ok", goal, metric)
+
+
+@pytest.mark.parametrize(
+    ("question", "goal", "kind"),
+    [
+        ("Rank each company by revenue over the last four quarters: Apple, Meta and Costco", "rank_level", "ttm"),
+        ("Which of Microsoft and Meta had the highest revenue over the last four quarters?", "rank_level", "ttm"),
+        (
+            "Which of Costco and Walmart had the higher gross margin in the latest fiscal year?",
+            "rank_level",
+            "fiscal_year",
+        ),
+        (
+            "Which of these had the highest net margin in the latest quarter: Apple or Meta?",
+            "rank_level",
+            "latest_quarter",
+        ),
+        (
+            "Which of Alphabet or Meta improved net margin the most over the last eight quarters?",
+            "rank_change",
+            "two_ttm",
+        ),
+        ("Compare revenue for Microsoft and Meta. Whose growth is highest?", "rank_change", "two_ttm"),
+        ("How much did revenue grow at Microsoft and Meta, and who had the larger increase?", "rank_change", "two_ttm"),
+        ("How much has capex risen at Apple and Meta, and whose increase was largest?", "rank_change", "two_ttm"),
+        ("Who has the highest net margin, and what is the biggest reason, Apple or Meta?", "rank_level", "two_ttm"),
+    ],
+)
+def test_common_ranking_questions_are_answered(question, goal, kind):
+    intent = parse(question)
+    assert (intent.status, intent.goal, intent.window.kind) == ("ok", goal, kind)
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        # Most of the growth is a share of it.
+        "What drove most of the revenue growth at Microsoft and Meta?",
+        "What explains most of the decline in operating margin at Microsoft and Meta?",
+        # The size of a company is not the size of a change.
+        "Which company is bigger, and what is its revenue growth, Microsoft or Meta?",
+        "Compare revenue growth for Microsoft and Meta. Which company is larger?",
+        "Does the larger company have faster revenue growth, Microsoft or Meta?",
+        # A change in growth, asked in two steps.
+        "Compare revenue growth for Alphabet and Meta. Which improved the most?",
+        "Compare revenue growth at Alphabet and Meta: which improved the most?",
+        # An explanation is not a ranking.
+        "What drove revenue higher at Microsoft and Meta?",
+        "What is the best explanation for the operating margin decline at Microsoft and Meta?",
+        "What most explains the increase in capex at Alphabet and Meta?",
+        # An earlier period, or a change that only selects companies or dates.
+        "Who had the highest revenue versus the preceding four quarters, Microsoft or Meta?",
+        "With revenue up at Microsoft and Meta, who has the most?",
+        "Which company with growing revenue has the most, Microsoft or Meta?",
+        "Over the period of revenue growth, who was largest, Microsoft or Meta?",
+    ],
+)
+def test_size_of_something_else_needs_clarification(question):
+    assert parse(question).status == "clarify"
