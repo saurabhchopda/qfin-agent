@@ -1,5 +1,5 @@
 {
-  "code_revision": "93f03f89b9947457d3a943d1966c6afd1cd1469a",
+  "code_revision": "1840f61d2a1c059c0a193fe57f96e73aaf274fa9",
   "sha256": {
     "evals/v04/PROTOCOL.md": "f9b72b1cb924da77968ee695337cd9de835d3dac4d4181465eceeb8ae5ac5150",
     "evals/v04/heldout/questions.jsonl": "a547e30a2e6fc99dfb68a35d988ee1bca465a005a7e06a0a281a2724b5d9604a",
@@ -65,7 +65,7 @@
     "src/qfin_agent/comparison/engine.py": "a03c207a81bdfe4299739d5aeec8a15c43aa1aea3e843faf0a6a432cd3bb04e9",
     "src/qfin_agent/comparison/entities.py": "a968b8a404dde09fdf3c26be4c1ce7c6019a50802732acd83e349aa43f79382f",
     "src/qfin_agent/comparison/intent.py": "a5d13d46fc46fc13e003a9a33d8a1d36deaa410c97a2dab94131889a43363210",
-    "src/qfin_agent/comparison/ranking.py": "70e65e3b7e977e5609b3e378dd8eb24eda1d10c5389cdafc6281a0f706b439c3",
+    "src/qfin_agent/comparison/ranking.py": "13b47a9c9ed109290ac04e0ee6b673231a4fc9b07119b761d3dc6fb19baa7b22",
     "src/qfin_agent/comparison/records.py": "651e353cafdfa7e93b63858a5374fba9371a1c1fd6a0b9493cf34aa2d80773f5",
     "src/qfin_agent/comparison/report.py": "fb317b119eafbcc6825e9e16cbe4a34531145f53da9535288f4af170bfdaecc1",
     "src/qfin_agent/comparison/service.py": "b05ab5ebc5148c01b896f4cf17abb368a081e3aeebad9da9303df38c46bb55a6",
