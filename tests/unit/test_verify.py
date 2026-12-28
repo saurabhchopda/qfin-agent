@@ -543,14 +543,16 @@ def test_invalid_published_numbers(field: str, text: str) -> None:
 
 def test_calendar_dates_and_period_skew_are_not_financial_values() -> None:
     d, p, s = _case()
-    d = replace(d, conclusion=d.conclusion.model_copy(update={"detail": f"Results as of {CUTOFF.isoformat()}."}))
+    dated = f"Results as of {CUTOFF.isoformat()}."
+    d = replace(d, conclusion=d.conclusion.model_copy(update={"detail": dated}))
+    d.challenges.append(Challenge(test="newer_release", severity="qualifies", finding=dated, cell_ids=[]))
     d.challenges.append(
         Challenge(
             test="period_skew", severity="informs", finding="Both periods end on 2024-12-31, 0 days apart.", cell_ids=[]
         )
     )
     assert not _failures(d, p, s)
-    d.challenges[0] = d.challenges[0].model_copy(update={"finding": "Periods end 999 days apart."})
+    d.challenges[1] = d.challenges[1].model_copy(update={"finding": "Periods end 999 days apart."})
     assert ("text_numbers", "headline") in _failures(d, p, s)
 
 
@@ -653,5 +655,7 @@ def test_wording_must_match_the_verified_result() -> None:
     assert _failures(lower, p, s) == {("text_numbers", "headline")}
     certain = replace(d, conclusion=d.conclusion.model_copy(update={"strength": "partial"}))
     assert _failures(certain, p, s) == {("text_numbers", "headline")}
+    remark = replace(d, conclusion=d.conclusion.model_copy(update={"detail": "B has the better margin."}))
+    assert _failures(remark, p, s) == {("text_numbers", "headline")}
     d.rankings[0] = d.rankings[0].model_copy(update={"definition": DEFINITION.replace("latest", "prior")})
     assert _failures(d, p, s) == {("text_numbers", "ranking")}

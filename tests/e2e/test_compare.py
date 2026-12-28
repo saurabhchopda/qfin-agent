@@ -349,6 +349,45 @@ def test_a_single_quarter_does_not_make_a_trailing_comparison(service, question,
     assert (record.status, record.conclusion.kind) == ("partial", "insufficient")
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Who has the lowest operating margin, Costco or Walmart?",
+        "Compare revenue for Costco and Walmart",
+        "Explain the difference in operating margin between Costco and Walmart",
+    ],
+)
+def test_a_company_without_a_ticker_can_be_compared(tmp_path, monkeypatch, question):
+    """EDGAR ingestion names it by its SEC number, whose digits are not a figure."""
+    service = ComparisonService(tmp_path)
+    original = service.store.entities
+
+    def untitled(*args):
+        return [
+            e.model_copy(update={"issuer_id": f"CIK{e.cik:010}", "tickers": [], "aliases": ["Costco"]})
+            if e.issuer_id == "COST"
+            else e
+            for e in original(*args)
+        ]
+
+    monkeypatch.setattr(service.store, "entities", untitled)
+    record, _ = asyncio.run(service.compare(ComparisonRequest(question=question, as_of="2026-12-27T23:59:00Z")))
+    assert record.status == "answered"
+    assert "CIK0000909832" in record.intent.issuers
+    service.store.close()
+
+
+def test_a_failed_condition_is_decided_before_a_missing_one(service):
+    q = "Who improved net margin the most while increasing capex over the {}, Walmart, Alphabet or Nvidia?"
+    outcomes = []
+    for period in ["last eight quarters", "latest fiscal year"]:
+        ask = ComparisonRequest(question=q.format(period), as_of="2020-10-18T23:59:00Z")
+        record, _ = asyncio.run(service.compare(ask))
+        assert not [c for c in record.checks if c.status == "fail"]
+        outcomes.append((record.conclusion.kind, record.conclusion.leader))
+    assert outcomes == [("none_qualifies", None), ("leader", "WMT")]
+
+
 def test_weekly_amount_cannot_replace_a_trailing_amount(service, monkeypatch):
     original = workflow.challenge
 

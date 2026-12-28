@@ -690,6 +690,7 @@ def _order(ranking: Ranking, plan: ComparisonPlan, cells: list[Cell]) -> str:
                     break
                 if guard.value == 0 or (guard.value > 0) != (condition.direction == "up"):
                     qualifies = False
+                    break
             if qualifies:
                 values[issuer] = cell.value
             comparable += int(qualifies is not None)
@@ -858,6 +859,9 @@ def _numbers(
         ):
             return False
     # A digit left over is a figure in a form that was not recognised, such as USD5m.
+    # A company without a ticker is named by its SEC number.
+    for issuer in plan.intent.issuers:
+        text = text.replace(issuer, " ")
     return not re.search(r"\d", _NUMBER.sub(" ", text))
 
 
@@ -886,7 +890,11 @@ def _wording(draft: Draft, plan: ComparisonPlan) -> str | None:
         expected.headline,
         expected.strength == "partial",
     )
-    return None if same else "headline"
+    notes = {c.finding for c in draft.challenges} | {"The ranking depends on the definition.", expected.detail}
+    detail = found.detail
+    for note in sorted(notes, key=len, reverse=True):
+        detail = detail.replace(note, "")
+    return None if same and not detail.strip() else "headline"
 
 
 _SEGMENTS = json.loads((ROOT / "segment_terms.json").read_text("utf-8"))
