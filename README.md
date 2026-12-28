@@ -93,7 +93,7 @@ the added complexity.
   no false alarms on 40 clean numeric drafts. There were 10 repairs, 50 withdrawals and 1 harmful revision.
   Removing a bad quarter also lost a sensitivity check. Feedback is off by default.
 - [Latency](evals/v04/results/latency.json) for the flagship service call at concurrency one
-  reached a 95th percentile of 379 ms over 30 warm runs on the test machine. This excludes
+  reached a 95th percentile of 373 ms over 30 warm runs on the test machine. This excludes
   interpreter startup. [Retrieval experiments](evals/v04/retrieval/README.md) found losses from
   glossary expansion and query splitting. Dense retrieval and reranking were not run for the
   comparison study because offline scores were unavailable.
