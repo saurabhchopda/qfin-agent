@@ -21,3 +21,12 @@ with [one local addition](heldout/adobe.local.json). The same frozen code, quest
 keys, scoring and systems ran on the new input. No further labels were collected or changed.
 The original [first results](results/heldout/summary.json) remain the held-out estimate.
 The [adapted results](results/adapted/summary.json) measure sensitivity to that change.
+
+## Attempt 3 · development only
+
+Input commit baf094965842cec9e59488dd5ce530126c12e93b. Rerun the same offline systems on the same adapted workspace
+after the separate checker identified two misleading first-run headlines. Limit partial
+rankings to comparable issuers and state when no eligible company gained. No change
+to arithmetic, keys or scoring. The [post-review results](results/headlines/summary.json)
+are separate. The active seals in this directory identify the original run. Check out
+the registered input commit for each subsequent attempt to use its exact seals.
