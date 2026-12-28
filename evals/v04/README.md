@@ -1,8 +1,48 @@
-# Comparative evaluation fixtures
+# Comparative evaluation
 
-[Protocol](PROTOCOL.md) records the hypotheses and decision rules. These are development
-fixtures and preregistered prompts. No systems have been scored here. The benefit of several
-agents over one is unmeasured. Commentary remains experimental.
+The [protocol](PROTOCOL.md) was committed before scoring. The [development summary](results/summary.json)
+and [case records](results/cases.jsonl) use fixed labels and deterministic scoring. The CLI
+replays S1, S2, S4 and S5 and [fault injection](results/faults.json) with
+`uv run qfin-agent evaluate-comparisons --check`. Run the separate
+[retrieval check](retrieval/README.md) with `uv run python -m qfin_agent.evals.retrieval_v04 --check`.
+[Timings](results/latency.json) are machine-specific. Live system S3 and paid model variants
+were not run. No live tool-selection accuracy or multi-agent benefit can be inferred.
+
+## What changed on new issuers
+
+The [run log](RUNS.md) identifies every attempt. The [code seal](heldout/code.json) came
+before source acquisition. The [input seal](heldout/manifest.json) came after acquisition
+and independent key preparation, before system scoring. The guard requires the registered
+revision, a clean tree and the exact archived workspace. Full SEC HTML and the SQLite
+database stay outside this repository. A fresh download cannot reproduce their byte hashes.
+The numeric and commentary cohorts are now development data.
+
+| System | First supported | Wilson 95% | After local extension |
+|---|---:|---:|---:|
+| S1 investigation | 0/60 | 0.0–6.0% | 0/60 |
+| S2 deterministic | 14/60 | 14.4–35.4% | 14/60 |
+| S3 single model | Unrun | — | Unrun |
+| S4 verified | 33/60 | 42.5–66.9% | 34/60 |
+| S5 with feedback | 33/60 | 42.5–66.9% | 34/60 |
+
+See the [first summary](results/heldout/summary.json), [case errors](results/heldout/cases.jsonl),
+[local extension](results/adapted/summary.json) and [headline replay](results/headlines/summary.json).
+Only the first run estimates performance on unseen issuers. At displayed precision the default
+system matched all 514 returned keyed cells of 632 expected. It matched 34 of 35 returned
+keyed bridge figures out of 46 expected. In H1-045 an unmapped Adobe R&D line was absorbed
+in the residual. After checking the printed income statement, the separate development
+workspace added [one tag](heldout/adobe.local.json) and replayed Adobe from raw data.
+The resulting 36 returned bridge figures all matched. One of nine new issuers needed
+this local change. H1-048 reports the reverse company order from its worksheet. The signed
+differences reverse accordingly and remain scored as a miss. Fiscal-year alignment,
+unrecognized questions and strict positive-change screens also cost supported cases.
+The post-review wording change did not change the scored cases.
+
+The [commentary results](results/heldout/commentary_summary.json) show complete evidence
+in five passages for 31, 43, 50 and 42 of 64 questions under R0 through R3 respectively.
+Only one numeric claim reconciled. Two claims were directional, 30 were withdrawn and
+31 had no claim. Read the [separate model check](results/review/README.md) for blind
+reading methods, headline errors and the 27-claim shortfall. Commentary is experimental.
 
 ## Files and conventions
 
@@ -29,11 +69,10 @@ agents over one is unmeasured. Commentary remains experimental.
   arise at Decimal precision 40. The `diagnostics` list keeps a raw turnover calculation
   separate from a required materiality gap. [Vintage examples](dev/vintages.json) include
   selected long and short accessions, end-of-day UTC cutoffs and rejected alternatives.
-* [H-1](heldout/questions.jsonl) contains prompts only. Its presence does not constitute
-  either freeze. See the protocol before acquiring any data.
+* [H-1](heldout/questions.jsonl) has [worksheet labels](heldout/labels.jsonl) and [filing identifiers](heldout/sources.json).
 
-The implementing model selected SEC coordinates and wrote the arithmetic. No independent
-filing check has been performed. The [development source list](dev/sources.json) identifies
+The implementing model selected development SEC coordinates and wrote the arithmetic.
+Development keys have no independent filing check. The [development source list](dev/sources.json) identifies
 the saved SEC responses by URL, retrieval instant and SHA-256 of the decompressed bytes.
 Submissions identify the filing times. Companyfacts contributes the numerical operands.
 For trailing windows use the reported quarters where available, since rounding in the

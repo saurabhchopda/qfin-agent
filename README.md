@@ -1,140 +1,137 @@
-# QFin Agent 0.3.0
+# QFin Agent 0.4.0
 
-**Apple's quarterly operating income fell. Did its operating margin also decline?**
+**Which company improved operating margin the most while increasing capital expenditure?**
 
-No. Net sales fell faster than operating income. Quarterly operating margin rose **29.98 basis
-points** year over year, while the nine-month margin fell **135.48 basis points**. The statements
-explain the arithmetic. The filing also contradicts the suggestion that R&D spending fell.
+For Microsoft, Alphabet and Meta, the answer depends on how you measure improvement.
+Compare the latest four reported quarters with the preceding four and Alphabet leads
+(GOOGL +113.3 bps, MSFT +83.8 bps). Compare the first and last quarters alone and
+Microsoft leads. Removing either the second or third matching quarter pair also changes
+the winner. Meta's operating margin fell, so it misses the screen.
+
+[Read the generated report](docs/comparison-example.md) for the period ends, bridge,
+challenges and SEC accessions. The snapshot is a historical example. The ranking makes
+no claim about investment returns.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/apple-dark.png">
-  <img src="docs/images/apple-light.png" alt="Offline investigation with two period comparisons, the accounting bridge and a cited R&D premise check">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-dark.png">
+  <img src="docs/images/comparison-light.png" alt="Comparative workspace showing the eligibility screen, ranking and reasons the lead changes">
 </picture>
 
-[Apple's statement](https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/R2.htm),
-[bundled cells](src/qfin_agent/bundled/documents/aapl-2023q3.csv) and
-[management passages](src/qfin_agent/bundled/documents/aapl-2023q3.json) support the
-[generated example](docs/example.md). Availability is reconstructed as of the first usable instant.
+## Try it offline
 
-## Quickstart
+After installing [uv](https://docs.astral.sh/uv/) and syncing dependencies, the demo and
+workspace need no API key, network or model download.
 
-Install [uv](https://docs.astral.sh/uv/), then run from this checkout. Offline investigations need
-no keys, network access or model downloads after installation.
-
-```bash
+```sh
 uv sync --locked
-uv run qfin-agent investigate --demo --mode offline
-uv run qfin-agent investigate "Did Apple's operating margin decline in the quarter?" --as-of 2023-08-04T10:00:00-04:00 --mode offline --json
+uv run qfin-agent compare --demo
+uv run qfin-agent serve
 ```
 
-The demo prints a run ID and local report path. Open `qfin-output/index.html`. The second command
-asks a single factual question. Only the statements specialist and verifier are needed after
-routing. JSON goes to stdout and logs go to stderr. The original `uv run qfin-agent demo` remains
-available for the filing, correction and policy walkthrough.
+Open <http://localhost:8000>. Choose an example or ask about two to five companies.
+Open a value to trace the formula to its filing. The library reopens previous comparisons.
+The demo runs the three-company screen, the retail comparison, historical replay and an
+unsupported question. Its first report also opens offline in `qfin-output/comparison.html`.
 
-## A 90-second walkthrough
-
-1. **0–25 seconds.** Run the investigation demo. Compare the three- and nine-month columns. Open
-   **4 cells** to see each numerator and denominator with the exact reporting dates.
-2. **25–45 seconds.** Open **8 cells** for the quarterly bridge. Gross margin as a share of sales
-   rose 126.00 bps and operating expenses as a share of sales rose 96.02 bps. Subtracting the
-   unrounded changes gives 29.98 bps. Over nine months the expense ratio increase was larger
-   than the gross margin ratio increase.
-3. **45–65 seconds.** Open the premise check. Page 18 describes rising R&D expense and higher
-   headcount-related costs. The filing excerpts leave the cause of the consolidated margin
-   change unresolved. Expand the timeline to see each selection and review.
-4. **65–90 seconds.** Run `uv run qfin-agent evaluate-investigations --case-id segment --output qfin-output/segment`.
-   In `qfin-output/segment/cases.jsonl`, compare `no_feedback` with `full.changes`. A targeted search
-   replaces a Services passage with company-wide evidence. The Apple answer needed no forced dispute.
-
-## How investigations work
-
-```mermaid
-flowchart TD
-  Q["Question, issuer and as-of time"] --> S["Pin eligible filings, prices and model vintage"]
-  S --> P{"Supervisor selects tasks"}
-  P -->|missing scope| U["Clarify or abstain"]
-  P -->|as needed| A["Statements · compare and reconcile"]
-  P -->|as needed| D["Disclosures · search and inspect scope"]
-  P -->|as needed| M["Market · historical close or volatility"]
-  A & D & M --> R["Independent review · reopen primary evidence"]
-  S -.-> R
-  R -->|specific objection| C{"Supervisor · one correction round"}
-  C -->|disputed claim and evidence gap| D
-  C -->|withdraw or exhausted| U
-  R -->|verified findings| F["Render accepted claims and remaining uncertainties"]
-  U --> F
-  F -->|evidence flags| B["Deterministic policy"]
-  T["Analyst target, portfolio and limits"] --> B
-  F & B --> O["Write-once record · CLI, API and analyst view"]
+```sh
+uv run qfin-agent issuers
+uv run qfin-agent coverage WMT
+uv run qfin-agent compare "Apple or Microsoft: who shows stronger operating efficiency? What evidence speaks against that assessment?" --as-of 2026-12-27
+uv run qfin-agent compare "Who earned the best return on AI infrastructure investments, Microsoft, Alphabet or Meta?"
 ```
 
-- [The shared service](src/qfin_agent/service.py) opens one eligible view before retrieval.
-  Publication and availability must both pass. Corrections replace only the fields they restate.
-  Historical questions never call current price or news feeds.
-- [The graph](src/qfin_agent/investigation/workflow.py) splits supported intents, bounds concurrent
-  branches and merges results in assignment order. The default limits are 24 provider attempts
-  including retries, 24 tool calls including verification, concurrency 3 and a 45-second deadline.
-  Adjust them with `--max-calls`, `--max-tools`, `--concurrency` and `--deadline-s`. An assignment
-  requires room for verification. A failed optional branch leaves verified findings intact.
-- [The specialists](src/qfin_agent/investigation/agents.py) receive their own tasks and tool
-  results. Calculations use the existing Decimal functions. An explanation must match the
-  requested period, issuer, metric, scope and movement. The reviewer can veto a claim. A
-  disclosure objection goes back to its author for one narrower search excluding the disputed
-  citation. The original, replacement or withdrawal and each verdict stay visible.
-- [The policy engine](src/qfin_agent/policy.py) alone judges an analyst's proposal and handles
-  reductions, review and blocks. The model has no portfolio, policy or execution tool. Records
-  and the generated page contain local portfolio inputs when supplied. Keep them private.
+The last question is declined. Cash spent on property and equipment does not isolate
+returns from AI investments. The [14 measures](docs/METRICS.md) cover consolidated USD
+statements. Financial institutions, segment returns and causal attribution are outside
+the comparison template. The bundled snapshot covers AAPL, AMZN, COST, GOOGL, META,
+MSFT, NVDA and WMT. It includes numbers only for these comparisons.
 
-## API and replay
+## Use and audit a comparison
 
-Run `uv run qfin-agent serve`. The local [API contract](docs/openapi.json) includes
-`POST /v1/investigations`, using the same fields as the CLI. The endpoint below creates a run.
-
-```bash
-curl -sS http://localhost:8000/v1/investigations -H 'Content-Type: application/json' \
-  -d '{"question":"Did AAPL quarterly operating margin decline?","as_of":"2023-08-04T14:00:00Z","mode":"offline"}'
+```sh
+curl -sS http://localhost:8000/v1/comparisons -H 'Content-Type: application/json' \
+  -d '{"question":"Compare Walmart and Costco on gross margin and inventory turnover.","as_of":"2026-12-27T00:00:00Z"}'
 ```
 
-Use `GET /v1/runs/{run_id}` or `qfin-agent show RUN_ID --json` for stored playback, including
-0.2 records. `qfin-agent verify RUN_ID` recomputes an offline record against its eligible inputs
-and compares every field. Changing versions or the stored corpus can produce a mismatch.
-`scenario RUN_ID --max-position-weight 0.25` reuses the research and creates a separate child
-for a proposed weight. Timing, attempts, measured token counts and cost live in `timing.json`.
-Unknown cost is null. Run IDs exclude these measurements.
+Fetch a saved record with `GET /v1/comparisons/{comparison_id}`. Append `/report.md` or
+`/report.html` to export it. Use `qfin-agent show ID --json` for playback and
+`qfin-agent verify ID` to recompute a compatible offline record at its original ingest
+watermark. See [API](docs/openapi.json), [architecture](docs/ARCHITECTURE.md) and
+[data and calendars](docs/DATA.md). The unauthenticated server is for local use.
 
-### Optional model mode
+Commentary is experimental. To add management disclosures, configure the SEC contact
+privately and run `uv run qfin-agent ingest --issuer MSFT --issuer GOOGL --issuer META --commentary`.
+In the [flagship disclosure test](evals/v04/results/flagship.json), the default run retained
+no explanation. Opting in to `--feedback` recovered one Microsoft cost-of-revenue quote.
+It does not explain the whole comparison. Full filing text stays in the local workspace.
 
-Configure `OPENAI_API_KEY` and optionally `AGENT_LLM_MODEL` in the environment or a private
-`.env`. Only run the following command if authorized to use the provider and incur charges.
+## What the evaluation found
 
-```bash
-uv run qfin-agent investigate --demo --mode model
+| System | Development | Shared margin | Held out |
+|---|---:|---:|---:|
+| S1 | 0/48 | 8/12 | 0/60 |
+| S2 | 20/48 | 12/12 | 14/60 |
+| S3 | Not run | Not run | Not run |
+| S4 | 34/48 | 12/12 | 33/60 |
+| S5 | 34/48 | 12/12 | 33/60 |
+
+Cells count fully supported cases. S1 is the earlier single-company investigation.
+The shared test scores the same issuer's year-over-year change, with a peer added for
+comparisons. S2 computes and ranks without challenge or verification. S3 is a single model
+loop. S4 is the default offline graph and S5 permits a correction. No live model runs were
+made because the designated key file was absent. Scripted tests cannot show a multi-agent
+advantage. Favor a single agent for the next version until a paired comparison supports
+the added complexity.
+
+- [Development](evals/v04/results/summary.json), S4 — 531/542 keyed cells returned,
+  531/531 returned cells correct at displayed precision, 72/72 keyed bridge values correct,
+  23/25 required disclosures and 0/15 false qualifications. Other cells received arithmetic
+  and lineage checks. Interpretation still failed on conditions and ranking. A strict
+  positive-improvement screen can exclude the smallest decline. Calendar alignment excluded
+  a peer in two cases. The scorer also expected an instant basis for two current ratios.
+- [Fault injection](evals/v04/results/faults.json) detected 60/60 injected faults with
+  no false alarms on 40 clean numeric drafts. There were 10 repairs, 50 withdrawals and 1 harmful revision.
+  Removing a bad quarter also lost a sensitivity check. Feedback is off by default.
+- [Latency](evals/v04/results/latency.json) for the flagship service call at concurrency one
+  reached a 95th percentile of 556 ms over 30 warm runs on the test machine. This excludes
+  interpreter startup. [Retrieval experiments](evals/v04/retrieval/README.md) found losses from
+  glossary expansion and query splitting. Dense retrieval and reranking were not run for the
+  comparison study because offline scores were unavailable.
+
+On the [first held-out run](evals/v04/results/heldout/summary.json), S4 supported 33/60
+cases (95% Wilson interval 42.5%–66.9%). It returned 514/632 keyed cells and all
+514 matched. Of 35 returned keyed bridge figures, 34 matched. The remaining residual
+included Adobe R&D because its tag was missing. After checking the statement, adding
+one local tag brought the [development rerun](evals/v04/RUNS.md) to 36/36 bridge figures
+and 34/60 supported cases. Inspect the concept map for new companies.
+
+The [blind sample](evals/v04/results/review/first.jsonl) matched 48/48 printed values
+(95% Wilson interval 92.6%–100%). An additional fresh session agreed on 12/12 repeats.
+These readings were checked by a separate model session, not by a person. Both the
+implementer and checker used GPT-6.3 Astra and can share mistakes. The check also found
+two headlines that needed to acknowledge a decline or an excluded company. Both now
+qualify the comparison. This check does not validate every answer key or assumption.
+
+The [commentary study](evals/v04/results/heldout/commentary_summary.json) yielded only
+three claims from 64 questions. One reconciled with a numeric disclosure and two were
+directional. All three had textual support, but only two answered the question.
+The 30-claim review target was missed. Treat commentary as experimental.
+
+See the [protocol and results](evals/v04/README.md) for error counts, intervals and limitations.
+
+```sh
+uv run qfin-agent evaluate-comparisons --check
+uv run python -m qfin_agent.evals.retrieval_v04 --check
+docker build -t qfin-agent .
+docker run --rm --network none --read-only --tmpfs /data:uid=10001 --cap-drop ALL qfin-agent compare --demo
 ```
 
-Each invocation requests fresh decisions. The provider receives constrained objectives and public
-evidence from the selected tools. It can select or skip work, inspect inputs, refine searches,
-choose citations, object and revise. Python validates every choice. The report renders structured
-findings directly. Missing credentials or failed responses produce visible rule-based fallback.
-Injected test providers are labelled scripted. Use stored playback for a previous model result.
+## Single-company investigations
 
-## Offline investigation results
-
-| System | Fully supported on 22 answerable cases | Correct abstentions or clarifications on 12 unsupported cases |
-|---|---:|---:|
-| Current `ask` | 16 | 12 |
-| Verified investigation without feedback | 19 | 12 |
-| Full investigation | 22 | 12 |
-
-The full workflow repaired three answers across two distinct source substitutions. The scorer
-detected zero false assertions and zero harmful revisions. These are development fixtures with
-machine-authored labels. We extended the router after inspecting misses. Live model performance
-is unmeasured. See [method, costs and limitations](evals/v03/README.md) and
-[case-level results](evals/v03/results/cases.jsonl).
-
-```bash
-uv run qfin-agent evaluate-investigations --check
-```
+Run `uv run qfin-agent investigate --demo` and visit the [archive](http://localhost:8000/archive).
+The [Apple example](docs/example.md) separates the quarter from the nine-month result and
+checks management's R&D explanation. Existing investigation, forecast, scenario and replay
+commands remain available. Earlier records keep their original identifiers.
 
 ## Earlier experiments and compatibility
 
@@ -143,7 +140,7 @@ keyword search gave 10 fully supported answers. Adding embeddings gave 7. The ga
 be chance (p = 0.45), so it is no proof that BM25 is better, but it is no reason to add an embedding
 model either. [Results](evals/RESULTS.md).
 
-## What the demo shows
+## What the original demo shows
 
 | Case | Data | Result |
 |---|---|---|
@@ -174,7 +171,7 @@ scored.
 - **Legacy live research** keeps one bounded stance request and a separate exposure check.
   [What was wrong with the first version](docs/DEFECTS.md).
 
-## Reproduce it in five minutes
+## Reproduce the earlier studies
 
 ```bash
 uv run ruff check .
@@ -198,7 +195,7 @@ uv run qfin-agent ask "Did Apple's operating margin improve in the quarter?" --a
 uv run qfin-agent serve
 ```
 
-`serve` puts the page on <http://localhost:8000> and the API under `/v1/runs`
+`serve` puts the earlier page on <http://localhost:8000/archive> and the API under `/v1/runs`
 ([schema](docs/openapi.json)). It has no login, so it listens only on your machine.
 
 In a container with no network:
@@ -222,7 +219,7 @@ Optional live features read `.env` (see [`.env.example`](.env.example)):
 | A stored offline run is in doubt | `qfin-agent verify RUN_ID` recomputes it and compares every field |
 | A filing was wrong | Add the correction as a new revision. Stored evidence can't be edited, and old answers stay as they were |
 | A language model fails | The page says so and shows the attempts. The numbers don't depend on it |
-| The output folder is damaged | Copy `qfin-output/runs` elsewhere, delete the folder and run the demo again |
+| The output folder is damaged | Back up the entire workspace. Start a separate one with `--workspace` |
 
 ## Limits
 

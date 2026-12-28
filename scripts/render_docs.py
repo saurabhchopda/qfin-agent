@@ -73,9 +73,57 @@ def screenshots(page_path: Path) -> None:
         browser.close()
 
 
+def comparative_docs(folder: Path) -> bool:
+    """Render the same offline example as the service and the registry it uses."""
+    from qfin_agent.comparison.demo import scenarios
+    from qfin_agent.comparison.report import to_markdown as comparison_markdown
+    from qfin_agent.comparison.service import ComparisonService
+    from qfin_agent.financials.registry import METRICS
+
+    service = ComparisonService(folder)
+    request = scenarios()[0]
+    record, _ = asyncio.run(service.compare(request))
+    if record.status != "answered":
+        raise RuntimeError("Flagship comparison failed")
+    report = f"_{request.question}_\n\n{comparison_markdown(record).rstrip()}\n"
+    lines = [
+        "# Comparative measures",
+        "",
+        "Generated from the metric registry by `scripts/render_docs.py`. A direction describes the",
+        "ordering of a comparison. It is not an investment preference. See [Data](DATA.md) for",
+        "time alignment, statement scope and handling of missing inputs.",
+    ]
+    for spec in METRICS.values():
+        lines.extend(
+            [
+                "",
+                f"## {spec.label}",
+                "",
+                f"`{spec.metric_id}` v{spec.version} · {spec.unit} · {spec.better}",
+                "",
+                spec.formula,
+                "",
+                "Inputs include " + ", ".join(f"`{item}`" for item in spec.inputs) + ".",
+                "",
+                *[f"- {item}" for item in spec.limitations],
+            ]
+        )
+    current = True
+    for name, body in (("comparison-example.md", report), ("METRICS.md", "\n".join(lines) + "\n")):
+        target = DOCS / name
+        if "--check" not in sys.argv:
+            target.write_text(body, "utf-8")
+        elif not target.is_file() or target.read_text("utf-8") != body:
+            print(f"Regenerate {name} with this script")
+            current = False
+    return current
+
+
 def main() -> int:
     configure_logging(logging.ERROR)
     with tempfile.TemporaryDirectory() as folder:
+        if not comparative_docs(Path(folder) / "comparison"):
+            return 1
         demo = Demo(Path(folder))
         demo.run()
         req = InvestigationRequest.model_validate({"question": INVESTIGATION, "as_of": APPLE_AS_OF})
